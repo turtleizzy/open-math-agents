@@ -1,0 +1,93 @@
+{
+  "lean": "v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "bombieri_vinogradov": "7a1748306e026825ed6a5555516cc2f28989b2ac",
+  "prime_number_theorem_and": "0f15a38c619298b5cd786d39a84dd4bb8997324c",
+  "upstream_build": "WeightedBombieriVinogradov.Main rebuilt from source. The separate MediumPNT target also rebuilt from source. The local proofs passed with both freshly built BV modules and the official upstream release.",
+  "modules_sha256": {
+    "BVFiniteExceptions.lean": "267b1e9abba8149797baf83a18fbd82ae2f78bbeffa2d2faa3355522fd06bd8a",
+    "BVProjectConclusion.lean": "d7b988c217334ea54a91c59efc430918032368455ca7ccf6a4ba1822b93d9d70",
+    "BVProjectFinite.lean": "1302e208193440a282386aa162b37c2942b063e7aa0b928091e07a731d0cd4b2",
+    "BVProjectScale.lean": "2ca56c1602f19bbbb48ddc2e1265284c8c50dd6d04693e3cc21260c4446d9b27",
+    "BVProjectTail.lean": "027e299d380968e6ea08e46c22e25efea56518798b29c7d09de4757197594422",
+    "BVVerifiedInputs.lean": "caf9d84820e87b056b0bbe2c1fdcc7ad25c40219b0ad573ff6e77638c7414dd2",
+    "PrimeDivisorCorrection.lean": "167e6d47a4ffba073816f1f3eff8a3e996513287871009028c8d26a0e0d1d557"
+  },
+  "axioms": {
+    "OMA.GoldbachProgression.BV.project_error_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.cutoff_le_rpow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.exp_log_tenth_saves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.project_error_log_saving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.eventually_project_fifth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.verified_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.verified_global": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.finite_remaining_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.weighted_error_log_saving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.eventual_catalogue_H2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.catalogue_iff_project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.remaining_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachProgression.BV.finite_exceptional_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BombieriVinogradov.WeightedBombieriVinogradov.weighted_bombieri_vinogradov": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MediumPNT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
