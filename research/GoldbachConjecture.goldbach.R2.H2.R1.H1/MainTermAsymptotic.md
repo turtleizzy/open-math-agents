@@ -53,3 +53,17 @@ python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asympto
   --root UniformMargin --root ShortDivisorMargin \
   --build /tmp/goldbach-asymptotic --json /tmp/goldbach-margin.json
 ```
+
+The normalized signed short-divisor sum has the same exact lower limit,
+
+\[
+\liminf_{k\to\infty}\frac{\operatorname{shortSum}(2k)}{2k}=G.
+\]
+
+The pointwise absolute difference between the signed sum and \(n\) times its main term is bounded by the catalogue progression error. This error is \(o(n)\) on the even inputs. Applying both bounds along powers of two gives the matching upper bound for the lower limit. To check the pointwise error estimate and exact lower limit, run
+
+```sh
+python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py \
+  --root ShortDivisorLiminf --build /tmp/goldbach-asymptotic \
+  --json /tmp/goldbach-short-divisor-liminf.json
+```
