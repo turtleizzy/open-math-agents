@@ -3,7 +3,7 @@ import OMAReductions.R_GoldbachConjecture_goldbach_R2_H2_R1_H2_R1
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! A kernel-checked sufficient condition for the ordinary-progression subgoal of
-the project's Goldbach reduction. All zero-location and corrected progression
+the proposed fork reduction of the catalogue's Goldbach step. All zero-location and corrected progression
 estimates are visible hypotheses. -/
 namespace GoldbachConductor
 
@@ -128,7 +128,7 @@ lemma remove_correction (n r : ℕ) (b : ℝ) :
     _ = |(discrepancy n d + c d) - c d| := by ring_nf
     _ ≤ _ := abs_sub _ _
 
-/-- The conclusion is the exact ordinary-progression H2 from the project. The
+/-- The conclusion is the exact ordinary-progression H2 from the proposed fork reduction. The
 corrected estimate and the zero gap are assumptions supplied by analytic work. -/
 theorem standard_H2_of_corrected
     (h : ∀ n : ℕ, 1000000 < n → Even n → ∃ (r : ℕ) (β b : ℝ),

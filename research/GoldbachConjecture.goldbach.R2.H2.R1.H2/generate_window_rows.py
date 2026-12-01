@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Emit shared endpoint tables for the first 500 even inputs. Lean checks the tables."""
+from argparse import ArgumentParser
 from math import gcd, isqrt
 from pathlib import Path
 
@@ -49,7 +50,7 @@ def pack(digits):
 def numerals(values):
     return ','.join(map(str, values))
 
-def generate_range_certificate():
+def generate_range_certificate(output_dir):
     code = ['import WindowArithmetic', '',
             '/-! Reflected arithmetic for the 500 even inputs in the two endpoint windows.',
             'Regenerate with `generate_window_rows.py`. -/', '', 'namespace GoldbachFinite',
@@ -92,10 +93,11 @@ def generate_range_certificate():
              '  by_cases h : n ≤ 50502', '  · apply range50002 hr _ h he',
              '    obtain ⟨v,hv⟩ := he', '    omega', '  · exact range50502 hr (by omega) hN he', '',
              'end GoldbachFinite', '', '#print axioms GoldbachFinite.window_range_51000', '']
-    (HERE/'WindowRange51000.lean').write_text('\n'.join(code))
+    (output_dir/'WindowRange51000.lean').write_text('\n'.join(code))
 
 
-def main():
+def main(output_dir):
+    output_dir.mkdir(exist_ok=True, parents=True)
     tables = {p: rows_for(p) for p in ENDS}
     # This independently tests the intended thresholds before emitting the data.
     caps = {}
@@ -142,8 +144,10 @@ def main():
                  '  let caps := if L = 50002 then caps50002 else caps50502',
                  '  ((caps[d]?).getD #[])[a]?.getD 0',
                  '', 'end GoldbachFinite', ''])
-    (HERE/'WindowRows.lean').write_text('\n'.join(code))
-    generate_range_certificate()
+    (output_dir/'WindowRows.lean').write_text('\n'.join(code))
+    generate_range_certificate(output_dir)
 
 if __name__ == '__main__':
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--directory', type=Path, default=HERE)
+    main(parser.parse_args().directory)
