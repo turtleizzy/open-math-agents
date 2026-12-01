@@ -1,0 +1,249 @@
+{
+  "catalogue_commit": "fa8dd2e94d8ffad3d9167d7123d8c46a0325382b",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "BaseAbsolute": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.base_kernel_abs_summable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.base_kernel_mass_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 465,
+      "seconds": 6.76,
+      "source_sha256": "7d3b26857e7a249d30e6cd9625429d07e19dbd4945eacf435d6ab8b732858116"
+    },
+    "BaseEuler": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.base_kernel_total_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.finite_odd_euler_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 466,
+      "seconds": 7.76,
+      "source_sha256": "f33f3630a27817466ba992bdcf7ce0ace4758ab79ee7309b752159c5d6f91496"
+    },
+    "BaseMoment": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.base_kernel_log_summable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.base_kernel_sqrt_summable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 468,
+      "seconds": 7.26,
+      "source_sha256": "986335be33176eec408f572c62803267ed74a5a5c53cc2e6b044a7571561c213"
+    },
+    "Convolution": {
+      "axioms": {},
+      "peak_private_mib": 454,
+      "seconds": 6.51,
+      "source_sha256": "2d045eec85a8e574e6c72b47c02f546e2fb632259404bb6bd5aa12cd9dcdd88c"
+    },
+    "ConvolutionEuler": {
+      "axioms": {},
+      "peak_private_mib": 456,
+      "seconds": 6.76,
+      "source_sha256": "2d7582ec38c5ee920be98c32696f47f709431fc5f2fc0c99f19b33a17974c71e"
+    },
+    "ConvolutionMoment": {
+      "axioms": {},
+      "peak_private_mib": 461,
+      "seconds": 6.51,
+      "source_sha256": "00fe903f2e19b010097fbf31a05d064ced85b41890dd0a824e5a0e45dd23bbf2"
+    },
+    "ConvolutionProject": {
+      "axioms": {},
+      "peak_private_mib": 466,
+      "seconds": 5.26,
+      "source_sha256": "dfc0534d7184020df4996dcade65ba34eba9556c7358679d95e3b5e33c7664ed"
+    },
+    "ConvolutionSums": {
+      "axioms": {},
+      "peak_private_mib": 450,
+      "seconds": 5.26,
+      "source_sha256": "c8b8f46d4a2758faaf2e6fac4d754a42cbbdb926439b89de17cc990fddd3a986"
+    },
+    "ConvolutionTail": {
+      "axioms": {},
+      "peak_private_mib": 456,
+      "seconds": 5.76,
+      "source_sha256": "c4c3d27659fd0917467bac11a081e06628bdf5552487ff83e066be60e9af6afc"
+    },
+    "Cutoff": {
+      "axioms": {},
+      "peak_private_mib": 454,
+      "seconds": 6.01,
+      "source_sha256": "35550bdb5a82a528f659e746c068d753fdf813f90eda24e9efebf843f67a3261"
+    },
+    "FiniteLog": {
+      "axioms": {
+        "GoldbachFinite.log_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 252,
+      "seconds": 3.51,
+      "source_sha256": "21549c14a3fd8c7090efcb3af2159d751e900ccdcef2c498375ecea203a562dc"
+    },
+    "MainFiniteWeights": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.main_term_from_score": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 476,
+      "seconds": 6.51,
+      "source_sha256": "cf521d3f552a2560523e3b21e51e8e0cf262d97fbbe03c4515450dfe483e2014"
+    },
+    "MoebiusTransfer": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.log_mul_ordinaryMu": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.smoothed_ordinaryMu_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 457,
+      "seconds": 6.26,
+      "source_sha256": "e311d0163badd3465ca07af7e75c084935f8492d49a24405d842ecebf54482ef"
+    },
+    "OMAReductions.R_GoldbachConjecture_goldbach_R2": {
+      "axioms": {},
+      "peak_private_mib": 529,
+      "seconds": 16.27,
+      "source_sha256": "f5ce0ca80a211f25c0407a0d951fd708de33d46af9e95119b8dc142a224826d8"
+    },
+    "OMAReductions.R_GoldbachConjecture_goldbach_R2_H2_R1": {
+      "axioms": {},
+      "peak_private_mib": 472,
+      "seconds": 6.26,
+      "source_sha256": "3e114676338f58243c3112dcad8db1a3fcc1bdb63d6cc689e40dd2e539776643"
+    },
+    "UniformKernel": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.uniform_half_moment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 467,
+      "seconds": 7.01,
+      "source_sha256": "d764c9724aa6215eba4921e8feb293f22efe0ca354a5bf7390853ef33af6ffc9"
+    },
+    "UniformTransfer": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.eventual_mainTerm_of_base": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.project_H1_of_base_and_finite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.uniform_tail_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 505,
+      "seconds": 10.77,
+      "source_sha256": "e069bc1bdd49efced8a4e56d5bbdb001aa1833408fb79c2c6771b77e850f1941"
+    }
+  },
+  "targets": {
+    "OMA.GoldbachMainTerm.base_kernel_abs_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.base_kernel_log_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.base_kernel_mass_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.base_kernel_sqrt_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.base_kernel_total_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.eventual_mainTerm_of_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.finite_odd_euler_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.log_mul_ordinaryMu": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.project_H1_of_base_and_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.smoothed_ordinaryMu_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.uniform_half_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.GoldbachMainTerm.uniform_tail_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
