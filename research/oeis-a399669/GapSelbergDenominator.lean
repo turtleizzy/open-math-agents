@@ -23,7 +23,7 @@ theorem euler_product_lower :
 
 /-- Every subset of the selected sieve primes with squarefree product at most
 R contributes exactly its multiplicative weight to the cutoff denominator. -/
-private theorem subsets_le_denominator (P : Finset ℕ) (R : ℕ) (S : BoundingSieve)
+theorem subsets_le_denominator (P : Finset ℕ) (R : ℕ) (S : BoundingSieve)
     (hP : ∀ p∈P,p.Prime ∧ p∣S.prodPrimes) :
     (∑ s∈truncatedSubsets P R,∏p∈s,S.selbergTerms p) ≤ truncatedSelbergDenominator S R := by
   classical
