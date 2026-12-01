@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{A practical number and two ordinary polygonal numbers}
+\author{Prepared for \texttt{turtleizzy}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive integer is a sum of a practical number and two ordinary
+$s$-gonal numbers, for each $s\in\{4,5,6,7,8,10\}$. This establishes
+Conjecture 14 of Somu and Tran. We give explicit moduli on which two
+small polygonal numbers represent every residue. The six constructions
+leave initial ranges of at most $524288$ integers. A finite verifier is
+included, and a Lean formalization checks the complete statement.
+\end{abstract}
+
+\section{Statement and scale selection}
+For $s\geq3$ and $k\in\Z_{\geq0}$ let
+\[
+ P_s(k)=(s-2)\frac{k(k-1)}2+k.
+\]
+An integer $p\geq1$ is practical if every integer from $1$ to $p$ is
+a sum of distinct positive divisors of $p$. In particular $1$ is practical.
+We use precisely the index and positivity conventions from
+\cite[Sections 2 and 5]{st}.
+\begin{theorem}\label{thm:main}
+For each $s\in\{4,5,6,7,8,10\}$ and each positive integer $n$ there exist a
+practical integer $p$ and nonnegative integers $i,j$ such that
+$n=p+P_s(i)+P_s(j)$.
+\end{theorem}
+Either polygonal summand may be zero, and $i=j$ is allowed.
+Somu and Tran proved eventual representability for each fixed $s>3$
+and reported a computation through $n<10^8$ for the six orders in
+Theorem~\ref{thm:main} \cite[Theorem 2 and Section 5]{st,stcode}.
+Their Conjecture 13 asks for eventual representation with a single
+polygonal summand under different hypotheses on $s$. That condition
+requires one of our two indices to be zero.
+
+Write $\sigma(M)$ for the sum of the positive divisors of $M$.
+We use the following multiplication lemma of Margenstern
+\cite[Corollary 1]{margen}, also given as \cite[Lemma 4]{st}:
+if $M$ is practical and $1\leq t\leq\sigma(M)+1$, then $Mt$ is practical.
+Powers of two are practical by binary expansion. Multiplying successively
+by $3$ shows that $2^a3^b$ is practical whenever $a\geq1$, $b\geq0$.
+
+For a practical modulus $M$, assume every residue $r$ admits
+$S=P_s(i)+P_s(j)\equiv r\pmod M$ with $S\leq L$. If
+\begin{equation}\label{eq:window}
+ L<n\leq U,\qquad U/M\leq\sigma(M)+1,
+\end{equation}
+then $n-S=Mt$ with $1\leq t\leq\sigma(M)+1$. Thus $n-S$ is the
+desired positive practical summand. In the constructions below the
+intervals $(L,U]$ for successive $M$ cover all integers above the
+indicated cutoffs.
+\[
+\begin{array}{cclcc}
+\toprule
+s&M&\text{range of moduli}&(L/M^2,\ U/M^2)&\text{initial cutoff}\\
+\midrule
+4&(30,42,78)5^j&j\geq0&(1/2,2)&450\\
+5&(432,576,648)2^j&j\geq0&(4/3,8/3)&248832\\
+6&2^a&a\geq10&(1/2,2)&524288\\
+7,10&2^a&a\geq8&(1/2,2)&32768\\
+8&2\cdot3^a&a\geq4&(2/9,2)&5832\\
+\bottomrule
+\end{array}
+\]
+For $M=2^a$ the upper bound is exactly $M(\sigma(M)+1)=2M^2$.
+For $M=2\cdot3^a$ with $a\geq1$ we have
+$\sigma(M)=3(3^{a+1}-1)/2\geq2M$. In both rows a doubling or
+tripling of $M$ makes the next lower endpoint equal the previous
+upper endpoint. We treat the other two families below.
+
+\section{Two squares}
+The integers $30,42,78$ are practical because they are $6$ times
+$5,7,13$, respectively, and $\sigma(6)+1=13$. For every multiple
+$M=6u$, its four divisors $u,2u,3u,6u$ sum to $2M$. Thus we may
+multiply any of these initial moduli repeatedly by $5$ and retain
+practicality and the upper bound in \eqref{eq:window}.
+
+Every residue modulo an odd prime $p$ is a sum of two squares. Indeed,
+the set of squares (including zero) has $(p+1)/2$ elements, so it
+intersects its translate $r-\{x^2\}$. Modulo $2$ the same conclusion
+holds. For powers $5^b$ ($b\geq1$) choose $i$ with $i^2\equiv-1$.
+Starting with $i=2$ modulo $5$, one can lift a root modulo $5^d$ by
+adding $t5^d$: since $2i$ is a unit modulo $5$ there is a unique
+$t\bmod5$ that cancels $(i^2+1)/5^d$ at the next digit.
+The squares of $(r+1)/2$ and $i(r-1)/2$ then sum to $r$ modulo $5^b$.
+All prime factors other than $5$ occur only to the first power in the
+chosen moduli. The Chinese remainder theorem applied to each coordinate
+gives a pair modulo $M$. Taking absolute values of least absolute
+representatives gives $0\leq x,y\leq M/2$, hence $x^2+y^2\leq M^2/2$.
+The successive modulus ratios $42/30,78/42,150/78$ are all less than
+$2$, so the windows cover every $n>450$.
+
+\section{Collisions of pentagonal numbers}
+Let $M=AD$ with $A=2^a$, $D=3^b$, $a\geq3$, $b\geq2$, and set
+$K=2M/3$. We show that $P_5(k)=k(3k-1)/2$ for $0\leq k\leq K$
+attains more than $M/2$ residues.
+If $k<l$ collide modulo $M$, then
+\[
+  2M\mid(l-k)(3(l+k)-1).
+\]
+The second factor is prime to $3$, so $D\mid l-k$. If $l-k$ were even,
+the second factor would be odd, giving $2A\mid l-k$ and hence
+$2M\mid l-k$, impossible. Thus $l-k=jD$ with $j$ positive and odd.
+We then have $3(2k+jD)\equiv1\pmod{2A}$, which determines $k$
+modulo $A$. For each such $j$ the number of pairs is at most
+$(K-jD)/A+1$. If $t$ odd positive $j$ satisfy $jD\leq K$, their
+sum is $t^2$, and $t\leq K/(2D)+1/2$. Completing the square bounds
+the number of colliding pairs by
+\[
+ \frac{tK-Dt^2}{A}+t
+ \ \leq\ \frac{K^2}{4M}+\frac K{2D}+\frac12.
+\]
+Each residue of multiplicity $v\geq1$ accounts for $v-1$ duplicate
+values and at least as many pairs. The number of occupied residues is
+therefore at least
+\[
+ K+1-\frac{K^2}{4M}-\frac K{2D}-\frac12
+ =\frac{5M}{9}-\frac M{3D}+\frac12 >\frac M2
+\]
+because $D\geq9$. As for squares modulo a prime, two such residues
+cover the group. The corresponding sum is bounded by
+$2P_5(K)=3K^2-K<4M^2/3$. Furthermore
+\[
+ \frac{\sigma(M)}M=(2-2^{-a})(3-3^{-b})/2
+ \geq (15/8)(13/9)=65/24>8/3.
+\]
+The initial moduli $432=2^4 3^3$, $576=2^6 3^2$, and $648=2^3 3^4$
+qualify. Their dyadic translates have successive ratios $4/3,9/8,4/3$,
+each with square less than $2$. Their windows cover every $n>248832$.
+
+\section{Short indices by lifting two derivatives}
+Earlier public proofs of the exceptional sets for the nonagonal and
+hendecagonal orders use two dyadic digits and derivative ratios $9$
+and $13$ on odd polygonal indices \cite{phys9,phys11}. The large-scale
+lemmas there are stated for orders $9$ and $11$. Their parity
+calculation for the low digit also works with odd order coefficients
+$3$ and $5$ (orders $5$ and $7$), and their size estimate assumes only
+that the coefficient is at most $9$. Extending those hypotheses and
+supplying the corresponding finite checks gives another route to the
+two odd orders here. Our pentagonal argument counts collisions directly.
+For the heptagonal case below we use even indices. The following
+calculation also treats the hexagonal, octagonal, and decagonal cases.
+
+\begin{lemma}\label{lem:lift}
+Let $h,H$ be positive integers with $H\mid h$, and put $M=hH$.
+Let $F\in\Z[x]$ be quadratic. For a residue $r$, assume there are
+$0\leq u,v<h$ with $F(u)+F(v)\equiv r\pmod h$,
+$F'(u)\equiv cF'(v)\pmod H$, and $\gcd(F'(v),H)=1$.
+If $1\leq w<c$ and $wc\leq H$, there exist nonnegative $x,y<M/w$
+such that $F(x)+F(y)\equiv r\pmod M$.
+\end{lemma}
+\begin{proof}
+Choose $0\leq z<H$ with
+\[
+ F'(v)z\equiv (r-F(u)-F(v))/h\pmod H.
+\]
+Write $z=ci+j$ with $0\leq j<c$. Then $w(j+1)\leq wc\leq H$.
+If $i<w$, then $w(i+1)\leq w^2\leq wc$. If $i\geq w$, then
+$w(i+1)\leq(w+1)i\leq ci\leq z<H$. Thus $x=u+hi$ and
+$y=v+hj$ satisfy the bounds. Since $h^2$ is a multiple of $M$,
+quadratic expansion gives
+\[
+ F(x)+F(y)\equiv F(u)+F(v)+h F'(v)(ci+j)\equiv r\pmod M .
+\]
+\end{proof}
+
+\subsection{The three dyadic cases}
+Take $M=2^a$, $h=2^{\lceil a/2\rceil}$, $H=2^{\lfloor a/2\rfloor}$.
+Let $F(x)=Ax^2-Bx$ with $A$ even and $B$ odd. For any two residues
+$x,y$ the factorization $F(x)-F(y)=(x-y)(A(x+y)-B)$ has an odd
+second factor. Consequently $F$ permutes the residues modulo every
+power of two. Let $c$ be odd, set $C=(c^2+1)/2$ (an odd integer),
+and choose $d$ such that $2Ad=B(c-1)$. Exact polynomial identities give
+\[
+  F(cv-d)+F(v)=2CF(v)+E,\qquad E=Ad^2+Bd,\qquad
+  F'(cv-d)=cF'(v).
+\]
+If $E\equiv r\pmod2$, choose $v$ modulo $h/2$ solving
+$CF(v)\equiv(r-E)/2\pmod{h/2}$. Take $u$ to be the least
+nonnegative residue of $cv-d$ modulo $h$. The pair $u,v$ satisfies
+Lemma~\ref{lem:lift}, since $F'(v)$ is odd.
+
+The following table gives $(c,d,E)$ for either parity. For $s=7$,
+choose an odd integer $b$ satisfying $5b\equiv3\pmod M$.
+\[
+\begin{array}{c|rr|cc|r|r}
+s&A&B&r\text{ even}&r\text{ odd}&w& a\text{ at least}\\
+\hline
+6&2&1&(9,2,10)&(5,1,3)&3&10\\
+7&10&5b&(9,2b,50b^2)&(13,3b,105b^2)&7&14\\
+10&4&3&(17,6,162)&(9,3,45)&4&14
+\end{array}
+\]
+In each row $w<c$ and $wc\leq H$. For $s=6,10$, $F(x)=P_s(x)$;
+for $s=7$, $F(x)\equiv P_7(2x)=10x^2-3x\pmod M$. In the last
+case the actual nonnegative polygonal value is bounded by $10x^2$.
+The two values in the three rows consequently sum to less than
+$4M^2/9$, $20M^2/49$, and $8M^2/16$, respectively.
+Each is at most $M^2/2$. For $s=7,10$ the finite residue checks in
+Section~\ref{sec:finite} cover the six exponents $8\leq a\leq13$
+using ordinary indices $i,j<M/4$. There
+$P_7(i)\leq5i^2/2$ and $P_{10}(i)\leq4i^2$, so again the sum is
+less than $M^2/2$.
+
+\subsection{Octagonal numbers}
+Here $F(x)=P_8(x)=3x^2-2x$ and $M=2\cdot3^a$. Put
+$h=2\cdot3^{\lceil a/2\rceil}$ and $H=3^{\lfloor a/2\rfloor}$.
+The identities for $c=10$, $d=3$ are
+\[
+ F(10v-3)+F(v)=101F(v)+33,\qquad F'(10v-3)=10F'(v).
+\]
+To obtain a solution of the first congruence modulo $h$, choose
+$e\in\{0,1\}$ congruent to $r-1$ modulo $2$. Writing $v=2t+e$ gives
+\[
+ 101F(2t+e)+33
+ =2\bigl(606t^2+(606e-202)t\bigr)+101F(e)+33.
+\]
+The constant has parity $r$, and the polynomial inside parentheses
+permutes the residues modulo $h/2$. Indeed, its divided difference
+$606(t+t')+606e-202$ is prime to $3$. Choose $0\leq t<h/2$
+solving the resulting congruence and take $u=(10v-3)\bmod h$.
+Then $F'(v)=6v-2$ is a unit modulo $H$. For $a\geq8$ we have $H\geq81$,
+so Lemma~\ref{lem:lift} with $w=6$ gives $i,j<M/6$. For $4\leq a\leq7$
+the residue checks below give $11i,11j<2M$; this weaker bound also holds
+for $a\geq8$. Thus $P_8(i)+P_8(j)<24M^2/121<2M^2/9$, as required.
+
+\section{Finite verification}\label{sec:finite}
+We describe all finite calculations needed by the proof.
+First find all practical integers $p\leq512$ by their defining
+divisor-subset sums. In a bit vector indexed from zero, start with
+bit zero set. For each divisor $d$ replace $b$ by $b\mathbin{|}(b\ll d)$.
+After processing the divisors, the set bits are exactly their distinct
+subset sums. Declare $p$ practical precisely when bits $1,\ldots,p$
+are all set. Let $B$ be the mask whose set bits are these positive
+practical integers. For each initial cutoff $N$ in the first table,
+put $V=\{P_s(k):k\geq0,\ P_s(k)\leq N\}$ and define
+\[
+ \operatorname{spread}(b,V)=\mathop{\bigvee}_{v\in V}(b\ll v).
+\]
+Every position from $1$ through $N$ is set in
+$\operatorname{spread}(\operatorname{spread}(B,V),V)$.
+Indeed a bit is set exactly when the position is a sum of a checked
+practical integer and two of the listed polygonal values.
+
+For each intermediate modulus $M$ and index limit $K$, compute
+\[
+R=\{P_s(k)\bmod M:0\leq k<K\},\qquad
+b=\operatorname{spread}(\operatorname{spread}(1,R),R).
+\]
+Since the unreduced sum is at most $2M-2$, the lowest $M$ bits of
+$b\mathbin{|}(b\gg M)$ record every resulting residue.
+All these bits are set for the parameters below.
+\[
+\begin{array}{c|c|l}
+s&M&K\\
+\hline
+7,10&2^a,\ 8\leq a\leq13&M/4\\
+8&2\cdot3^a,\ a=4,5,6,7&30,89,266,796\text{ respectively}.
+\end{array}
+\]
+In the last row $11(K-1)<2M$ for each pair. These calculations, the
+scale intervals, and \eqref{eq:window} prove Theorem~\ref{thm:main}.
+
+The accompanying \texttt{verify\_finite.py} reproduces every finite check
+above using only the Python standard library. In the accompanying Lean
+source \texttt{Conjecture14.lean}, the declaration
+\texttt{SomuTran.conjecture14} combines six integer statements.
+The Lean finite certificates evaluate bit operations or explicit witnesses
+in the kernel and establish their connection to the representation predicate.
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{st} S. T. Somu and D. V. K. Tran, On sums of practical numbers
+and polygonal numbers, \emph{Journal of Integer Sequences} \textbf{27} (2024),
+Article 24.5.1. \url{https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf}.
+\bibitem{stcode} D. V. K. Tran, Computational supplement to
+\emph{On Sums of Practical Numbers and Polygonal Numbers} (2024).
+\url{https://github.com/ducvktran/On-Sums-of-Practical-Numbers-and-Polygonal-Numbers}.
+\bibitem{margen} M. Margenstern, Les nombres pratiques: th\'eorie,
+observations et conjectures, \emph{Journal of Number Theory} \textbf{37}
+(1991), 1--36.
+\bibitem{phys9} \texttt{physbuzz}, A practical number and two nonagonal
+numbers, Lean source for OEIS A374416, Open Math Agents, November 27, 2026.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/8670}.
+\bibitem{phys11} \texttt{physbuzz}, A practical number and two hendecagonal
+numbers, Lean source for OEIS A375583, Open Math Agents, November 27, 2026.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/8639}.
+\end{thebibliography}
+\endgroup
+\end{document}
