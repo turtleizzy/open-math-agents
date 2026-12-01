@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
-TARGETS = ("DensityHarmonic", "DensitySourceStatement", "DensityQuantitativeStatement")
+TARGETS = ("DensityHarmonic", "DensitySourceStatement", "DensityQuantitativeStatement", "DensityRationalStatement")
 REQUIRED = {
     "SomuTran.Density.SourceStatement.representation_density_one_iff",
     "SomuTran.Density.SourceStatement.multiplicity_density_one",
@@ -23,6 +23,8 @@ REQUIRED = {
     "SomuTran.Density.SourceStatement.quantitative_multiplicity",
     "SomuTran.Density.SourceStatement.representationCount_eq",
     "SomuTran.Density.representations_of_reciprocals",
+    "SomuTran.Density.SourceStatement.rational_density",
+    "SomuTran.Density.SourceStatement.density_five_sixths_iff",
 }
 
 

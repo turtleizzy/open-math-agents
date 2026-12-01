@@ -19,7 +19,17 @@
     "DensityPrimeWindow": "b068b1ac102e319fffa16c2f9b1e401784176828e621cd23e42c55a8804c8ff4",
     "DensityRate": "1019bc69aa807769f382b85f2761b1ce5918978d22884700290f9c554c3bc40c",
     "DensityQuantitative": "2e1ec096abae376c1ef05ebc6e7295d1f57248b999a9d49941683f6bccaf1000",
-    "DensityQuantitativeStatement": "159934b808eb35929a1ba422db8d92f8cf10962cf499b0edd9f11dd0661be4fa"
+    "DensityQuantitativeStatement": "159934b808eb35929a1ba422db8d92f8cf10962cf499b0edd9f11dd0661be4fa",
+    "DensityPracticalSeed": "f7864e8501736e2a7c62bf0c49abb005e5a699c3a477d7a9f3946014d3f77186",
+    "DensitySeedRows": "545942734e5e07df223155be0eac44e5da4ef15f2d8ec881dd8a01de153a31ea",
+    "DensitySeedScale": "e284b29633fd45da3a161ebe8eb89908f69695196af205757b362f7da07ebcb7",
+    "DensitySeedTransfer": "de00e9f5a255eec8c365663617eb02724f3365ce1cde17d3d1a58661bab0a72a",
+    "DensityPeriodicApprox": "316cdb7496220a79d97ce0a7694a96c2a90a789fcc662cc9d1fef31ef68c5bde",
+    "DensityRational": "1bbcaf2fe092f2972cfae59763a330b6c2546d49da35dd401b7ba9263ec126b1",
+    "DensityExcludedScales": "2c8dcb24d906f349574ce82dd64ac418c3a67963986bdf5299d67fd5c278d33b",
+    "DensityFiveSixths": "f800ac40a3452ce34a54ad1d0fd9d160fa6d714638812eda323283d35e0c146a",
+    "DensityExtraObstruction": "7d0cc0fee08980be74fa077653c991578f552c5aad22556eb5af549493ef2eff",
+    "DensityRationalStatement": "6b5d651b8bf78ce2c422bf45f594d2e95f6cfede707f4b77b1e2b20c36a176b8"
   },
   "theorems_and_axioms": {
     "SomuTran.Density.ordinary_root_multiplicity": [
@@ -153,6 +163,86 @@
       "propext"
     ],
     "SomuTran.Density.SourceStatement.quantitative_multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.bounded_practical_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.seedRow_of_large_practical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.many_of_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.almost_all_seeded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.large_outside_seed_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.density_of_periodic_with_negligible_errors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.density_by_prime_seed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.multiplicity_density_rational": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.representation_density_rational": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.Excluded.many_of_abundance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.Excluded.multiplicity_density_five_sixths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.Excluded.representation_density_five_sixths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.Excluded.exceptional_count_extra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.Excluded.multiplicity_density_five_sixths_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.rational_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.density_five_sixths_iff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
