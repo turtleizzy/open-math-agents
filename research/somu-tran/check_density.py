@@ -93,7 +93,11 @@ def main():
     parser.add_argument("--lean", type=Path)
     parser.add_argument("--practical-source", type=Path)
     parser.add_argument("--json", type=Path, help="Save the source hashes and checked axiom reports.")
+    parser.add_argument("--export-oleans", type=Path, help="Export verified oleans to a new or empty directory.")
     args = parser.parse_args()
+    export_dir = args.export_oleans.resolve() if args.export_oleans else None
+    if export_dir and export_dir.exists() and (not export_dir.is_dir() or any(export_dir.iterdir())):
+        raise SystemExit("--export-oleans requires a new or empty directory.")
     formal = locate_formal(args.formal_conjectures)
     revision = run(["git", "-C", formal, "rev-parse", "HEAD"], capture_output=True).stdout.strip()
     if revision != PIN:
@@ -158,8 +162,14 @@ def main():
         for name in TARGETS:
             compile_module(name)
 
-    if not REQUIRED <= reports.keys():
-        raise SystemExit(f"Missing final axiom reports: {sorted(REQUIRED - reports.keys())}")
+        if not REQUIRED <= reports.keys():
+            raise SystemExit(f"Missing final axiom reports: {sorted(REQUIRED - reports.keys())}")
+        if export_dir:
+            export_dir.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=export_dir.parent, prefix="density-export-") as tmp_export:
+                ready = Path(tmp_export) / "oleans"
+                shutil.copytree(output, ready)
+                os.replace(ready, export_dir)
     report = {"formal_conjectures": revision, "lean": version, "modules_sha256": hashes,
               "theorems_and_axioms": reports}
     if args.json:
