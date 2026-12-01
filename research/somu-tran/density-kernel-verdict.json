@@ -13,7 +13,13 @@
     "DensityObstruction": "a29d8f40f1e776948fe7c059e91b01846468705bfce319ffe833ac8c8aa4245a",
     "DensityRows": "d7a0e6ad3c3d0db873ae629d0f37250697304844e372fba69c3f35c5dd2dc4a1",
     "DensityClassification": "e5ebdcea312ca4a002628b7cdb041ae1468ae44547725479253ecb51142935bb",
-    "DensitySourceStatement": "f9b62f1f10d7072c08ab7c36fda29866d47ce09e0ebf0520ffa98dab69a1ccb6"
+    "DensitySourceStatement": "f9b62f1f10d7072c08ab7c36fda29866d47ce09e0ebf0520ffa98dab69a1ccb6",
+    "DensityMoments": "6c153afdc65d2f1813d51ba28eb563587bc5fcede9ccfc7187f2c8e27b862512",
+    "DensityExceptional": "d24ebafcecfdff2c80f4ee06a95c7ba1d806db44167e3e7d930a10932f4fd987",
+    "DensityPrimeWindow": "b068b1ac102e319fffa16c2f9b1e401784176828e621cd23e42c55a8804c8ff4",
+    "DensityRate": "1019bc69aa807769f382b85f2761b1ce5918978d22884700290f9c554c3bc40c",
+    "DensityQuantitative": "2e1ec096abae376c1ef05ebc6e7295d1f57248b999a9d49941683f6bccaf1000",
+    "DensityQuantitativeStatement": "159934b808eb35929a1ba422db8d92f8cf10962cf499b0edd9f11dd0661be4fa"
   },
   "theorems_and_axioms": {
     "SomuTran.Density.ordinary_root_multiplicity": [
@@ -102,6 +108,51 @@
       "propext"
     ],
     "SomuTran.Density.SourceStatement.exceptional_lower_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.quantitative_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.prime_window_reciprocal_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.prime_window_card_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.exists_prime_power_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.exists_power_window_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.power_window_rate_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.quantitative_multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.representationCount_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.quantitative_multiplicity": [
       "Classical.choice",
       "Quot.sound",
       "propext"

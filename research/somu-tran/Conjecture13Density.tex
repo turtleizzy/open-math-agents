@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{R_s}
+\title{A density version of the practical-plus-polygonal conjecture}
+\author{Prepared for \texttt{turtleizzy}}
+\date{}
+\begin{document}
+\maketitle
+For an integer $s\ge4$ let $P(k)=((s-2)k^2-(s-4)k)/2$ for $k\ge0$.
+Write $\R(n)$ for the number of such indices $k$ for which $n-P(k)$ is
+positive and practical. Somu and Tran conjecture that $\R(n)>0$ eventually
+when $s\not\equiv0,4\pmod{12}$, and exhibit an obstruction for the two
+excluded classes.~\cite[Conjecture 13 and Proposition 12]{st}
+\begin{theorem}
+There is an absolute $c>0$ with the following property. Fix
+$s\ge4$ with $s\not\equiv0,4\pmod{12}$. There is $\eta_s>0$ such that,
+for all sufficiently large $X$, all but
+$O_s(X\exp(- (\log X)^{\eta_s}))$ positive integers $n\le X$ satisfy
+\[
+ \R(n)\ \ge\ \exp\!\left(c\frac{\log X}{\log\log X}\right).
+\]
+In particular the integers representable by one practical and one
+ordinary $s$-gonal number have density one exactly when
+$s\not\equiv0,4\pmod{12}$. The conjecture that there are only finitely
+many exceptions in these classes remains open in general.
+\end{theorem}
+
+\paragraph{A deterministic construction.}
+Write $A=s-2$, $B=s-4$, $\Delta(n)=B^2+8An$. For $y\ge5$, call a prime
+$p\in[5,y]$ good for $n$ if $p\nmid A$ and $\Delta(n)$ is a nonzero
+square modulo $p$. Let $Q$ be the set of good primes and $q=\prod_{p\in Q}p$.
+For every good prime the equation $P(k)\equiv n\pmod p$ has exactly two
+solutions, since $8A P(k)+B^2=(2Ak-B)^2$.
+
+Somu and Tran's proof for two polygonal summands builds a geometric
+sequence of practical moduli, increases their divisor sums by adding
+prime factors, and uses the Chinese remainder theorem.~\cite[pp.~6--8]{st}
+Here the added primes depend on $n$, through the splitting of $\Delta(n)$.
+We construct the practical moduli $M=bq$ in a geometric progression.
+If $s$ is odd, use $b=2^j$ and $k=2u$. Then
+$P(2u)=2Au^2-Bu$ permutes the residues modulo $2^j$: the difference at
+two arguments is their difference times an odd number. If $s\equiv2\pmod4$,
+take $b=2^j$ and $k=u$. The polynomial $(A/2)u^2-(B/2)u$ has even
+quadratic and odd linear coefficient, so the same argument applies.
+The remaining possibility is $s\equiv8\pmod{12}$. Use $b=2\cdot3^j$
+and $k=u$. The quadratic coefficient $A/2$ is divisible by $3$ and the
+linear coefficient $-B/2$ is a unit modulo $3$, so the polynomial permutes
+the residues modulo $3^j$. Modulo $2$ its value is $u$, giving a unique
+root modulo $b$ by the Chinese remainder theorem.
+
+Choose the first $j$ with $b\ge y$, so $b\le3y$. For this and subsequent
+$j$, $b$ is practical. This follows from the Stewart--Sierpiński criterion,
+starting with a power of $2$, or with $2$ and adjoining a power of $3$.
+The same criterion or the practical multiplication lemma of Somu and Tran
+shows that adjoining each prime of $Q$ preserves practicality: the prime
+is at most $y\le b\le\sigma(b)$, and later divisor sums are at least as
+large.~\cite[Lemma 4]{st} Also
+\[
+ \frac{\sigma(M)}M=\frac{\sigma(b)}b\prod_{p\in Q}(1+1/p)
+ \ge \exp\!\left(\frac12\sum_{p\in Q}\frac1p\right).
+\]
+If the sum of reciprocals is at least $L_0=2\log(72s)$, this ratio is
+at least $72s$. The congruences give $2^{|Q|}$ distinct residues of $u$
+modulo $M$. Choose their representatives in $[0,M)$, giving distinct
+ordinary indices $0\le k<2M$. Each satisfies $P(k)<2sM^2$. For
+\[
+                   2sM^2<n\le72sM^2
+\]
+every residual $n-P(k)$ is a positive multiple $Mt$ with $t\le\sigma(M)$
+and is practical by the same multiplication lemma. Successive $M$ have
+ratio at most three, so these intervals overlap. Their union contains
+every integer exceeding $2s(3yq)^2$.
+
+\paragraph{How often the construction applies.}
+Take $y=\lfloor(\log X)/100\rfloor$. We use only the elementary bounds
+$\prod_{p\le t}p\le4^t$ and $\pi(t)\ge c_0t/\log t$ for all large
+$t$, with an absolute $c_0>0$. For the first, the primes in $(k,2k]$
+divide $\binom{2k}{k}$ and the usual binomial induction gives the primorial
+bound. For the second, at dyadic $t=2^j$ the central binomial coefficient
+is between $2^{t/2}$ and $t^{\pi(t)}$: the exponent of each prime in it is
+at most $\lfloor\log_p t\rfloor$ by Legendre's formula. The general lower
+bound follows by taking the preceding power of two.
+In particular $q\le4^y$ and $2s(3yq)^2<\sqrt X$ for all large $X$.
+We may discard $n\le\sqrt X$.
+
+On residues modulo $W=\prod_{5\le p\le y,\ p\nmid A}p$, the goodness
+indicators $I_p$ are independent Bernoulli variables with success
+probability $(p-1)/(2p)\ge1/3$. Indeed $n\mapsto\Delta(n)$ is an affine
+bijection modulo each eligible prime. Let $N$ be the number of these primes.
+We have $N\ge c_0y/(2\log y)$ eventually. Since
+$\mathbb E e^{-|Q|}\le\exp(-N/6)$, the probability of $|Q|<N/12$ is
+at most $e^{-N/12}$.
+
+To bound $L=\sum I_p/p$, choose a fixed $0<\delta<1/2$ depending on $s$
+and put $z=y^\delta$. For every eligible $p>z$,
+\[
+ \mathbb E e^{-z I_p/p}
+ =1-\frac{p-1}{2p}(1-e^{-z/p})\le e^{-z/(6p)} .
+\]
+Partial summation gives
+$\sum_{z<p\le y}1/p\ge c_0\log(\log y/\log z)-1
+=c_0\log(1/\delta)-1$, using $\pi(z)/z\le1$. Eventually all primes
+above $z$ avoid the fixed factors of $6A$. Take $\delta$ small enough
+that this lower bound exceeds $6(L_0+1)$. Markov's inequality and
+independence then give $\Pr(L<L_0)\le e^{zL_0}\mathbb E e^{-z L}\le e^{-z}$.
+
+Each residue class occurs at most $X/W+1$ times up to $X$.
+Thus at most $\sqrt X+(X+W)(e^{-z}+e^{-N/12})$ integers fail the
+construction or its multiplicity bound. We have $W\le4^y<X$, and the
+stated exceptional estimate follows, for example with $\eta_s=\delta/2$.
+On the remaining inputs $2^{|Q|}\ge 2^{N/12}$ gives the claimed
+multiplicity with absolute $c>0$.
+
+For $s\equiv0,4\pmod{12}$, the proof of Proposition 12(a) of Somu and Tran
+gives a residue class modulo $12$ containing only $O_s(\sqrt X)$
+represented integers through $X$. The lower density of exceptions there is
+at least $1/12$, completing the classification.~\cite{st}
+
+\begin{thebibliography}{1}
+\bibitem{st} S. T. Somu and D. V. K. Tran, On sums of practical numbers
+and polygonal numbers, \emph{Journal of Integer Sequences} 27 (2024),
+24.5.1. \url{https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf}.
+\end{thebibliography}
+\end{document}

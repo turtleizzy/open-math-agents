@@ -15,13 +15,37 @@ HERE = Path(__file__).resolve().parent
 PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_REPORT = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
-TARGETS = ("DensityHarmonic", "DensitySourceStatement")
+TARGETS = ("DensityHarmonic", "DensitySourceStatement", "DensityQuantitativeStatement")
 REQUIRED = {
     "SomuTran.Density.SourceStatement.representation_density_one_iff",
     "SomuTran.Density.SourceStatement.multiplicity_density_one",
     "SomuTran.Density.SourceStatement.exceptional_lower_density",
+    "SomuTran.Density.SourceStatement.quantitative_multiplicity",
+    "SomuTran.Density.SourceStatement.representationCount_eq",
     "SomuTran.Density.representations_of_reciprocals",
 }
+
+
+def code_without_comments(source):
+    """Strip Lean line comments and nested block comments for the tactic scan."""
+    parts = []
+    depth = index = 0
+    while index < len(source):
+        if depth == 0 and source.startswith("--", index):
+            end = source.find("\n", index)
+            index = len(source) if end < 0 else end
+        elif source.startswith("/-", index):
+            parts.append(" ")
+            depth += 1
+            index += 2
+        elif depth and source.startswith("-/", index):
+            depth -= 1
+            index += 2
+        else:
+            if not depth:
+                parts.append(source[index])
+            index += 1
+    return "".join(parts)
 
 
 def run(args, **options):
@@ -35,7 +59,7 @@ def locate_formal(explicit):
         return Path(os.environ["FORMAL_CONJECTURES_DIR"]).resolve()
     for start in (HERE, Path.cwd()):
         for root in (start, *start.parents):
-            for candidate in (root, root / ".tooling/formal-conjectures", root / "formal-conjectures"):
+            for candidate in (root, root / ".tooling/formal-conjectures", root / ".oma/formal-conjectures", root / "formal-conjectures"):
                 if (candidate / "FormalConjecturesForMathlib").is_dir():
                     return candidate
     raise SystemExit("Pass --formal-conjectures PATH to the built, pinned Formal Conjectures checkout.")
@@ -99,6 +123,8 @@ def main():
             source = sources[name]
             data = source.read_bytes()
             body = data.decode()
+            if re.search(r"\b(sorryAx|sorry|admit|native_decide|axiom)\b", code_without_comments(body)):
+                raise SystemExit(f"Untrusted declaration or tactic in {source.name}.")
             for spec in re.findall(r"^import\s+([\w.]+)\s*$", body, re.MULTILINE):
                 if spec in sources:
                     compile_module(spec)
