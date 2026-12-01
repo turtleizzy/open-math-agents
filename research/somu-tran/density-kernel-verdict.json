@@ -1,0 +1,110 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules_sha256": {
+    "DensityRoots": "2985485ba6657c68cb7ff3681e1787d7aebde3eb97bb1b4b90fce89784d02899",
+    "Practical": "086c6b21e6644651e17fe8802ddba046d345b423b4bc490a10bed25d735f43f6",
+    "DensityPractical": "b7947425e27d02d568229a3b6c1b11d68c8c661912cea3856a326588dbd982cb",
+    "DensityTail": "0d19d0912e78533238118dc7cd011f381b105a7b7aa23dd9395b7e1000427497",
+    "DensityHarmonic": "6ac602cfddacc6b6e856e01dd7a933d2967c5c89eb521c4a0ea4817f6536d266",
+    "DensityLocalMean": "814677505aafe17a23e98907b6a56fa107d7d498282861b66cc9a38a5643a506",
+    "DensityPeriodMean": "f2c261abfaa44338f0dfdddd3f6db8bca7f6e0bcd2dfe200f81812cc54d4130f",
+    "DensityPeriodic": "b01928c04c587a4282b3aef77e70e36eb3426fe737e4e010360fc30c2eaf36a7",
+    "DensityObstruction": "a29d8f40f1e776948fe7c059e91b01846468705bfce319ffe833ac8c8aa4245a",
+    "DensityRows": "d7a0e6ad3c3d0db873ae629d0f37250697304844e372fba69c3f35c5dd2dc4a1",
+    "DensityClassification": "e5ebdcea312ca4a002628b7cdb041ae1468ae44547725479253ecb51142935bb",
+    "DensitySourceStatement": "f9b62f1f10d7072c08ab7c36fda29866d47ce09e0ebf0520ffa98dab69a1ccb6"
+  },
+  "theorems_and_axioms": {
+    "SomuTran.Density.ordinary_root_multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.practical_multiplicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.practical_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.positive_practical_representations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.representations_of_reciprocals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.periodic_exception_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.density_one_from_periodic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.exceptions_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.exceptional_lower_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.excluded_not_density_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.density_many_of_periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.density_classification_of_periods": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.period_certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.multiplicity_density_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.representation_density_one_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.representation_density_one_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.multiplicity_density_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.exceptional_lower_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
