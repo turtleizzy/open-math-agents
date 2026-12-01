@@ -11,6 +11,8 @@ Write \(D=\lfloor\sqrt{n/\lfloor n^{1/4}\rfloor}\rfloor\), where the division in
 
 The proof first treats the fixed coprimality parameter 2. Partial summation of the quantitative prime number theorem gives a summable error for the harmonically weighted von Mangoldt function. Möbius inversion and summation over dyadic intervals yield the two limiting Möbius sums. Absolute convergence of the convolution with the fixed kernel then gives a limiting mass of at least \(9/8\) and a coefficient error tending to zero after multiplication by \(\log D\). A uniform bound on the extra prime factors of an arbitrary even input transfers the strict margin above one to the catalogue expression.
 
+The combined theorem uses the same even input in the main-term and progression estimates. For all sufficiently large even \(n\), the signed short-divisor sum is strictly greater than \(4n/5\). Its inner sum runs over primes \(x\le n-2\) coprime to \(n\) with \(d\mid n-x\), weighting each prime by \(\log x\). The proof uses the pinned Bombieri–Vinogradov theorem for the progression error. This statement leaves the other divisors in the full Goldbach reduction to be controlled.
+
 ## Reproduce the kernel check
 
 The checker requires the project's pinned Formal Conjectures checkout with its built Mathlib and a local Bombieri–Vinogradov checkout at commit `7a1748306e026825ed6a5555516cc2f28989b2ac` with its Lake dependencies installed. The latter supplies `PrimeNumberTheoremAnd.MediumPNT` and `PrimeNumberTheoremAnd.Consequences` at commit `0f15a38c619298b5cd786d39a84dd4bb8997324c`. Both environments use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`.
@@ -23,3 +25,13 @@ python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asympto
 ```
 
 The checker copies the research sources and the two original catalogue reductions into the build directory, compiles them in import order, and checks every printed axiom list. A fresh directory gives a clean local rebuild. A later invocation can select another root in that same directory. Reuse requires matching hashes for the local source, its imported local compiled modules and its own compiled output, under the recorded external dependency revision and binary hashes. The verdict JSON records the exact source closure, hashes, timings, and declarations for the selected roots. Supported intermediate roots include `MoebiusBaseLimits`, `BaseMoment`, `FixedMainLimit`, `FixedCoefficientLimit`, and `UniformTransfer`. Repeat `--root` to check several at once. The environment variables `OMA_REPO`, `OMA_FC`, and `ELAN_HOME` can identify checkouts and toolchains outside the workspace.
+
+To check both the main term and the short-divisor conclusion, add the second root in the same directory.
+
+```sh
+python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py \
+  --root MainTermAsymptotic --root ShortDivisorsAsymptotic \
+  --build /tmp/goldbach-asymptotic --json /tmp/goldbach-short-divisors.json
+```
+
+For this second command, the checker also builds the weighted Bombieri–Vinogradov assembly and the imported reciprocal-totient, prime-power, and monotonicity lemmas from the pinned dependency. The local correction excludes primes dividing the input before the signed lower bound is assembled.

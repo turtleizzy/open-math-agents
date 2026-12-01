@@ -1,0 +1,76 @@
+{
+  "local_files": {
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/BaseAbsolute.lean": "7d3b26857e7a249d30e6cd9625429d07e19dbd4945eacf435d6ab8b732858116",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/BaseEuler.lean": "f33f3630a27817466ba992bdcf7ce0ace4758ab79ee7309b752159c5d6f91496",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/BaseMoment.lean": "986335be33176eec408f572c62803267ed74a5a5c53cc2e6b044a7571561c213",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/Convolution.lean": "2d045eec85a8e574e6c72b47c02f546e2fb632259404bb6bd5aa12cd9dcdd88c",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ConvolutionEuler.lean": "2d7582ec38c5ee920be98c32696f47f709431fc5f2fc0c99f19b33a17974c71e",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ConvolutionMoment.lean": "00fe903f2e19b010097fbf31a05d064ced85b41890dd0a824e5a0e45dd23bbf2",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ConvolutionProject.lean": "dfc0534d7184020df4996dcade65ba34eba9556c7358679d95e3b5e33c7664ed",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ConvolutionSums.lean": "c8b8f46d4a2758faaf2e6fac4d754a42cbbdb926439b89de17cc990fddd3a986",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ConvolutionTail.lean": "c4c3d27659fd0917467bac11a081e06628bdf5552487ff83e066be60e9af6afc",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/Cutoff.lean": "35550bdb5a82a528f659e746c068d753fdf813f90eda24e9efebf843f67a3261",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/FixedCoefficientLimit.lean": "ca28c9700522f7a133f4adac3a25df133961c74071c2cdccf86f86e0219fb095",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/FixedMainLimit.lean": "b88d934f470f7fea805e4cd95db9b63640eafe3d594a2a6d4b57eb1b6bd30cfb",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/HarmonicMangoldtPNT.lean": "3a676141dc83a6ce9e4b28ba63d45f3b439ab4d9ea428e77c6b5bfb3a0f70999",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainFiniteWeights.lean": "cf521d3f552a2560523e3b21e51e8e0cf262d97fbbe03c4515450dfe483e2014",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainShortDivisors.lean": "0fe3e2cd5a3ccbca70766612cbb8c58260d5b58e81f04b3e4bae4c7ffd259ba9",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.lean": "fae6d1574dfcdc1091faac19bd72530d5b82ec26b32041f2e90f1dc9b10bf7ad",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.md": "29a56a34d781558d2da400d200261331cdef2d04557c327e260190e9fc274869",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBandSum.lean": "bf2c65902a6787826f1ce65a264d8ff50a94ce60547101c2f4976a03b09fc211",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBaseLimits.lean": "7f0b9f2a187cdff9d0b2b24e66f39235b0cee3effd1c833e44d22fa6a7381637",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusDilation.lean": "816a834d1c32acd082f2048068d2c0b086e15cb5050da3b7adb6e155b9a03f7a",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusTransfer.lean": "e311d0163badd3465ca07af7e75c084935f8492d49a24405d842ecebf54482ef",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ShortDivisorsAsymptotic.lean": "f63f656c6fbb644846e92a0b3c5bd81f2cf7d92302eafcfd408f6a69e8f64fae",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformKernel.lean": "d764c9724aa6215eba4921e8feb293f22efe0ca354a5bf7390853ef33af6ffc9",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformTransfer.lean": "e069bc1bdd49efced8a4e56d5bbdb001aa1833408fb79c2c6771b77e850f1941",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py": "765120edd28eab6d9bb969a5a8c2ddf653340187abc1141c365379faed5d161d",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/main-term-asymptotic-verdict.json": "7e7d8e910e1b60f2439eae0871509cf6a1ea8115c8c1602e3389e2455350dfc3",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/short-divisors-asymptotic-verdict.json": "abd742d71a4326a59136929b7ec1030b1b8d9bd9e4b1ff09294f3694691602ee",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectConclusion.lean": "d7b988c217334ea54a91c59efc430918032368455ca7ccf6a4ba1822b93d9d70",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectFinite.lean": "1302e208193440a282386aa162b37c2942b063e7aa0b928091e07a731d0cd4b2",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectScale.lean": "2ca56c1602f19bbbb48ddc2e1265284c8c50dd6d04693e3cc21260c4446d9b27",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectTail.lean": "027e299d380968e6ea08e46c22e25efea56518798b29c7d09de4757197594422",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVVerifiedInputs.lean": "caf9d84820e87b056b0bbe2c1fdcc7ad25c40219b0ad573ff6e77638c7414dd2",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/FiniteLog.lean": "21549c14a3fd8c7090efcb3af2159d751e900ccdcef2c498375ecea203a562dc",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/PrimeDivisorCorrection.lean": "167e6d47a4ffba073816f1f3eff8a3e996513287871009028c8d26a0e0d1d557",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/check_full_finite.py": "e64ca92880ef152fc01848f3b59eb89751353c867b16973f92d1825ca01ef21d"
+  },
+  "original_catalogue_files": {
+    "reductions/GoldbachConjecture.goldbach.R2.H2.R1.lean": "3e114676338f58243c3112dcad8db1a3fcc1bdb63d6cc689e40dd2e539776643",
+    "reductions/GoldbachConjecture.goldbach.R2.lean": "f5ce0ca80a211f25c0407a0d951fd708de33d46af9e95119b8dc142a224826d8"
+  },
+  "pins": {
+    "bv": "7a1748306e026825ed6a5555516cc2f28989b2ac",
+    "catalogue": "fa8dd2e94d8ffad3d9167d7123d8c46a0325382b",
+    "external_oleans": {
+      "BombieriVinogradov.Assembly.WeightedBombieriVinogradov.Main": "9be65bd7e03028aa625fc4a46ee6ca169505b220567e6a85b7a79ab45a2871b8",
+      "BombieriVinogradov.Helpers.Nat.ReciprocalTotientSum": "9c19847f8d1a3223369244e8986eff9ddbaa387a955263974a5795e8761e784a",
+      "BombieriVinogradov.Proof.PrimeCountingConversion.PrimePowerError": "7f01b66512c1c9e7b71d7c563c98a95c4d829aa0bb0899b3419089077fb5819b",
+      "BombieriVinogradov.Proof.WeightedBombieriVinogradov.AverageMonotonicity": "028869ae1fadc0f06c4f17a5e4e3e17d17d883c832018660f08851feb8ce7a7d",
+      "FormalConjectures.Wikipedia.GoldbachConjecture": "91e7e7cb2122b2290868ab88dd91a0974139b6453b9c23ad6ee801de3dd2f44d",
+      "PrimeNumberTheoremAnd.Consequences": "21150923072e1dac5205e4bdc51df788b99517c549e8ba50ba6df0b8e0d32c54",
+      "PrimeNumberTheoremAnd.MediumPNT": "2a57f3c5a4aab6650312cde61b8245ebfc5c4bd9fa1fdb723f2c388b3b628ab7"
+    },
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "pnt": "0f15a38c619298b5cd786d39a84dd4bb8997324c"
+  },
+  "roots": {
+    "MainTermAsymptotic": {
+      "OMA.GoldbachMainTerm.eventual_catalogue_H1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ShortDivisorsAsymptotic": {
+      "OMA.GoldbachMainTerm.eventual_short_divisors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

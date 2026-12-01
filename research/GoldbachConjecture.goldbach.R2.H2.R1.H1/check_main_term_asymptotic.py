@@ -21,7 +21,9 @@ from check_full_finite import CATALOGUE_PIN, FORMAL_PIN, REDUCTIONS, STANDARD, c
 BV_PIN = "7a1748306e026825ed6a5555516cc2f28989b2ac"
 PNT_PIN = "0f15a38c619298b5cd786d39a84dd4bb8997324c"
 MATHLIB_PIN = "0df444a360eaa60ab8c11dca51a86af692955474"
-EXTERNAL = {"PrimeNumberTheoremAnd.MediumPNT", "PrimeNumberTheoremAnd.Consequences"}
+def external_module(name):
+    return name.startswith(("PrimeNumberTheoremAnd.", "BombieriVinogradov."))
+
 IMPORT = re.compile(r"^import\s+([\w.]+)\s*$", re.M)
 PRINT = re.compile(r"^#print axioms ([\w.]+)\s*$", re.M)
 REDUCTION = {
@@ -52,11 +54,15 @@ def local_source(name, repo):
         return data
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("Unsupported local module " + name)
-    return ((WEIGHTED if name == "FiniteLog" else HERE) / (name + ".lean")).read_bytes()
+    choices = [folder/(name+".lean") for folder in (HERE,WEIGHTED)]
+    matches = [path for path in choices if path.is_file()]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one local source for {name}, found {matches}.")
+    return matches[0].read_bytes()
 
 
 def prepare(roots, src, repo):
-    sources, dependencies = {}, {}
+    sources, dependencies, external = {}, {}, set()
 
     def visit(name):
         if name in sources:
@@ -68,18 +74,19 @@ def prepare(roots, src, repo):
             dest.write_bytes(data)
         sources[name] = dest
         deps = set(IMPORT.findall(data.decode()))
-        dependencies[name] = {dep for dep in deps
-                              if not dep.startswith(("Mathlib", "FormalConjectures.")) and dep not in EXTERNAL}
+        external.update(dep for dep in deps if external_module(dep))
+        dependencies[name] = {dep for dep in deps if not dep.startswith(("Mathlib", "FormalConjectures."))
+                              and not external_module(dep)}
         for dep in sorted(dependencies[name]):
             visit(dep)
 
     for root in roots:
         visit(root)
-    return sources, dependencies
+    return sources, dependencies, external
 
 
-def external_build(args):
-    repo, formal, lean, version, libraries = check_tools(args)
+def external_build(args, external, tools):
+    repo, formal, lean, version, libraries = tools
     bv = args.bv_project.resolve()
     pnt = bv / ".lake/packages/PrimeNumberTheoremAnd"
     for checkout, pin in ((bv, BV_PIN), (pnt, PNT_PIN),
@@ -89,7 +96,7 @@ def external_build(args):
             raise ValueError("Wrong dependency revision at " + str(checkout))
     lake = lean.with_name("lake")
     env = dict(os.environ, PATH=str(lean.parent) + os.pathsep + os.environ["PATH"])
-    subprocess.run([lake, "build", *["+"+mod+":olean" for mod in sorted(EXTERNAL)]],
+    subprocess.run([lake, "build", *["+"+mod+":olean" for mod in sorted(external)]],
                    cwd=bv, env=env, check=True)
     package = pnt/".lake/build/lib/lean"
     project_mod = "FormalConjectures.Wikipedia.GoldbachConjecture"
@@ -98,31 +105,43 @@ def external_build(args):
         subprocess.run([lake, "build", "+" + project_mod + ":olean"], cwd=formal, env=env, check=True)
     pins = {"lean": version, "formal": FORMAL_PIN, "catalogue": CATALOGUE_PIN,
             "bv": BV_PIN, "pnt": PNT_PIN, "mathlib": MATHLIB_PIN}
-    pins["external_oleans"] = {mod: digest(package/(mod.replace(".", "/")+".olean")) for mod in EXTERNAL}
+    project_lib = bv/".lake/build/lib/lean"
+    pins["external_oleans"] = {
+        mod: digest((project_lib if mod.startswith("BombieriVinogradov.") else package) /
+                    (mod.replace(".", "/")+".olean")) for mod in external}
     pins["external_oleans"][project_mod] = digest(official)
     # Prefer the formal project's Mathlib and permit only the pinned external package libraries.
-    return repo, lean, pins, [*libraries, package, *sorted((bv/".lake/packages").glob("*/.lake/build/lib/lean"))]
+    return lean, pins, [*libraries, project_lib, package, *sorted((bv/".lake/packages").glob("*/.lake/build/lib/lean"))]
 
 
 def build(args, work):
-    repo, lean, pins, libraries = external_build(args)
+    toolchain = check_tools(args)
+    repo = toolchain[0]
     src, lib, logs = (work / p for p in ("src", "lib", "logs"))
     state = work / "passes.json"
-    if not state.exists() and any(p.name != ".check.lock" for p in work.iterdir()):
+    managed = work / ".main-term-checker"
+    if not state.exists() and not managed.exists() and any(p.name != ".check.lock" for p in work.iterdir()):
         raise ValueError("A first build requires an empty directory.")
+    managed.write_text("Staged sources for the Goldbach signed main-term checker.\n")
     for p in (src, lib, logs):
         p.mkdir(exist_ok=True)
-    prior = json.loads(state.read_text()) if state.exists() else {"pins": pins, "modules": {}}
-    if prior["pins"] != pins:
-        raise ValueError("The recorded dependency pins or binaries changed; use an empty build directory.")
-    modules = prior["modules"]
     roots = args.root or ["MainTermAsymptotic"]
-    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [lib, *libraries])))
+    paths, deps, external = prepare(roots, src, repo)
+    lean, pins, libraries = external_build(args, external, toolchain)
+    prior = json.loads(state.read_text()) if state.exists() else {"pins": pins, "modules": {}}
+    checked_pins = prior["pins"]
+    if any(checked_pins.get(k) != v for k,v in pins.items() if k != "external_oleans"):
+        raise ValueError("The pinned toolchain changed; use an empty build directory.")
+    old_external = checked_pins["external_oleans"]
+    if any(name in old_external and old_external[name] != value for name,value in pins["external_oleans"].items()):
+        raise ValueError("A pinned external binary changed; use an empty build directory.")
+    old_external.update(pins["external_oleans"])
+    modules = prior["modules"]
     completed = {}
+    env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [lib, *libraries])))
     marker = state.with_suffix(".partial")
     marker.write_text(json.dumps(prior, sort_keys=True, indent=2)+"\n")
     marker.replace(state)
-    paths, deps = prepare(roots, src, repo)
 
     def verify(name):
         source = paths[name]
