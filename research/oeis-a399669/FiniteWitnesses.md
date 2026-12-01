@@ -31,3 +31,5 @@ python3 research/oeis-a399669/check_witness_blocks.py /tmp/witness-batches --gen
 python3 research/oeis-a399669/check_witness_blocks.py /tmp/witness-batches --pilot
 python3 research/oeis-a399669/check_witness_batches.py /tmp/witness-batches --jobs 6
 ```
+
+The catalogue’s one-file checker independently accepted the full 500-block proof against the exact reduction child on Lean 4.33.1. Its compact calculation regenerates the masks in Lean. The only axioms it reports are `propext`, `Classical.choice` and `Quot.sound`. [Official checker verdict](finite-prefix-official-verdict.json)
