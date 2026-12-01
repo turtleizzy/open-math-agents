@@ -35,3 +35,21 @@ python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asympto
 ```
 
 For this second command, the checker also builds the weighted Bombieri–Vinogradov assembly and the imported reciprocal-totient, prime-power, and monotonicity lemmas from the pinned dependency. The local correction excludes primes dividing the input before the signed lower bound is assembled.
+
+## Exact lower limit on the even inputs
+
+Let
+
+\[
+G=2\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right),
+\]
+
+where the product runs over the odd primes. The lower limit of the signed main term along the even integers is exactly \(G\). The signed main term tends to \(G\) along the subsequence \(n=2^{k+1}\). The independently proved bound \(G\ge9/8\) gives a rational lower estimate.
+
+For every fixed \(c<G\), the signed short-divisor sum exceeds \(cn\) for all sufficiently large even \(n\). In particular this holds for every \(c<9/8\). The threshold may depend on \(c\).
+
+```sh
+python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py \
+  --root UniformMargin --root ShortDivisorMargin \
+  --build /tmp/goldbach-asymptotic --json /tmp/goldbach-margin.json
+```

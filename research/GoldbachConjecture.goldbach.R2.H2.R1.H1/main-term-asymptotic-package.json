@@ -16,16 +16,19 @@
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainFiniteWeights.lean": "cf521d3f552a2560523e3b21e51e8e0cf262d97fbbe03c4515450dfe483e2014",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainShortDivisors.lean": "0fe3e2cd5a3ccbca70766612cbb8c58260d5b58e81f04b3e4bae4c7ffd259ba9",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.lean": "fae6d1574dfcdc1091faac19bd72530d5b82ec26b32041f2e90f1dc9b10bf7ad",
-    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.md": "29a56a34d781558d2da400d200261331cdef2d04557c327e260190e9fc274869",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.md": "92af4b5087a406f687d85e602365219a299f0390ddd549a5d3923eb937a9605e",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBandSum.lean": "bf2c65902a6787826f1ce65a264d8ff50a94ce60547101c2f4976a03b09fc211",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBaseLimits.lean": "7f0b9f2a187cdff9d0b2b24e66f39235b0cee3effd1c833e44d22fa6a7381637",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusDilation.lean": "816a834d1c32acd082f2048068d2c0b086e15cb5050da3b7adb6e155b9a03f7a",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusTransfer.lean": "e311d0163badd3465ca07af7e75c084935f8492d49a24405d842ecebf54482ef",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ShortDivisorMargin.lean": "a19995f58c5427bddc82d00a42c351377147ac021a9f611dc7bbddcbd349b23f",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/ShortDivisorsAsymptotic.lean": "f63f656c6fbb644846e92a0b3c5bd81f2cf7d92302eafcfd408f6a69e8f64fae",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformKernel.lean": "d764c9724aa6215eba4921e8feb293f22efe0ca354a5bf7390853ef33af6ffc9",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformMargin.lean": "2354d1f3ca9c8a5c08697db0684f3a147ef676ee0ffe908329995a09bc9ebfe7",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformTransfer.lean": "e069bc1bdd49efced8a4e56d5bbdb001aa1833408fb79c2c6771b77e850f1941",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py": "765120edd28eab6d9bb969a5a8c2ddf653340187abc1141c365379faed5d161d",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/main-term-asymptotic-verdict.json": "7e7d8e910e1b60f2439eae0871509cf6a1ea8115c8c1602e3389e2455350dfc3",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/short-divisor-margin-verdict.json": "b3d508facb06a868c584bce5354535fef757685a9be9ce9bf89a2095f3bd1d29",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/short-divisors-asymptotic-verdict.json": "abd742d71a4326a59136929b7ec1030b1b8d9bd9e4b1ff09294f3694691602ee",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectConclusion.lean": "d7b988c217334ea54a91c59efc430918032368455ca7ccf6a4ba1822b93d9d70",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/BVProjectFinite.lean": "1302e208193440a282386aa162b37c2942b063e7aa0b928091e07a731d0cd4b2",
@@ -65,8 +68,47 @@
         "propext"
       ]
     },
+    "ShortDivisorMargin": {
+      "OMA.GoldbachMainTerm.eventual_short_above_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.GoldbachMainTerm.eventual_short_nine_eighths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "ShortDivisorsAsymptotic": {
       "OMA.GoldbachMainTerm.eventual_short_divisors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "UniformMargin": {
+      "OMA.GoldbachMainTerm.base_mass_euler_product": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.GoldbachMainTerm.even_mainTerm_liminf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.GoldbachMainTerm.eventual_above_base_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.GoldbachMainTerm.eventual_nine_eighths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.GoldbachMainTerm.powers_two_mass_limit": [
         "Classical.choice",
         "Quot.sound",
         "propext"
