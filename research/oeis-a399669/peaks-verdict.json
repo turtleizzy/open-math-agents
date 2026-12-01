@@ -1,0 +1,255 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "analytic_sources": "https://github.com/leanprover-community/mathlib4/tree/cdb08df4ae069b7f33b0993a5042c7fb4d32b502",
+  "modules_sha256": {
+    "PrimeAbel": "7816b9da64825c117b5fab1cf3bd0bbfaf839c933185b9bc3414c5d7a1574d79",
+    "AbelWindow": "55247551f794697795626759215ec72cfc86f35da4df105c74582a7112815951",
+    "ScaledAbelWindow": "b92f0c408fbf6a81d31510c3c4485e63601e0efb051c0517800759652a0688fc",
+    "WindowCounts": "44f5d43534aaedb9b4ed022aca5c90e43f6e141c887942f52c558a3b14b57095",
+    "APGrowth": "95f48532d8653d0c25589c1d831c6225b9c1c375f5c5f19d2902e634af7b14fa",
+    "ScaledGrowth": "f927054e86ae83ba22b5d98f6f1c83e090712684e8c9ad0cfd80abb68a60a6d6",
+    "TwoPrimesInEveryClass": "908627275c6b1838d44e3fcd6426ece2765749de34008634c448b45484738aa7",
+    "UnboundedCounts": "e34fb14273dc1e80dc40e0a608c2367b20f736005c9dfc4072c0dc4c34762f36",
+    "EveryClassCounts": "f55bb4bbc5337fe6d003e0d054ad2594e68136def51afe364d0074e31d62d664",
+    "ProgressionTheorem": "fa5b87ef11e2264460aa5f850eb664b75383b2142eba67f0c7e7d7c5f22ce49c",
+    "NearLinearTheorem": "6978f65a9416db10c1d4bebef9c43054dde92e574918be744f4355f9683c2de2",
+    "ManyIndices": "6d3d0b258fd257628d833397fa2ecae6ce118fd46d76f00483dc3eae30eafb00",
+    "StatementCheck": "5cce3ffef4ed807bdeec154af0d405471b561516fbe9e87146ca54014d463b3d",
+    "PreviousPartitions": "961a0e3f92e4e3d82624e652bbb58e8fb753c734dfb059f1781a378d671facf4",
+    "LogarithmicCounts": "ab5dc6f26014d2561497ca632b4d7b61d93cfe430eccf867a55956254e5a09be",
+    "CompactSupport": "8412517e997e7d43a74a690680a378b69ad894ff45c9d7201cb9b1433623ce2e",
+    "TauberianCompat": "ffcfda12c4ce70eebec18067b39cbc16fccee80419a05abb0b00801ef3ad9595",
+    "WienerIkehara": "4fcca395a9ebc6224083cb84106112b7d4ce2c8a4a505dc518801f8f7ff86952",
+    "APCountLower": "3940e86f56aa233ed2a7301dfb723750259f498df29f56f022efa99198f2d2d4",
+    "WeakPNT": "e898a31ca8cfe41cfa75eac2e3c149c28af7392ce550691135889ca02939e0b3",
+    "LogarithmicTheorem": "74e338c8159bd97f0a2f5c07e38c12439e65eb5adf4e051f89f95b399bf488fd",
+    "APAsymptotic": "717e844fd2111bead9f9e50bfab1e2b01ff101b8672901ab5c4556659ba1c87f",
+    "ShiftedPrimeSieve": "2b965a8b61a4a46a4c72a9d9ed55850c18de58456d7913f4014d20a14bbe833a",
+    "ShiftedPrimeTheorem": "4a2fc80c6ae3b479f0c9a0c5f08b6fc60a2eb1477afb3461880cb11d27a2f5d6",
+    "PartitionPairs": "a1880a3eefe735bf864a151bae77460699e2377fed6f3b0565e9fd3c177b3867",
+    "PairLoss": "dc3edfa0f5c085155744cec6fa02e6a06f289ee44568d8b286da8b04d4e90f96",
+    "PairTriangleGrid": "3493afde61a4a46bb77d3c5434c368f72b9700088ee9667e3ad9623e9e2a6bf8",
+    "PairTriangle": "e62c93a9beb2bd224be4f00594f4e662951cc99baf8ab0fc83624de92cc780e6",
+    "PairClasses": "dd95b52fe9714f80b58a4cd29e6075a474bb0a62c4b88f42acc0133fb6eff74f",
+    "MeanNewSummands": "344efc0f2675bf4963037c81543c4879bc265f10a478f725036278c59e55c895",
+    "PairResidueProduct": "f2e4029c9593f8bff25b56178b7a15cce7398cbe4a649536cadb780be427310c",
+    "PeakCounts": "fc26fb78c6b2a9d68a1a8e261327c25f9fe19fe0693b95c60eace9b79d3b23c1",
+    "PeakAmplification": "da42657db23fec45dd39a48137d54c17fe328eea2d9df49c28ad49539d5c1c55",
+    "GoldbachPeaks": "323cae4169a15181e6afaec6f1097f74a617182e07334ff939887028dd7841af"
+  },
+  "axioms": {
+    "A399669.fourth_power_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.unbounded_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mem_counts_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.catalogue_iff_all_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.avoid_previous_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairs_le_new_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.progressionMass_lower_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mass_le_rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.uniform_count_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_logarithmic_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primes_through_progression_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_after_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_summands_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Nat.tendsto_card_prime_modEq_mul_log_div_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Nat.isEquivalent_card_prime_modEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primes_through_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.shiftedWheel_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.shiftedPrimePairs_density_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primeClassAsymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.badPartners_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_eq_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pair_loss_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mass_difference_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.omitted_pair_budget_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.PairGrid.triangle_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairTriangle_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.reducedPairs_by_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.meanCoefficient_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_count_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_card_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_card_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.peaks_of_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_peaks_of_refinement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.peakRefinement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_arbitrarily_large_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_arbitrarily_large_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Fresh build from source. The catalogue skeleton is used to compare its proposition. Every reported theorem has the axiom closure listed below."
+}
