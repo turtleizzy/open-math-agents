@@ -1,0 +1,896 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "analytic_sources": "https://github.com/leanprover-community/mathlib4/tree/cdb08df4ae069b7f33b0993a5042c7fb4d32b502",
+  "modules_sha256": {
+    "PrimeAbel": "7816b9da64825c117b5fab1cf3bd0bbfaf839c933185b9bc3414c5d7a1574d79",
+    "AbelWindow": "55247551f794697795626759215ec72cfc86f35da4df105c74582a7112815951",
+    "ScaledAbelWindow": "b92f0c408fbf6a81d31510c3c4485e63601e0efb051c0517800759652a0688fc",
+    "WindowCounts": "44f5d43534aaedb9b4ed022aca5c90e43f6e141c887942f52c558a3b14b57095",
+    "APGrowth": "95f48532d8653d0c25589c1d831c6225b9c1c375f5c5f19d2902e634af7b14fa",
+    "ScaledGrowth": "f927054e86ae83ba22b5d98f6f1c83e090712684e8c9ad0cfd80abb68a60a6d6",
+    "TwoPrimesInEveryClass": "908627275c6b1838d44e3fcd6426ece2765749de34008634c448b45484738aa7",
+    "UnboundedCounts": "e34fb14273dc1e80dc40e0a608c2367b20f736005c9dfc4072c0dc4c34762f36",
+    "EveryClassCounts": "f55bb4bbc5337fe6d003e0d054ad2594e68136def51afe364d0074e31d62d664",
+    "ProgressionTheorem": "fa5b87ef11e2264460aa5f850eb664b75383b2142eba67f0c7e7d7c5f22ce49c",
+    "NearLinearTheorem": "6978f65a9416db10c1d4bebef9c43054dde92e574918be744f4355f9683c2de2",
+    "ManyIndices": "6d3d0b258fd257628d833397fa2ecae6ce118fd46d76f00483dc3eae30eafb00",
+    "StatementCheck": "5cce3ffef4ed807bdeec154af0d405471b561516fbe9e87146ca54014d463b3d",
+    "PreviousPartitions": "961a0e3f92e4e3d82624e652bbb58e8fb753c734dfb059f1781a378d671facf4",
+    "LogarithmicCounts": "ab5dc6f26014d2561497ca632b4d7b61d93cfe430eccf867a55956254e5a09be",
+    "CompactSupport": "8412517e997e7d43a74a690680a378b69ad894ff45c9d7201cb9b1433623ce2e",
+    "TauberianCompat": "ffcfda12c4ce70eebec18067b39cbc16fccee80419a05abb0b00801ef3ad9595",
+    "WienerIkehara": "4fcca395a9ebc6224083cb84106112b7d4ce2c8a4a505dc518801f8f7ff86952",
+    "APCountLower": "3940e86f56aa233ed2a7301dfb723750259f498df29f56f022efa99198f2d2d4",
+    "WeakPNT": "e898a31ca8cfe41cfa75eac2e3c149c28af7392ce550691135889ca02939e0b3",
+    "LogarithmicTheorem": "74e338c8159bd97f0a2f5c07e38c12439e65eb5adf4e051f89f95b399bf488fd",
+    "APAsymptotic": "717e844fd2111bead9f9e50bfab1e2b01ff101b8672901ab5c4556659ba1c87f",
+    "ShiftedPrimeSieve": "2b965a8b61a4a46a4c72a9d9ed55850c18de58456d7913f4014d20a14bbe833a",
+    "ShiftedPrimeTheorem": "4a2fc80c6ae3b479f0c9a0c5f08b6fc60a2eb1477afb3461880cb11d27a2f5d6",
+    "PartitionPairs": "a1880a3eefe735bf864a151bae77460699e2377fed6f3b0565e9fd3c177b3867",
+    "PairLoss": "dc3edfa0f5c085155744cec6fa02e6a06f289ee44568d8b286da8b04d4e90f96",
+    "PairTriangleGrid": "3493afde61a4a46bb77d3c5434c368f72b9700088ee9667e3ad9623e9e2a6bf8",
+    "PairTriangle": "e62c93a9beb2bd224be4f00594f4e662951cc99baf8ab0fc83624de92cc780e6",
+    "PairClasses": "dd95b52fe9714f80b58a4cd29e6075a474bb0a62c4b88f42acc0133fb6eff74f",
+    "MeanNewSummands": "344efc0f2675bf4963037c81543c4879bc265f10a478f725036278c59e55c895",
+    "PairResidueProduct": "f2e4029c9593f8bff25b56178b7a15cce7398cbe4a649536cadb780be427310c",
+    "PeakCounts": "d3edeb1a381f3af2926dab5631702af64e59986408f0c6ce166fafab6ef83d9b",
+    "PeakAmplification": "da42657db23fec45dd39a48137d54c17fe328eea2d9df49c28ad49539d5c1c55",
+    "GoldbachPeaks": "323cae4169a15181e6afaec6f1097f74a617182e07334ff939887028dd7841af",
+    "TruncatedOptimalWeights": "9788d7de5609a4ae1f5c6a9250baf9152f0ef796c7fa5e736a87aa88e061e5e0",
+    "EnergySelbergEuler": "9500f3dacde50001d9f27bd5f16447123c2eb217b32e2bdf32e0ecac5ecf4576",
+    "EnergySelbergSeries": "755a0de57d74c29c76207aaa4f07a6610f5eb5167bd7f344dd5a75613a976c71",
+    "EnergySelbergDenominator": "3e902877f4238253a6554d6daee3957a747e6cb4a45a20e0180f2e5d44c1c4c7",
+    "EnergyCells": "4e5eed06d7edb1454b0010193d8e6bf7fa228b4ba5c055c4d982b43d863235fb",
+    "EnergyPrime": "f33d3b630ac668739199e03327a6dfe2aa4f6a1f715cf14cb1253b08b6eba75e",
+    "EnergyWheel": "ac14a69d321b2b651e7982ec87df0bcd8ba8e045fe17a862b1bc2827c1f0f352",
+    "EnergyBox": "a21b14885dc97bce57e8d8d00d99eaef307e98a0459bfd91fda703cf24dac80b",
+    "EnergyTriples": "97449ca73def0efc18429d39be3da2f4edf502f7c05d654dddccc12f8d3c2679",
+    "EnergyAsymptotic": "6a0bd2609a37816aea7afea6fde53c78a0d2b609e5681ef9bc3e0f9f723e5fac",
+    "EnergySieveBound": "08d26f7860081e2eb7204c919ed1f17f77d22989ecc2db0c58ab41894950eb98",
+    "EnergySieveData": "585e64b7e5318bd36baef59c3e6d248fbe3bd67f2fef5e7b8d5cda4d1279591f",
+    "EnergyPrimeBox": "61fd019a7528c2c5205ffc644bab397580279c75b8c47df34d260e2487f8c1af",
+    "EnergyLocalFactor": "bdb950f3d0ac0a4cb03c27da2887232b040dc02ee961dc3a6f32beb9f69c23d9",
+    "EnergyGrowth": "c968b2ec5dd2023979be49f642610f2e1d994c6ef38ff2433bce4e609bdcafbd",
+    "EnergyTheorem": "5afcf4649611f6553ef91c988e9e71aba77e896f0499270c76d1399fb851cfff",
+    "PositiveProportion": "834349c4ecedac1c07098340dc7f5713c018d373bba4ad1fd437eae7e3f955fe",
+    "GrowingHistory": "2cdf05b354660108ca5836c98a453bbf3c703d91642a30d6f87a3e2d502afefc",
+    "LongHistory": "641cf511f45eba2f84c6039e78426491460016006bc1e383f0f6b888314909fa",
+    "GapSelbergLoss": "0ce50b9e74a4baa0643bc96d02124a895a04b7ac63b328633d0032320d74a06d",
+    "GapSelbergDenominator": "40c498b31c1df8170e915f403f2b546427697da8655038946258b5949f4a3f8d",
+    "GapPrimeSieveLocal": "31f406021c22ca4d5b0c7e9b81d2deb5609fb6c046eca86d37a3663471ad8742",
+    "GapPrimeSieve": "021b251d9627768c49c6dacf398597e5d28d854dfb20600ffb8e82a243c9d8c2",
+    "GapPrimeSieveGrowth": "cc386ad0a648c572930148e28ad78f575e1fd45c4edc4a5f6c2d3a36496e1057",
+    "GapCriticalHistory": "bf416fa09c73b27cf6b8623a7fd9a263142f4332ebfe7eb39db308c6ae5f6c69",
+    "GapTypical": "84e7177cc338c470aeae95b0400a707f0eca4828f256078c263f9c7872142d9b",
+    "GapTypicalHistory": "528983442a4543d0da0dadf976888f82f65aeb043fd7d377f49a4448fc07214e",
+    "HistoryScale": "aea8d2e1cf0e4156f51e3334838cfa3a2d2100533fb8f88e6c49faa4bfa6e124",
+    "PrimeRecurrence": "3cd71b52c30cb8255e266bd86d8363d1ea756fa0b2eaf3206e1c9b996c932175",
+    "RecurrencePairs": "0ff9a1a43c43648bc1ed773c2fdbb8ff5a74c548bb965cad5bbb846183ca6bb3",
+    "RecurrenceMeanWeights": "e2165f932d6e4c6abecc0f7fc6e6ceacd974a3ad9a453fc4be416987b94335c8",
+    "RecurrenceMean": "c93b5cb7c763c02b1bfd57e13527a70599e769ac671b21f7ac54bb6af7f60efb",
+    "RecurrenceAverage": "bc1c64cb4b7e7aada5074e147bff532bbd4139cad65aacdee03b7aa4d5188f87",
+    "WestzynthiusSieve": "27d5ed3bce965230026c0b4199cfc9ecc9b597bd7b6084274894bafe4debbd6a",
+    "WestzynthiusSurvivors": "f44a265e71fdb57a175d7050c7f9f8ef6b23c647be24176dc94df6798da0f54b",
+    "WestzynthiusReserve": "f9c62bbcae86f2d304dd4a72c5ffed0819e6964b67ff10640c7bfad3ef6953d9",
+    "WestzynthiusCover": "e1e6fcf13907bf2762e8a4de63d82430b2a4f1023760255b01966ddddfee5f93",
+    "WestzynthiusGaps": "5ff7d346aa77287c56ae8b7087f5615a2e2d1ea0aa93b0ef273afe855dfe761c",
+    "WestzynthiusIndex": "e552f7c67b64eefa257a044fff602faece30d546ed63d600c86fcd7be21942bc",
+    "WestzynthiusTheorem": "a5299316bd5360b22cd9242efe398077842ca170beee524fbca78d552fc1b2e9",
+    "RecurrenceLongReturns": "cf897e764ac9f6b0a27249245e47728c720116cf0d6fcb4153a46b22b7c7bd54",
+    "WestzynthiusStatement": "a9b723df6cd7933f21595399232480980e4052d2db03e3ce25eeeb1ae279d238",
+    "TuplePrimeCandidates": "15beb081e09a008a8e7057d8c9fd2665b72f643d8fe92ce8c787c37e194e45d4",
+    "TupleRootSieveLocal": "b55411711d181450bafc1ea3dd1162c026f418e8a0777b930c30405d30e65ed7",
+    "TupleRootSieve": "c6cdd2b87fc4ed0ac39334a0932b6030024c42f3f74dac914a235dbc3a1b7515",
+    "TupleDenominator": "9134673a02ac1c5bbded98aee300e05a0834514daa526dfea7a939e76203bd83",
+    "TupleDivisorLoss": "5be039f7a390f4ea8da2f91c970af7423b4abd1d4196624ce6674e6e826ac3d9",
+    "TupleGrowth": "396964d9b7449d6a00b05426e9bcfb991157f30cdf9a205238bed4e14eb43559",
+    "GoldbachTupleOffsets": "185289c837e2e27365428182d11c4a18edd25403f50ca4790621e6f1b006ad16",
+    "GoldbachTupleCounts": "899a4989bb4ae0e6d811bdb04d22c12393099a5901cfc6299d535962865bb51f",
+    "GoldbachTupleBounds": "9721f93eb82e601a6236277b4f4e514eb51abce2852449ed47b8094948124115",
+    "GoldbachTupleConsequences": "c2c003b1b70bb7593744cec7f11aa5bd66c49d76e457636bd4f4be56875bfb46",
+    "SchnirelmannBasis": "9dcb41923663b639254aa4a1db9008505e79860b0f0e0afa90b735069efcf13d",
+    "RichBasisDensity": "19951b7c9fd76234088700633d1f5a07772b4de2b14769627f4f445848f0ac51",
+    "RichAdditiveBasis": "6fc625069011938ef358229d6f1433b21dc24ba83154e13d5443a958239dd159",
+    "RichProgressionBasis": "316f9db9265b2736bb97eecfc45d167d93c57fadd933f5406c19315bba01e147",
+    "RichGrowingBasis": "6006d27f0235249d79843a9d5f7604563b1b18963ae5e7d7473d6bad34880362"
+  },
+  "axioms": {
+    "A399669.fourth_power_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.unbounded_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mem_counts_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.catalogue_iff_all_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.avoid_previous_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairs_le_new_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.progressionMass_lower_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mass_le_rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.uniform_count_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_logarithmic_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primes_through_progression_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_after_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_summands_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Nat.tendsto_card_prime_modEq_mul_log_div_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Nat.isEquivalent_card_prime_modEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primes_through_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.shiftedWheel_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.shiftedPrimePairs_density_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primeClassAsymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.badPartners_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_eq_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pair_loss_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mass_difference_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.omitted_pair_budget_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.PairGrid.triangle_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairTriangle_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.reducedPairs_by_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.meanCoefficient_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_count_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_card_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairResidues_card_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.peaks_of_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_peaks_of_refinement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.peakRefinement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_arbitrarily_large_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_arbitrarily_large_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathlibNt.SieveTheory.LiuWeight.abs_truncatedSelbergOptimalLambda_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathlibNt.SieveTheory.LiuWeight.mainSum_truncatedSelbergOptimalLambda": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.prime_log_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.euler_product_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.subset_series_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.squarefree_series_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.squarefree_series_lower_with_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.denominator_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.EnergySelberg.denominator_lower_with_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.zeroCount_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.cellCount_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.cellCount_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.zeroCount_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.cellDensity_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.exists_small_cell_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.complete_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.box_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.secondMoment_le_triples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.rich_second_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.primeTriples_density_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.sifted_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.sieve_rem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.sieve_sifted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.primeTriples_selberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.four_le_prime_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.triples_bound_of_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.secondMoment_bound_of_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.dimensionFour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.prime_triples_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Energy.second_moment_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.positive_proportion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_positive_proportion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.growing_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.growing_mean_of_shift_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.quiet_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.superlogarithmic_mean_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.GapSelberg.average_gap_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.GapSelberg.average_scaled_gap_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.GapSelberg.average_even_gap_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.GapSelberg.denominator_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.GapSelberg.sum_inv_denominators_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.roots_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.interval_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.two_le_prime_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.shifted_selberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.shifted_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Gap.averaged_shifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.averageShiftBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.critical_history_positive_proportion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.floor_log_history_positive_proportion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.loss_exceptions_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.loss_exceptions_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.transfer_ordinary_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pointwise_history_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pointwise_history_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.source_typical_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.sublogarithmic_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.global_history_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.gap_survival_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.sum_priorGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.twice_recurrenceMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.preceding_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.RecurrenceMean.span_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.odd_prime_span_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primeSpan_pooled_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.recurrentPairs_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.recurrentPairs_eventually_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.recurrenceMass_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.recurrence_average_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.sparse_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.smooth_negligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.survivors_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.exists_sparse_survivors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.reserve_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.reserve_abundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.cover_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.assign_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.realize_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.gap_after_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.superlog_prime_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.indexed_westzynthius_of_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.indexed_westzynthius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.prime_survives_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.prime_long_returns_of_prime_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.prime_long_returns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.three_long_returns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.Westzynthius.catalogue_westzynthius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.roots_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.roots_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.interval_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.card_le_prime_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.primeTuples_selberg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.tuple_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.divisorLoss_polyloglog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.divisorLoss_log_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.tuple_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.tuple_polyloglog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.tuple_log_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.offsets_separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.removed_le_triples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.ordinary_le_new_and_quadruples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.source_triple_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.source_quadruple_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.source_witness_from_ordinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.all_indices_history_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.fixed_history_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.TupleSieve.source_witness_log_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.bounded_lists_of_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.rich_indices_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.rich_indices_additive_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.source_rich_additive_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.progression_basis_of_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.class_gcd_dvd_list_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.rich_progression_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.source_rich_progression_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.growingRich_dense": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.AdditiveBasis.growing_rich_progression_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": "Fresh build from source. The catalogue skeleton is used to compare its proposition. Every reported theorem has the axiom closure listed below."
+}
