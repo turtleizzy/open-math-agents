@@ -6,37 +6,35 @@ import UnboundedCounts
 namespace A399669
 open Filter
 
-/-- A class with two units adding to the prescribed even residue supplies ordered
-prime pairs. Its first coordinate can be recovered as a witness at the pair's index. -/
-theorem prime_pairs_le_mass {m a X B : ℕ} (P Q : Finset ℕ)
-    (hP : ∀ p ∈ P, p.Prime ∧ 2 * B + 2 * a + 4 < p ∧ p ≤ X)
-    (hQ : ∀ q ∈ Q, q.Prime ∧ 2 < q ∧ ¬(q - 2).Prime ∧ q ≤ X)
-    (hclass : ∀ p ∈ P, ∀ q ∈ Q, p + q ≡ 2 * a + 2 [MOD 2 * m]) :
-    P.card * Q.card ≤ ∑ n ∈ ((Finset.range (X + 1)).filter fun n => B < n ∧ n ≡ a [MOD m]),
-      (counts n).card := by
+/-- Inject the ordered prime-pair construction into any specified family of integer witnesses. -/
+theorem pairs_le_witness_mass {m a X B : ℕ} (witnesses : ℕ → Finset ℕ) (P Q : Finset ℕ)
+    (hP : ∀ p∈P, 2*B+2*a+4 < p ∧ p ≤ X) (hQ : ∀ q∈Q, q ≤ X)
+    (hclass : ∀ p∈P, ∀ q∈Q, p+q ≡ 2*a+2 [MOD 2*m])
+    (hmem : ∀ p∈P, ∀ q∈Q, ∀ n, 2*n+2=p+q → p∈witnesses n) :
+    P.card*Q.card ≤ ∑ n∈((Finset.range (X+1)).filter fun n => B<n ∧ n ≡ a [MOD m]),
+      (witnesses n).card := by
   classical
   let I := (Finset.range (X + 1)).filter fun n => B < n ∧ n ≡ a [MOD m]
   let F : ℕ × ℕ → Σ _ : ℕ, ℕ := fun (p,q) => ⟨(p + q - 2)/2,p⟩
   have bounds {p q : ℕ} (hp : p ∈ P) (hq : q ∈ Q) :
       2 * ((p + q - 2)/2) + 2 = p + q ∧ (p + q - 2)/2 ≡ a [MOD m] := by
-    obtain ⟨_,hp',_⟩ := hP p hp
+    have hp' := (hP p hp).1
     have h := (hclass p hp q hq).symm
     obtain ⟨t, ht⟩ := (Nat.modEq_iff_exists_eq_add (by omega : 2 * a + 2 ≤ p + q)).mp h
     have heq : p + q = 2 * (a + m * t) + 2 := by rw [ht]; ring
     have hindex : (p + q - 2)/2 = a + m * t := by omega
     exact ⟨by omega, by simp [hindex, Nat.ModEq, Nat.add_mod]⟩
-  have hmap : Set.MapsTo F ((P ×ˢ Q : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) (I.sigma counts) := by
+  have hmap : Set.MapsTo F ((P ×ˢ Q : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) (I.sigma witnesses) := by
     rintro ⟨p,q⟩ hpq
     obtain ⟨hp,hq⟩ := Finset.mem_product.mp hpq
     obtain ⟨heq,ha⟩ := bounds hp hq
-    obtain ⟨hpP,hpB,hpX⟩ := hP p hp
-    obtain ⟨hqP,hq2,hqc,hqX⟩ := hQ q hq
+    obtain ⟨hpB,hpX⟩ := hP p hp
+    have hqX := hQ q hq
     let n := (p + q - 2)/2
     change 2 * n + 2 = p + q at heq
-    change (⟨n,p⟩ : Σ _ : ℕ, ℕ) ∈ I.sigma counts
-    simp only [Finset.mem_sigma, I, Finset.mem_range, counts, Finset.mem_filter]
-    exact ⟨⟨by omega, by omega, ha⟩, by omega, hpP, by rwa [show 2 * n - p = q - 2 by omega],
-      by rwa [show 2 * n + 2 - p = q by omega]⟩
+    change (⟨n,p⟩ : Σ _ : ℕ, ℕ) ∈ I.sigma witnesses
+    have hi : n∈I := Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega),by omega,ha⟩
+    exact Finset.mem_sigma.2 ⟨hi,hmem p hp q hq n heq⟩
   have hinj : ((P ×ˢ Q : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)).InjOn F := by
     rintro ⟨p,q⟩ ha ⟨p',q'⟩ hb hab
     obtain ⟨hp,hq⟩ := Finset.mem_product.mp ha
@@ -48,8 +46,23 @@ theorem prime_pairs_le_mass {m a X B : ℕ} (P Q : Finset ℕ)
     congr 1; omega
   calc
     P.card * Q.card = (P ×ˢ Q).card := by simp
-    _ ≤ (I.sigma counts).card := Finset.card_le_card_of_injOn F hmap hinj
-    _ = ∑ n ∈ I, (counts n).card := Finset.card_sigma _ _
+    _ ≤ (I.sigma witnesses).card := Finset.card_le_card_of_injOn F hmap hinj
+    _ = ∑ n ∈ I, (witnesses n).card := Finset.card_sigma _ _
+
+/-- A class with two units adding to the prescribed even residue supplies ordered
+prime pairs. Its first coordinate can be recovered as a witness at the pair's index. -/
+theorem prime_pairs_le_mass {m a X B : ℕ} (P Q : Finset ℕ)
+    (hP : ∀ p ∈ P, p.Prime ∧ 2 * B + 2 * a + 4 < p ∧ p ≤ X)
+    (hQ : ∀ q ∈ Q, q.Prime ∧ 2 < q ∧ ¬(q - 2).Prime ∧ q ≤ X)
+    (hclass : ∀ p ∈ P, ∀ q ∈ Q, p + q ≡ 2 * a + 2 [MOD 2 * m]) :
+    P.card * Q.card ≤ ∑ n ∈ ((Finset.range (X + 1)).filter fun n => B < n ∧ n ≡ a [MOD m]),
+      (counts n).card := by
+  apply pairs_le_witness_mass counts P Q (fun p hp => (hP p hp).2) (fun q hq => (hQ q hq).2.2.2) hclass
+  intro p hp q hq n he
+  obtain ⟨hpP,_,_⟩ := hP p hp
+  obtain ⟨hqP,hq2,hqc,_⟩ := hQ q hq
+  exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega),hpP,
+    by rwa [show 2*n-p=q-2 by omega],by rwa [show 2*n+2-p=q by omega]⟩
 
 private theorem bounded_pairs {m a X B K : ℕ} (P Q : Finset ℕ)
     (hP : ∀ p ∈ P, p.Prime ∧ 2 * B + 2 * a + 4 < p ∧ p ≤ X)

@@ -1,0 +1,116 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "analytic_sources": "https://github.com/leanprover-community/mathlib4/tree/cdb08df4ae069b7f33b0993a5042c7fb4d32b502",
+  "modules_sha256": {
+    "PrimeAbel": "7816b9da64825c117b5fab1cf3bd0bbfaf839c933185b9bc3414c5d7a1574d79",
+    "AbelWindow": "55247551f794697795626759215ec72cfc86f35da4df105c74582a7112815951",
+    "ScaledAbelWindow": "b92f0c408fbf6a81d31510c3c4485e63601e0efb051c0517800759652a0688fc",
+    "WindowCounts": "44f5d43534aaedb9b4ed022aca5c90e43f6e141c887942f52c558a3b14b57095",
+    "APGrowth": "95f48532d8653d0c25589c1d831c6225b9c1c375f5c5f19d2902e634af7b14fa",
+    "ScaledGrowth": "f927054e86ae83ba22b5d98f6f1c83e090712684e8c9ad0cfd80abb68a60a6d6",
+    "TwoPrimesInEveryClass": "908627275c6b1838d44e3fcd6426ece2765749de34008634c448b45484738aa7",
+    "UnboundedCounts": "e34fb14273dc1e80dc40e0a608c2367b20f736005c9dfc4072c0dc4c34762f36",
+    "EveryClassCounts": "f55bb4bbc5337fe6d003e0d054ad2594e68136def51afe364d0074e31d62d664",
+    "ProgressionTheorem": "fa5b87ef11e2264460aa5f850eb664b75383b2142eba67f0c7e7d7c5f22ce49c",
+    "NearLinearTheorem": "6978f65a9416db10c1d4bebef9c43054dde92e574918be744f4355f9683c2de2",
+    "ManyIndices": "6d3d0b258fd257628d833397fa2ecae6ce118fd46d76f00483dc3eae30eafb00",
+    "StatementCheck": "5cce3ffef4ed807bdeec154af0d405471b561516fbe9e87146ca54014d463b3d",
+    "PreviousPartitions": "961a0e3f92e4e3d82624e652bbb58e8fb753c734dfb059f1781a378d671facf4",
+    "LogarithmicCounts": "ab5dc6f26014d2561497ca632b4d7b61d93cfe430eccf867a55956254e5a09be",
+    "CompactSupport": "8412517e997e7d43a74a690680a378b69ad894ff45c9d7201cb9b1433623ce2e",
+    "TauberianCompat": "ffcfda12c4ce70eebec18067b39cbc16fccee80419a05abb0b00801ef3ad9595",
+    "WienerIkehara": "4fcca395a9ebc6224083cb84106112b7d4ce2c8a4a505dc518801f8f7ff86952",
+    "APCountLower": "3940e86f56aa233ed2a7301dfb723750259f498df29f56f022efa99198f2d2d4",
+    "WeakPNT": "e898a31ca8cfe41cfa75eac2e3c149c28af7392ce550691135889ca02939e0b3",
+    "LogarithmicTheorem": "74e338c8159bd97f0a2f5c07e38c12439e65eb5adf4e051f89f95b399bf488fd"
+  },
+  "axioms": {
+    "A399669.fourth_power_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.unbounded_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mem_counts_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.catalogue_iff_all_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_near_linear_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.avoid_previous_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.pairs_le_new_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.previousMass_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.progressionMass_lower_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.mass_le_rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.uniform_count_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_logarithmic_of_prime_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.primes_through_progression_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_after_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A399669.many_new_summands_source_statement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

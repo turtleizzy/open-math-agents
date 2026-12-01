@@ -11,6 +11,9 @@ export LEAN_PATH="$build:$lean_path"
 mkdir -p "$build/OMAStatements"
 cp "$repository/statements/oeis-a399669.lean" "$build/OMAStatements/S_oeis_a399669.lean"
 lean -R "$build" -o "$build/OMAStatements/S_oeis_a399669.olean" "$build/OMAStatements/S_oeis_a399669.lean"
-for unit in PrimeAbel AbelWindow ScaledAbelWindow WindowCounts APGrowth ScaledGrowth TwoPrimesInEveryClass UnboundedCounts EveryClassCounts ProgressionTheorem NearLinearTheorem ManyIndices StatementCheck; do
-  lean -R "$source_dir" -o "$build/$unit.olean" "$source_dir/$unit.lean"
+for unit in PrimeAbel AbelWindow ScaledAbelWindow WindowCounts APGrowth ScaledGrowth TwoPrimesInEveryClass UnboundedCounts EveryClassCounts ProgressionTheorem NearLinearTheorem ManyIndices StatementCheck PreviousPartitions LogarithmicCounts CompactSupport TauberianCompat WienerIkehara APCountLower WeakPNT LogarithmicTheorem; do
+  lean -j1 -R "$source_dir" -o "$build/$unit.olean" "$source_dir/$unit.lean" | tee "$build/$unit.log"
+done
+for theorem in A399669.many_new_after_gap A399669.many_new_summands_source_statement; do
+  grep -Fq "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$build/LogarithmicTheorem.log"
 done
