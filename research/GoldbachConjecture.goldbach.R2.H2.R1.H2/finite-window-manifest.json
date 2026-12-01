@@ -1,0 +1,33 @@
+{
+  "first_even": 50002,
+  "last_even": 51000,
+  "number_of_even_inputs": 500,
+  "official_finite_proposition": "OMA.R_GoldbachConjecture_goldbach_R2_H2_R1_H2_R1.H1",
+  "checked_theorem": "GoldbachFinite.verified_50002_51000",
+  "remainder_bridge": "GoldbachFinite.official_finite_H1_of_remaining",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "check": "./check_finite_window.sh",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sha256": {
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/FiniteLog.lean": "21549c14a3fd8c7090efcb3af2159d751e900ccdcef2c498375ecea203a562dc",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/PrimeBitmap.lean": "907ef9a22d040412636fc55a08fa2dc9cdda3c75d73ed73bf1b23aaf83637918",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/FiniteProgression.lean": "8e2207f5e86d774e606c3cf56f2ae3d0061aa4ceb8a87c5ddb06eb9702e7fde0",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/PackedHistogram.lean": "0ab2c213276647df3e2e8d6780ebaefbc8a3edbfd9869f45650f1b3c3961d145",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/PackedPrimes.lean": "5d17e2fc8c5ddc6aa9fb4d5dec7440d9adc8275dd67504d711c950d549a3118e",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/PackedPrimeData.lean": "9cf2fe8ed90bc53ff6dc071cefea339b6424f90f75102de867b7b1fbb07d15c7",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/FiniteWindow.lean": "cd57b70bc17662fb2516faf4e5a929afdfb3c62d7a5a94aee89c6a35cfdff289",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/WindowRows.lean": "01dcff9bd2b3e35c62e94d11a2b0c6c12be0b0e787d466cd078a9b65e68d0316",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/WindowArithmetic.lean": "fb07d502d585b1a7502d02f92959d55ac1804c7f9742815222f7ce74d8a48f31",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/WindowRange51000.lean": "31248ffc87c71bfeba5ba651767539d510128f9c2e2a2108d3e9dd20afd934a3",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/CertifiedWindowRows.lean": "670d71d153c134ad05ebba7bf07887c5396cabd04f919e5f0445f0a308a32e0d",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/FiniteRange.lean": "cd9d1f54ae91789f9c85afae5a1a2186ef82423bce1c9b9bfa645148f8b6b0a7",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H2/check_finite_window.sh": "d1dedf02ac10654cbac750a0216fab495beee2433b6d9652fbe0be5da15e3ec0",
+    "reductions/GoldbachConjecture.goldbach.R2.lean": "f5ce0ca80a211f25c0407a0d951fd708de33d46af9e95119b8dc142a224826d8",
+    "reductions/GoldbachConjecture.goldbach.R2.H2.R1.lean": "3e114676338f58243c3112dcad8db1a3fcc1bdb63d6cc689e40dd2e539776643",
+    "reductions/GoldbachConjecture.goldbach.R2.H2.R1.H2.R1.lean": "29aad3ba50baac08416937b7c5c503c09d114cf24f3881ec6e31876ee64ced7d"
+  }
+}
