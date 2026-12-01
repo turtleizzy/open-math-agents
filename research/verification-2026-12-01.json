@@ -1,0 +1,46 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "audit_date": "2026-12-01",
+  "contributed_sources_scanned": 46,
+  "forbidden_tokens_found": 0,
+  "results": [
+    {
+      "result": "Somu–Tran Conjecture 14",
+      "theorem": "SomuTran.conjecture14_source_statement",
+      "proof_file": "research/somu-tran/Conjecture14Statement.lean",
+      "sha256": "d1d18305fa8e91c823308c741802701b17b7e154df1e8e88de39df7cc0221edd",
+      "source": "https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf#page=11",
+      "checked_scope": "All six s values, all positive integers. The final statement expands practical into distinct positive divisors and uses exactly the paper’s formula with natural indices including zero.",
+      "kernel_output": "'SomuTran.conjecture14_source_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "result": "OEIS A167485",
+      "theorem": "OMA.solution",
+      "proof_file": "proofs/oeis-a167485.lean",
+      "sha256": "381672973e754691f05a92e2e286ac016fc6a0a561d4513cd452db5b97f6b852",
+      "source": "https://oeis.org/A167485",
+      "checked_scope": "All nonnegative n, ascending divisors of a positive integer and finite initial segment, allowing the empty segment for zero. The two exceptions are precisely 2 and 5. This was proved previously by Jimmy Fraiture.",
+      "kernel_output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "result": "OEIS A336431, Conjecture 1 reduction",
+      "theorem": "A336431.conjectureOne_iff_remaining",
+      "proof_file": "research/oeis-a336431/ZeroAndPrefix.lean",
+      "sha256": "ee84129488ca4c84f64e15210b2af37364f1b4616204a9cf925272af82d5998f",
+      "source": "https://oeis.org/A336431",
+      "checked_scope": "Kernel-checked equivalence of the original conjectureOne and needing two indices for n>20000 congruent to 2 modulo 3. All 39 values in the official singleton list equal those in the OEIS source. Conjecture 2 is separate.",
+      "kernel_output": "'A336431.conjectureOne_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "result": "OEIS A399669, partial result",
+      "theorem": "A399669.many_near_linear_source_statement",
+      "proof_file": "research/oeis-a399669/StatementCheck.lean",
+      "sha256": "5cce3ffef4ed807bdeec154af0d405471b561516fbe9e87146ca54014d463b3d",
+      "source": "https://oeis.org/A399669/internal",
+      "checked_scope": "For every fixed positive modulus and every residue and integer s≥0, at every sufficiently large X, the number of n≤X in that class for which count(n)^(s+1)>n^s has (s+1)-st power greater than X^s. The catalogue predicate counts prime summands p<2n in a partition of 2n+2 and in no partition of 2n. Universal positivity at n>105 is open.",
+      "kernel_output": "'A399669.many_near_linear_source_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}
