@@ -4,7 +4,7 @@ import LogarithmicCounts
 namespace A399669
 open Filter Topology
 
-private lemma progression_size (m a L X : ℕ) :
+lemma progression_size (m a L X : ℕ) :
     ((Finset.range (X+1)).filter fun n => L<n ∧ n ≡ a [MOD m]).card ≤ X/m+1 := by
   let I := (Finset.range (X+1)).filter fun n => L<n ∧ n ≡ a [MOD m]
   apply (Finset.card_le_card_of_injOn (s:=I) (t:=Finset.range (X/m+1)) (fun n => n/m) ?_ ?_).trans_eq (Finset.card_range _)
