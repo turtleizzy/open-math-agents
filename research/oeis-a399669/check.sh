@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Build the residue-class theorems from source using the pinned formal-conjectures project.
+set -euo pipefail
+source_dir=$(cd "$(dirname "$0")" && pwd)
+source "$source_dir/../lean-env.sh"
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+cd "$formal"
+lean_path=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$build:$lean_path"
+mkdir -p "$build/OMAStatements"
+cp "$repository/statements/oeis-a399669.lean" "$build/OMAStatements/S_oeis_a399669.lean"
+lean -R "$build" -o "$build/OMAStatements/S_oeis_a399669.olean" "$build/OMAStatements/S_oeis_a399669.lean"
+for unit in PrimeAbel AbelWindow ScaledAbelWindow WindowCounts APGrowth ScaledGrowth TwoPrimesInEveryClass UnboundedCounts EveryClassCounts ProgressionTheorem NearLinearTheorem ManyIndices StatementCheck; do
+  lean -R "$source_dir" -o "$build/$unit.olean" "$source_dir/$unit.lean"
+done
