@@ -12,6 +12,36 @@ SIBLING = HERE.with_name("GoldbachConjecture.goldbach.R2.H2.R1.H2")
 PARENT = "GoldbachConjecture.goldbach.R2.H2.R1.H1"
 
 
+def sequential_certificates(lines):
+    """Keep independent row and block verifications bounded in a single Lean file.
+
+    The frontend elaborates proofs stored in PLift values synchronously. Each
+    consumer projects the same kernel-checked proof from its certificate.
+    """
+    result = []
+    inside_block = False
+    seen_doc = False
+    for line in lines:
+        if inside_block and not line.strip():
+            result.append("⟩")
+            inside_block = False
+        decl = re.fullmatch(r"private theorem (row[0-9]+|block[0-9]+) : (.+) := by(.*)", line)
+        if decl:
+            name, typ, tactic = decl.groups()
+            line = f"private def {name} : PLift ({typ}) := ⟨by{tactic}"
+            if tactic.strip():
+                line += "⟩"
+            else:
+                inside_block = True
+        line = re.sub(r"(?<=exact )(row[0-9]+|block[0-9]+)\b", r"\1.down", line)
+        if line.startswith("/-!"):
+            if seen_doc:
+                line = "/-" + line[3:]
+            seen_doc = True
+        result.append(line)
+    return result
+
+
 def write(output, revision):
     problem = f"{PARENT}.R{revision}"
     namespace = "OMA.R_" + problem.replace(".", "_")
@@ -71,7 +101,7 @@ end {namespace}
             lines.append("")
     lines.extend(["", "", f"theorem OMA.solution : {namespace}.H1 := by", "  intro n hn hN he",
                   "  exact OMA.GoldbachMainTerm.main_term_through_million hn hN he", ""])
-    (proof_dir / f"{problem}.H1.lean").write_text("\n".join(lines))
+    (proof_dir / f"{problem}.H1.lean").write_text("\n".join(sequential_certificates(lines)))
 
 
 def main():
