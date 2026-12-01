@@ -67,3 +67,7 @@ python3 research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asympto
   --root ShortDivisorLiminf --build /tmp/goldbach-asymptotic \
   --json /tmp/goldbach-short-divisor-liminf.json
 ```
+
+## Remaining finite intervals
+
+Lean checks that there is a single finite upper endpoint M ≥ 100,000,000 for the three exact catalogue propositions. The main-term inequality remains to be checked for even n strictly between 100,000,000 and M. The progression-error and short-divisor inequalities have the corresponding interval strictly between 1,000,000 and M. The analytic arguments establish existence of M without specifying its value. After the separate finite and analytic builds, the standalone checker links the resulting libraries and verifies both equivalences. [Lean source](GoldbachFiniteExceptions.lean) · [Checker and invocation](check_finite_exceptions.sh) · [Axiom report](finite-windows-verdict.json)

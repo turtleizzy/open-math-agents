@@ -1,0 +1,19 @@
+{
+  "lean": "v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "source_sha256": "9644dd7df2ebfa3b62be91b535f82ed06b3ef5b077675ed4772eb0bac0d1a7bf",
+  "checker_sha256": "df2277d38ea1074d4ca1e627708eb6b96bd78aa6a742c1d0a064fd1597f41283",
+  "checked_claim": "One finite upper endpoint M >= 100000000 works for all three official propositions. Their remaining lower endpoints are 100000000, 1000000 and 1000000, respectively. The proof is existential in M.",
+  "axioms": {
+    "OMA.GoldbachMainTerm.simultaneous_finite_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.GoldbachMainTerm.official_finite_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
