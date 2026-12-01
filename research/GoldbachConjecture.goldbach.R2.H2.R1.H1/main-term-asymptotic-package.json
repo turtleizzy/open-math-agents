@@ -1,4 +1,9 @@
 {
+  "finite_window_check": {
+    "checker": "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_finite_exceptions.sh",
+    "module": "GoldbachFiniteExceptions",
+    "verdict": "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/finite-windows-verdict.json"
+  },
   "local_files": {
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/BaseAbsolute.lean": "7d3b26857e7a249d30e6cd9625429d07e19dbd4945eacf435d6ab8b732858116",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/BaseEuler.lean": "f33f3630a27817466ba992bdcf7ce0ace4758ab79ee7309b752159c5d6f91496",
@@ -12,11 +17,12 @@
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/Cutoff.lean": "35550bdb5a82a528f659e746c068d753fdf813f90eda24e9efebf843f67a3261",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/FixedCoefficientLimit.lean": "ca28c9700522f7a133f4adac3a25df133961c74071c2cdccf86f86e0219fb095",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/FixedMainLimit.lean": "b88d934f470f7fea805e4cd95db9b63640eafe3d594a2a6d4b57eb1b6bd30cfb",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/GoldbachFiniteExceptions.lean": "9644dd7df2ebfa3b62be91b535f82ed06b3ef5b077675ed4772eb0bac0d1a7bf",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/HarmonicMangoldtPNT.lean": "3a676141dc83a6ce9e4b28ba63d45f3b439ab4d9ea428e77c6b5bfb3a0f70999",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainFiniteWeights.lean": "cf521d3f552a2560523e3b21e51e8e0cf262d97fbbe03c4515450dfe483e2014",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainShortDivisors.lean": "0fe3e2cd5a3ccbca70766612cbb8c58260d5b58e81f04b3e4bae4c7ffd259ba9",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.lean": "fae6d1574dfcdc1091faac19bd72530d5b82ec26b32041f2e90f1dc9b10bf7ad",
-    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.md": "02fa9ab96011b5dd5e3bc256b1ac95275a96ceb0ad5040b834ceddffcdaa2597",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MainTermAsymptotic.md": "0662a767733c0e58eec534ee8a11e5e5c03efe60d425c269c6a8ede53b3f6aec",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBandSum.lean": "bf2c65902a6787826f1ce65a264d8ff50a94ce60547101c2f4976a03b09fc211",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusBaseLimits.lean": "7f0b9f2a187cdff9d0b2b24e66f39235b0cee3effd1c833e44d22fa6a7381637",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/MoebiusDilation.lean": "816a834d1c32acd082f2048068d2c0b086e15cb5050da3b7adb6e155b9a03f7a",
@@ -27,7 +33,9 @@
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformKernel.lean": "d764c9724aa6215eba4921e8feb293f22efe0ca354a5bf7390853ef33af6ffc9",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformMargin.lean": "2354d1f3ca9c8a5c08697db0684f3a147ef676ee0ffe908329995a09bc9ebfe7",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/UniformTransfer.lean": "e069bc1bdd49efced8a4e56d5bbdb001aa1833408fb79c2c6771b77e850f1941",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_finite_exceptions.sh": "df2277d38ea1074d4ca1e627708eb6b96bd78aa6a742c1d0a064fd1597f41283",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/check_main_term_asymptotic.py": "765120edd28eab6d9bb969a5a8c2ddf653340187abc1141c365379faed5d161d",
+    "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/finite-windows-verdict.json": "c6db80ce3ad78d2388d3fba843ccf73a6876fbb135f4a0ea1d6528ceb843ef4e",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/main-term-asymptotic-verdict.json": "7e7d8e910e1b60f2439eae0871509cf6a1ea8115c8c1602e3389e2455350dfc3",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/short-divisor-liminf-verdict.json": "9ba96a04e8690ea64934b5cbbcc812738e1f5f9ee3fa90d01a1712ecb2cef8de",
     "research/GoldbachConjecture.goldbach.R2.H2.R1.H1/short-divisor-margin-verdict.json": "b3d508facb06a868c584bce5354535fef757685a9be9ce9bf89a2095f3bd1d29",
