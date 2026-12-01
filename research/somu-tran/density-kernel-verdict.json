@@ -29,7 +29,13 @@
     "DensityExcludedScales": "2c8dcb24d906f349574ce82dd64ac418c3a67963986bdf5299d67fd5c278d33b",
     "DensityFiveSixths": "f800ac40a3452ce34a54ad1d0fd9d160fa6d714638812eda323283d35e0c146a",
     "DensityExtraObstruction": "7d0cc0fee08980be74fa077653c991578f552c5aad22556eb5af549493ef2eff",
-    "DensityRationalStatement": "6b5d651b8bf78ce2c422bf45f594d2e95f6cfede707f4b77b1e2b20c36a176b8"
+    "DensityRationalStatement": "6b5d651b8bf78ce2c422bf45f594d2e95f6cfede707f4b77b1e2b20c36a176b8",
+    "DensityFractionExamples": "a81fe2664fb5a683075a4deaf41eb18b2e5953c52b0cd8638b19f53cc3a0f79b",
+    "DensitySquareBounds": "add4272ada03d51a62a489fa981136c58d0002c9c1a17cd644c387dadd4844c7",
+    "DensitySquareRows": "01e8b32cf081dc997bbf3f118be9a4cacb5e4d00b3103196d9d4c50c1ade0c35",
+    "DensitySquareLifts": "9e48190e3dcd7db36288635dc438a9e8f320cb6f5a181153fdb4987852b914ac",
+    "DensitySquareLimit": "3d85aef6ad766d7e92417c2cbb00b4af66d9361505ba1abeaa4d085cc5fa4f62",
+    "DensitySquareEffective": "dd923eabf9985c46eb98540c4f9c175116916ba251ea53af98ec812c4ab57be4"
   },
   "theorems_and_axioms": {
     "SomuTran.Density.ordinary_root_multiplicity": [
@@ -243,6 +249,56 @@
       "propext"
     ],
     "SomuTran.Density.SourceStatement.density_five_sixths_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.multiplicity_density_twenty_four_twenty_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.noSquareSplitRows_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.noSquareSplit_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.squareSeeded_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.square_lifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.square_seed_almost_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.square_multiplicity_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.square_representation_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.square_density_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SomuTran.Density.SourceStatement.all_orders_density": [
       "Classical.choice",
       "Quot.sound",
       "propext"
