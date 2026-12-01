@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\SSS}{\mathcal S}
+\title{Initial divisor sums and subset sums of distinct primes}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Every nonnegative integer except $2$ and $5$ is the sum of an initial segment of the increasing sequence of positive divisors of some positive integer. We allow the empty segment.
+\end{theorem}
+Franklin T. Adams-Watters recorded the conjecture in \href{https://oeis.org/A167485}{OEIS A167485} in 2009. Jimmy Fraiture proved the classification in an \href{https://www.erdosproblems.com/forum/thread/1054\#post-5486}{April 2026 forum post}, using an explicit consequence of Helfgott's ternary Goldbach theorem and finite prime intervals. Section 3 of \emph{On the first occurrence of an integer as a prefix sum of divisors} gives the collaboration's account of Fraiture's argument. The earlier Lean developments by Hyunsik Chae and Principia Math verify the classification conditionally on analytic inputs, as detailed in their \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/main/erdos1054/ep1054/VERIFICATION.md}{verification report, Sections 8--9}.
+
+Here the unbounded range follows from counts of small prime gaps, subset sums of distinct primes, and Bertrand's postulate. Four finite prime certificates connect that argument to the first 11,614 integers. Fraiture's argument also converts subset sums of primes from a window below the square of its lower bound into divisor prefixes, and extends intervals of subset sums by adjoining further primes.
+
+For a finite set $P$ of primes let $\SSS(P)$ be the set of sums of its subsets. If $P\subseteq[b,T]$ with $b^2>T$, then every $s\in\SSS(P)$ gives the initial divisor sum $s+1$. Indeed, choose a subset $A$ summing to $s$ and take $m=\prod_{p\in A}p$. Its divisors up to $T$ consist precisely of $1$ and the members of $A$.
+
+\begin{lemma}\label{pi}
+For integers $h\ge3$ and $X=2^h$, we have $\pi(X)\ge X/(2h)$.
+\end{lemma}
+\begin{proof}
+The central binomial coefficient $\binom{X}{X/2}$ is at least $2^X/(X+1)\ge 2^{X/2}$ for $X\ge8$. Legendre's formula shows that the exponent of $p$ in this binomial is at most $\lfloor\log_p X\rfloor$, since every difference of the corresponding floor terms is at most one. Hence $\binom{X}{X/2}\le X^{\pi(X)}$. Comparing base-two logarithms gives the bound.
+\end{proof}
+
+\begin{lemma}\label{extend}
+Suppose primes all at most an integer $u\ge2$ have supplied, among their subset sums, an integer interval $[a,a+w]$ with $w\ge2u$. After adjoining all primes in $(u,T]$, the subset sums contain $[a,a+w+\sum_{u<p\le T}p]$.
+\end{lemma}
+\begin{proof}
+Adding a prime at most the current width joins the interval to its translate. Bertrand's postulate bounds the first new prime by $2u$ and each subsequent prime by twice its predecessor. After each addition the interval width is at least twice the prime just added. This proves the assertion by induction.
+\end{proof}
+
+\begin{lemma}\label{scale}
+For every integer $h\ge128$ and $X=2^h$, every integer in $[X^2,4X^2]$ is a subset sum of primes in $(X/(4h),2^{\lfloor3h/2\rfloor}]$.
+\end{lemma}
+\begin{proof}
+Put $P=\{p\text{ prime}: X/(4h)<p\le X\}$. Lemma~\ref{pi} gives $|P|\ge X/(4h)$. In increasing order pair its first two elements, then the next two, and so on. These disjoint pair gaps have total at most $X$, so at most $X/(32h)$ gaps exceed $32h$. At least $X/(8h)-1-X/(32h)\ge X/(16h)$ gaps remain. Some integer $d\in[1,32h]$ consequently occurs in at least $X/(512h^2)$ pairs. Select exactly
+\[
+ K=\left\lfloor\frac{X}{1024h^2}\right\rfloor
+\]
+of those pairs. We have $K\ge X/(2048h^2)$. Selecting one prime from each produces a translate of $\{0,d,\ldots,Kd\}$ among the subset sums.
+
+From the unused primes reserve $d$ of them and let $Q$ consist of the rest. We have $|Q|\ge X/(8h)$ because $2K+d\le X/(8h)$. Classify $q\in Q$ by $(q\bmod d,\lfloor q/(Kd)\rfloor)$. There are at most $d+X/K\le4096h^2$ classes. One contains
+\[
+ t\ge \frac{X}{32768h^3}\ge 8\sqrt X
+\]
+elements. The numerical inequality follows from $2^{h/2}\ge 2^{18}h^3$, valid at $128$ and preserved when $h$ increases by one, since $(129/128)^3<\sqrt2$. The other elementary size inequalities used here also follow from this bound.
+
+Set $j=\lfloor t/2\rfloor$, order the primes in this class, and pair the first $j$ with the last $j$ in order. Each upper prime exceeds its partner by $ed$ with $j\le e\le K$, since the paired elements are at least $j$ positions apart in a single congruence class, and their bin has width $Kd$. On choosing one prime of a pair, the new available index differences are $[0,L]\cup(e+[0,L])=[0,L+e]$ whenever $e\le L+1$. Starting with $L=K$, the selected pairs therefore give a translate
+\[
+ A+d[0,L],\qquad L\ge j^2\ge 4X.
+\]
+Here and below intervals of indices consist of integers. The offset $A$ is the sum of the smaller member of each selected pair, so $A\le X^2/2$ because all pair members are distinct integers in $[1,X]$.
+
+Each reserved prime exceeds $d$ and hence is a unit modulo $d$. Their subset sums cover every residue modulo $d$. Indeed, if a nonempty proper set of residues were unchanged by addition of a unit, iterating addition would make it the whole group. Each successive prime thus enlarges the residue set by at least one until it is full. This argument includes $d=1$. For any $n\in[A+dX,A+dL]$, take a reserved subset with sum $s\equiv n-A\pmod d$. Since $0\le s\le dX$, we have $n-s\in A+d[0,L]$. The primes in $P$ thus supply an interval of width at least $3dX\ge 2X$, with lower end at most $X^2$.
+
+Let $T=2^{\lfloor3h/2\rfloor}$. Lemma~\ref{pi} gives $\pi(T)\ge T/(3h)\ge 5X$, using $2^{\lfloor h/2\rfloor}\ge15h$. Thus at least $4X$ primes lie in $(X,T]$, of total sum at least $4X^2$. Lemma~\ref{extend} extends the interval through $4X^2$. Finally $T<(X/(4h))^2$, since $\sqrt X>16h^2$. This same inequality gives the required divisor interpretation.
+\end{proof}
+
+As $h$ increases from $128$, the intervals in Lemma~\ref{scale} meet at their endpoints. They give every initial divisor sum at least $2^{256}+1$.
+
+\paragraph{Four finite bridges.}
+For each $e\in\{9,14,28,70\}$ set $b=2^e$. The accompanying file \texttt{finite-seeds.json} specifies an odd prime $r$ and disjoint pairs $(p_i,q_i)$ of primes, all distinct and in $[b,2b]$. Writing $v_i=(q_i-p_i)/2$, the supplied order satisfies $1\le v_i\le1+\sum_{j<i}v_j$. Therefore the pair choices give $a+2[0,S]$, where $a=\sum_i p_i$ and $S=\sum_i v_i$. We may also use $r$, which supplies the other parity. Every integer in $[a+r,a+2S]$ is thus a subset sum. The certificate checks $2S-r\ge4b$.
+
+Put $t=2e-1$, $T=2^t=b^2/2$, and $U=\lfloor T/(4t)\rfloor>2b$. Lemma~\ref{pi} implies that at least $U$ primes exceed $U$ and are at most $T$, since $\pi(T)\ge2U$ and $\pi(U)\le U$. The primes in $(2b,T]$ have total sum at least $U^2$. Applying Lemma~\ref{extend} shows that $[a+r+1,U^2+1]$ consists of initial divisor sums. The verified endpoints follow. For readability the last column is rounded down in the last two rows.
+\begin{center}\begin{tabular}{rrr}\toprule $e$&lower endpoint&covered at least through\\\midrule
+9&11,614&3,713,330\\
+14&364,365&1,544,442,475,537\\
+28&9,663,694,503&$2.68\cdot10^{28}$\\
+70&93,266,738,036,675,493,147,672&$1.57\cdot10^{78}$\\\bottomrule\end{tabular}\end{center}
+The verifier checks the overlaps against the full integer values, including the overlap with $2^{256}+1$.
+
+\paragraph{Startup and exceptions.}
+For $b\in\{3,4,5,7,11,17,23,31,47\}$, take all primes in $[b,b^2)$. At a prime $p$, replacing a bitset $R$ by $R\mathbin{\mathrm{or}}(R\ll p)$ calculates the subset sums by induction, starting with bit zero set. Discarding entries beyond the target preserves all smaller entries. After translating the resulting sets by $1$, also include all prefix sums of divisors of $m\in\{1,2,4,8,12,20\}$. The independently executable \texttt{check\_cover.py} verifies that exactly $2$ and $5$ are absent through $11,614$. It checks all prime witnesses in the four bridges with recursive Lucas--Pratt certificates, and uses the sieve of Eratosthenes in the startup range. It uses only integer operations and Python's standard library. The Lean certificate uses four prime bands beginning at $3,5,7,31$, together with seven explicit prefix sums. The twelve primes from $31$ to $79$ supply every subset sum in $[167,495]$. The primes in $(79,373]$ have total sum $11548$, so Lemma~\ref{extend} extends this interval past the first bridge.
+
+An empty divisor segment sums to zero, a singleton to one, and any two terms sum to at least three. Thus $2$ is impossible. Three or more terms sum to at least six. A two-term representation of $5$ would make $4$ the least divisor exceeding $1$, whereas $2$ divides every multiple of $4$. Hence $5$ is impossible as well. This completes the proof.
+\end{document}
