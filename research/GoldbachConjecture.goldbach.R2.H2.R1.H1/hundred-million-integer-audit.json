@@ -1,0 +1,49 @@
+{
+  "input_interval": [
+    50002,
+    100000000
+  ],
+  "number_of_even_inputs": 49975000,
+  "scale": 160000,
+  "min_attained_cutoff": 58,
+  "max_attained_cutoff": 1005,
+  "cutoff_bands": 23,
+  "gcd_masks": 32,
+  "verified_guards": 736,
+  "minimum_integer_margin": {
+    "margin": 43,
+    "cutoff_low": 731,
+    "cutoff_high": 814,
+    "small_prime_part": 2,
+    "unrepresented_primes_cap": 5,
+    "single_prime_loss_cap": 3239,
+    "base": 176238
+  },
+  "direct_checks": [
+    {
+      "n": 50002,
+      "cutoff": 59,
+      "fixed_point_lower_numerator": 220422
+    },
+    {
+      "n": 50626,
+      "cutoff": 58,
+      "fixed_point_lower_numerator": 223428
+    },
+    {
+      "n": 1000000,
+      "cutoff": 179,
+      "fixed_point_lower_numerator": 297483
+    },
+    {
+      "n": 99999998,
+      "cutoff": 1005,
+      "fixed_point_lower_numerator": 264262
+    },
+    {
+      "n": 100000000,
+      "cutoff": 1000,
+      "fixed_point_lower_numerator": 285901
+    }
+  ]
+}

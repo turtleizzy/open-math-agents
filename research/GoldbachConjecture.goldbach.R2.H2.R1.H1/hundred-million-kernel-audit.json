@@ -1,0 +1,1531 @@
+{
+  "catalogue_commit": "fa8dd2e94d8ffad3d9167d7123d8c46a0325382b",
+  "first_even": 50002,
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "last_even": 100000000,
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "Cutoff": {
+      "axioms": {},
+      "peak_private_mib": 457,
+      "seconds": 9.03,
+      "source_sha256": "35550bdb5a82a528f659e746c068d753fdf813f90eda24e9efebf843f67a3261"
+    },
+    "FiniteLog": {
+      "axioms": {
+        "GoldbachFinite.log_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 262,
+      "seconds": 5.01,
+      "source_sha256": "21549c14a3fd8c7090efcb3af2159d751e900ccdcef2c498375ecea203a562dc"
+    },
+    "MainFiniteWeights": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.main_term_from_score": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 9.52,
+      "source_sha256": "cf521d3f552a2560523e3b21e51e8e0cf262d97fbbe03c4515450dfe483e2014"
+    },
+    "MainLanes": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.laneWord_get": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.lane_guard": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 456,
+      "seconds": 8.27,
+      "source_sha256": "665c424cf22fca025ea47dd8589fabb3e714cc010243896feecddb376affbd10"
+    },
+    "MainPattern": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.main_term_of_band": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.primeColumn_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.residual_count_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.sum_kept_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 485,
+      "seconds": 11.27,
+      "source_sha256": "82ce37237ee5e535312c14cec5999b098e364773d6434b80cfd80c59388e047e"
+    },
+    "MainPatternBand00": {
+      "axioms": {},
+      "peak_private_mib": 469,
+      "seconds": 6.01,
+      "source_sha256": "e5069f319bb241bc875d32365a0c647891699294800d67fbe6e8cafb611dcca0"
+    },
+    "MainPatternBand01": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 7.76,
+      "source_sha256": "3a9f1573a1d4b8f14bcc624bbe0784ff1a60085f34f8f297623b17395f882661"
+    },
+    "MainPatternBand02": {
+      "axioms": {},
+      "peak_private_mib": 469,
+      "seconds": 6.01,
+      "source_sha256": "69a3f787231fa931a9efc55cf3760fb49898099a2649cbbee5d148f8eb860c49"
+    },
+    "MainPatternBand03": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 5.76,
+      "source_sha256": "d4a2611d04fcdd10dd3c00be9767887fd3cd6bbb485f4d3ef0b15e0964d64c96"
+    },
+    "MainPatternBand04": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.51,
+      "source_sha256": "81c00561ca4262588a1173a64f2b7eff4b3449f03d7ab63d14d2b66f553c24df"
+    },
+    "MainPatternBand05": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.26,
+      "source_sha256": "48fc84d201817764b2b70a31d2820bb19a1302e68ab1eab8f5a5f11bb96c74e9"
+    },
+    "MainPatternBand06": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.01,
+      "source_sha256": "ba58e894a5fbcf94fd0772336eb82ccd0099ac04e86eabc5dbb669108689a658"
+    },
+    "MainPatternBand07": {
+      "axioms": {},
+      "peak_private_mib": 469,
+      "seconds": 6.51,
+      "source_sha256": "a2b1fc762080692296cf4996ed6a1cba10751404d399f568aff0049b473c48c3"
+    },
+    "MainPatternBand08": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 6.01,
+      "source_sha256": "9a0bf502229a2e6454911333c99ec722a7a4522eb869bb17e34430fc5a453c51"
+    },
+    "MainPatternBand09": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.26,
+      "source_sha256": "b43615cf8b87563c17e66c2d657f98e31217e1c47fc7c4d05570b36129e0fe18"
+    },
+    "MainPatternBand10": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.26,
+      "source_sha256": "ecd2136c609bb9b07e21a28fd7a39f995c447a1a95e88a3676e95012bc610494"
+    },
+    "MainPatternBand11": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.76,
+      "source_sha256": "76a25fb3aec50362171702bc9fe4e4a41abcb8d0ba685cf7f797b8d147c8bb2c"
+    },
+    "MainPatternBand12": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 6.01,
+      "source_sha256": "eb03f67dad5402e7a992a383a2fbf0224d07e3202a900cf2dd209b43c767d8aa"
+    },
+    "MainPatternBand13": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.26,
+      "source_sha256": "a2efda0f08155bc6fb310746d5a643b3b91128ac5d5aade421f9f273d8b909cf"
+    },
+    "MainPatternBand14": {
+      "axioms": {},
+      "peak_private_mib": 466,
+      "seconds": 6.76,
+      "source_sha256": "112b66434d5dc4e743e7c893aa7474d7838fedb5165d581b4ef8668b85f80860"
+    },
+    "MainPatternBand15": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.26,
+      "source_sha256": "e0793ae883349c97e679029e8e9f69031999da016dae3b88a857ac0cf202bf64"
+    },
+    "MainPatternBand16": {
+      "axioms": {},
+      "peak_private_mib": 469,
+      "seconds": 5.76,
+      "source_sha256": "e7e20591c2053435d3560be00274685b1abdd739a67d3cbed37456b14515f7f4"
+    },
+    "MainPatternBand17": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 5.76,
+      "source_sha256": "c6d5a56f771601a1194fcc5a6d27f0a02bdbb706de08d64a8739dac92945e9b7"
+    },
+    "MainPatternBand18": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 6.01,
+      "source_sha256": "e496a60895577050f9bab8cc8b546100eb51c2c4f9c58816fa370bbe2a610ce3"
+    },
+    "MainPatternBand19": {
+      "axioms": {},
+      "peak_private_mib": 468,
+      "seconds": 6.51,
+      "source_sha256": "b106e7ec21e66e71c688f95ff3614815b80d6cc91c3d677b438c565a53993dd3"
+    },
+    "MainPatternBand20": {
+      "axioms": {},
+      "peak_private_mib": 467,
+      "seconds": 6.01,
+      "source_sha256": "844ea765737ad7f9fe2c4150ec72a9b11ce98a9fe15bde302df2c156f3991301"
+    },
+    "MainPatternBand21": {
+      "axioms": {},
+      "peak_private_mib": 469,
+      "seconds": 6.01,
+      "source_sha256": "40dfa009802f10ef67498780292d84913ae0375f84ed80667636600f84106d78"
+    },
+    "MainPatternBand22": {
+      "axioms": {},
+      "peak_private_mib": 472,
+      "seconds": 6.01,
+      "source_sha256": "40c3f18c4e05b1e5a92d1ab5d531248614264f5bcc00500b2091df99e5709d4a"
+    },
+    "MainPatternChecks": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.region_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 479,
+      "seconds": 6.26,
+      "source_sha256": "6f9209927e8af60488ca455a9524bfcb77f31477c2ad8b33f905097259e01ae2"
+    },
+    "MainPatternGuards00_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard00_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 469,
+      "seconds": 8.51,
+      "source_sha256": "dc86cfcc42ff5d919f94055eac090f46e4286aa4de43a8a7513379e7e05d2196"
+    },
+    "MainPatternGuards00_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard00_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 470,
+      "seconds": 6.01,
+      "source_sha256": "df9871c6e3fbb0a923b831dec41ca4250657a4cc37f5a3aea4fb3cfca1fca3de"
+    },
+    "MainPatternGuards00_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard00_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 469,
+      "seconds": 8.01,
+      "source_sha256": "782d7231d2b8afa7387993aae584472f08ee00279cb89339b522c7405093aefa"
+    },
+    "MainPatternGuards00_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard00_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 470,
+      "seconds": 8.77,
+      "source_sha256": "398c0996bdcefb0a26b322f34ee6c1da3a8a7b3a39466e188642b8f399d900b7"
+    },
+    "MainPatternGuards01_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard01_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 472,
+      "seconds": 6.26,
+      "source_sha256": "d4db08898622a50a2a9cb07df716ca6258410971815c10441a90f807a5808773"
+    },
+    "MainPatternGuards01_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard01_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 7.27,
+      "source_sha256": "bd3fe1676640ff803d36c7963705471d80371694e144cf5a5009c5a096107568"
+    },
+    "MainPatternGuards01_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard01_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 472,
+      "seconds": 7.26,
+      "source_sha256": "9d821236c2debaf2f41b6550806b0c3df3b57dd571078db8074a8a2082e1f623"
+    },
+    "MainPatternGuards01_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard01_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 8.01,
+      "source_sha256": "9a8aeeea67cad3e941d4cb2b5a5dda6328c8fbd045111251f86f52c8ca11dd8b"
+    },
+    "MainPatternGuards02_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard02_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 474,
+      "seconds": 6.76,
+      "source_sha256": "10b3a2a39c6e78371de435a74bc764ebefbbe9acdd9ecbcdad61eb2448f1d579"
+    },
+    "MainPatternGuards02_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard02_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 472,
+      "seconds": 7.51,
+      "source_sha256": "cf438eeb515a6f78bd70fcf74d61f91a33e124e3386739a057048cf3f5f1ae90"
+    },
+    "MainPatternGuards02_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard02_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 472,
+      "seconds": 8.26,
+      "source_sha256": "1ee86ae47d71057b5887d7de9851abd69e7b4e6973dc96ed6c8c1c43835c4502"
+    },
+    "MainPatternGuards02_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard02_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 472,
+      "seconds": 7.76,
+      "source_sha256": "9b46cb9b50ee4905e7e6db249f9432df42f8838cd44128868026f16511d68ae5"
+    },
+    "MainPatternGuards03_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard03_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 7.01,
+      "source_sha256": "60de8a36b399f1ae67aaf5912a73c93548a7352d111f7c3977e76c237b39da5e"
+    },
+    "MainPatternGuards03_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard03_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 7.76,
+      "source_sha256": "fb758565a713b9612a2a500eecbc5769a7f1d7b7b3a987bcfc15305b447ebf2a"
+    },
+    "MainPatternGuards03_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard03_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 7.01,
+      "source_sha256": "d19716d18e6ed4bf83ff22b858fbc0ff0b06e58ea777b5335749580862167122"
+    },
+    "MainPatternGuards03_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard03_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 473,
+      "seconds": 7.26,
+      "source_sha256": "1359c34f47392e0d91c04ef9354bd75de5c5bf75c0545ebfb5e69ad0da7f9ddd"
+    },
+    "MainPatternGuards04_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard04_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 474,
+      "seconds": 6.51,
+      "source_sha256": "00e2c12d19ee1331ff022a730519a4833b4f2cb4bac9ccfb463dc7f5ea54dcef"
+    },
+    "MainPatternGuards04_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard04_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 474,
+      "seconds": 7.77,
+      "source_sha256": "1d1e8e07ae5819f2164c3ff994aa1f600383e41015eda9cfb63bff0c2fa18917"
+    },
+    "MainPatternGuards04_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard04_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 474,
+      "seconds": 7.51,
+      "source_sha256": "51bb34b549d4525ac301ad2c8d8dfbc9b68123a4d2685c13140c6e780483b4f6"
+    },
+    "MainPatternGuards04_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard04_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 474,
+      "seconds": 7.26,
+      "source_sha256": "2ef1211fe4730f1dec55388ec52c43cda01ae3d46d7eb048873b739f76661f34"
+    },
+    "MainPatternGuards05_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard05_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 477,
+      "seconds": 7.01,
+      "source_sha256": "96a82b69de04df1822cea66c78bd251419fb89f6373ceeff875f4db08630f1fe"
+    },
+    "MainPatternGuards05_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard05_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 476,
+      "seconds": 7.26,
+      "source_sha256": "8718f9c46b991f0431ba8d73c23575317d8cd2c5d2d0a96a418a174277953dfc"
+    },
+    "MainPatternGuards05_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard05_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 477,
+      "seconds": 7.76,
+      "source_sha256": "452aa77ddea90a4fa57bce5bb737646a32ffc50928a7c17b06a4296ec3ae7377"
+    },
+    "MainPatternGuards05_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard05_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 477,
+      "seconds": 8.76,
+      "source_sha256": "316ef66f41c2c31e4afeb9a30b13e23cd8fd8fe6f1c7053c5fa256aa1c7a20fd"
+    },
+    "MainPatternGuards06_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard06_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 478,
+      "seconds": 8.51,
+      "source_sha256": "cebdd9e538708fd12b5a510c6a9cb6da8e8448895ff17d04ebcd406d5ce9c2cf"
+    },
+    "MainPatternGuards06_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard06_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 478,
+      "seconds": 8.01,
+      "source_sha256": "dc88a08d48842d6df0891e605a388191153a7982ab31ec63bb19050a9deb93d8"
+    },
+    "MainPatternGuards06_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard06_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 479,
+      "seconds": 7.26,
+      "source_sha256": "b2f1cc91bbe6951998c5f5e63b74d94c0d2e3b2d927ff1921175b0a7cd8a3993"
+    },
+    "MainPatternGuards06_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard06_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 478,
+      "seconds": 9.26,
+      "source_sha256": "b1a2228f1de1adf57abbdc722a5689ec4eeb609ff4cdfb1a903bc9c66aa92612"
+    },
+    "MainPatternGuards07_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard07_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 481,
+      "seconds": 8.26,
+      "source_sha256": "ce8107d3bb0334c706e4f71e4f86cd6a512f3b4a5f313cb0e2bb039e73591586"
+    },
+    "MainPatternGuards07_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard07_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 482,
+      "seconds": 7.76,
+      "source_sha256": "7c3bb4f9565a1d0ecdc86af215cc7d3b46239c1916976960c191d2259aa2e315"
+    },
+    "MainPatternGuards07_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard07_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 483,
+      "seconds": 7.01,
+      "source_sha256": "dcc0444852f536fc843ddc9789fd39228c1fd6d22e98c554fce2f0e4cfb1ec68"
+    },
+    "MainPatternGuards07_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard07_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 482,
+      "seconds": 7.51,
+      "source_sha256": "c59b3410a83ba55adf2b6af25026648a5c005980a18cf21fce495eb731087460"
+    },
+    "MainPatternGuards08_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard08_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 487,
+      "seconds": 9.01,
+      "source_sha256": "e38601815dcf264d53a60328b57aae8e8744c5d038229bd8c970bd18cb51618c"
+    },
+    "MainPatternGuards08_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard08_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 485,
+      "seconds": 7.51,
+      "source_sha256": "6a2dcc63eee3a456be2c2b77ec814cb1609bd66e0df89d462793c641cb4449f2"
+    },
+    "MainPatternGuards08_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard08_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 487,
+      "seconds": 8.51,
+      "source_sha256": "f7ec0dae4c12039bccbc6a3b97ec804464d92096bd093a06331e2b2415b11bfe"
+    },
+    "MainPatternGuards08_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard08_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 485,
+      "seconds": 8.01,
+      "source_sha256": "017fdfaf4c83f4de72ad21f2a796db16e1de20650b0fce497cf3f2288390fdf4"
+    },
+    "MainPatternGuards09_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard09_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 488,
+      "seconds": 8.76,
+      "source_sha256": "073ac04ffff5f58ae94dd92517ebfedca198d4772f398690f2ea4eeba68e11c6"
+    },
+    "MainPatternGuards09_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard09_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 487,
+      "seconds": 7.51,
+      "source_sha256": "c8ef1b4273ed3f52cd346ef567f897b9831893a8c559154331407aa6677aa773"
+    },
+    "MainPatternGuards09_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard09_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 491,
+      "seconds": 8.51,
+      "source_sha256": "43aed6448cac5f0a13a530b3cbfe2a33f590fc4e96c2f0ac87aebf75c6748fe2"
+    },
+    "MainPatternGuards09_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard09_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 487,
+      "seconds": 10.28,
+      "source_sha256": "755f503f7748399afbbf8a32c0e4dbab286ae40a56564fddaeaf05ec55f2894a"
+    },
+    "MainPatternGuards10_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard10_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 491,
+      "seconds": 9.51,
+      "source_sha256": "d8e657c4a155793b102f2bfd5becd68cd3c91f0088ed8135295c464db9b76407"
+    },
+    "MainPatternGuards10_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard10_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 491,
+      "seconds": 7.51,
+      "source_sha256": "c1ecbf63abed1f972357d3d20bc252d804fc010cd2d5db9205b9c48f33c93608"
+    },
+    "MainPatternGuards10_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard10_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 492,
+      "seconds": 9.01,
+      "source_sha256": "ecff75121f971ffd3fd1a2632df0a4964806831481908b578847623886944c67"
+    },
+    "MainPatternGuards10_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard10_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 490,
+      "seconds": 7.76,
+      "source_sha256": "e35ac4b6d5dfa94cee29e05bcda2b491afe704b352fc8b1b9630282e0854cf3d"
+    },
+    "MainPatternGuards11_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard11_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 497,
+      "seconds": 8.26,
+      "source_sha256": "c5157c3c2c5264fcd6ee1aec94424f2eca7c035918a97c6113df41ee631543f0"
+    },
+    "MainPatternGuards11_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard11_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 495,
+      "seconds": 10.01,
+      "source_sha256": "192ad5a3ce7bd4d5a9ff0c853259ccf923d96607b9172c47cb21d0a907b81e30"
+    },
+    "MainPatternGuards11_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard11_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 496,
+      "seconds": 9.01,
+      "source_sha256": "38cc0bab99d499a88aae3ec86bcb84bcb5a5a140e3f13fef59f4bb3fbac7d162"
+    },
+    "MainPatternGuards11_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard11_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 497,
+      "seconds": 8.01,
+      "source_sha256": "4a1942665e4a1b830308e03ade575eadd6c66244c7a69fda0cb353ad1b68897b"
+    },
+    "MainPatternGuards12_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard12_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 501,
+      "seconds": 9.51,
+      "source_sha256": "71a2028a1444e76918073e095fc573f7e127c2795460bcc2b60f91e5ca4216b9"
+    },
+    "MainPatternGuards12_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard12_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 502,
+      "seconds": 8.76,
+      "source_sha256": "273380bac1c6a191f9528c56108e669ce3f280536bfaa9697efcf7a9bd9cf943"
+    },
+    "MainPatternGuards12_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard12_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 499,
+      "seconds": 10.77,
+      "source_sha256": "fbce8b173365b56aac568b2d5cb92b39651c72577f37fdb73f448766c0249d20"
+    },
+    "MainPatternGuards12_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard12_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 498,
+      "seconds": 10.03,
+      "source_sha256": "2af60cff1f73ad098b32a0a7b5504af66ae52bc67b2bab826efd30e82043e3f7"
+    },
+    "MainPatternGuards13_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard13_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 506,
+      "seconds": 10.02,
+      "source_sha256": "94fd8f62153829c0efa04f1d5a354c68d17e55319fbaf8c0d1441fba54fb45e6"
+    },
+    "MainPatternGuards13_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard13_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 505,
+      "seconds": 11.02,
+      "source_sha256": "252ea02aef9b75c1710b9376215b7e78e60bcb942f7ad77acc97bfdd17a3397c"
+    },
+    "MainPatternGuards13_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard13_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 507,
+      "seconds": 8.77,
+      "source_sha256": "ff2ccbf9c97586422122eeb15e2e463c49cd8996c29dfc3b2190191a6b3150f9"
+    },
+    "MainPatternGuards13_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard13_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 503,
+      "seconds": 9.51,
+      "source_sha256": "46e7a3bced4a4d67fb59f6973e62f392098e17fe1298bac5ee82007b42b7def6"
+    },
+    "MainPatternGuards14_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard14_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 512,
+      "seconds": 10.77,
+      "source_sha256": "c262d494b440020b8eebbf6ad47baf513c4b9e472041c58042a151001607fdf5"
+    },
+    "MainPatternGuards14_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard14_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 512,
+      "seconds": 11.27,
+      "source_sha256": "0a11d2c56af5fa952c4053ab0d8da0fda1fcecbc4dc1dbc2cc3533d1452de465"
+    },
+    "MainPatternGuards14_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard14_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 512,
+      "seconds": 11.02,
+      "source_sha256": "6404e326750dc1ed0603e4d8f65862637de70f765be4b855822a67d4e1774477"
+    },
+    "MainPatternGuards14_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard14_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 510,
+      "seconds": 11.02,
+      "source_sha256": "fee193eec926cf101af301b09ed3f236f5fe26c748c7eb90d126c090ee29ac35"
+    },
+    "MainPatternGuards15_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard15_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 534,
+      "seconds": 12.02,
+      "source_sha256": "6d8eaa4b128b804f60803c3b8ad5e97bdd96cd2ac4dd79aeb295f69521754f4a"
+    },
+    "MainPatternGuards15_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard15_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 517,
+      "seconds": 12.77,
+      "source_sha256": "7a14b8c88c46ccf3eefee730889cf20c2667496da461c20f72aec79cb7c0fe05"
+    },
+    "MainPatternGuards15_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard15_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 519,
+      "seconds": 10.77,
+      "source_sha256": "4327b7a5892b79aa5bae5cde80e5f83f8a557f9edd9d7f2df93af595a7c70337"
+    },
+    "MainPatternGuards15_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard15_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 515,
+      "seconds": 12.03,
+      "source_sha256": "243c72e4b95d2b00bff196cceabde9d2b903279b2f19f895c4eae74dbde9c669"
+    },
+    "MainPatternGuards16_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard16_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 528,
+      "seconds": 11.02,
+      "source_sha256": "72bc6eefd919f240810d3a38a2d7942406fa83e7de89c4baa9c692ede039fbec"
+    },
+    "MainPatternGuards16_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard16_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 527,
+      "seconds": 13.77,
+      "source_sha256": "959ce16492e5b199ac46b71e21cf2f71c07802708c38f8ef70649ca9882d6dcf"
+    },
+    "MainPatternGuards16_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard16_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 525,
+      "seconds": 11.52,
+      "source_sha256": "e9c5bb34657c2fb09a785736131c46b4483153b208cbb03177b36b4bd08da2a5"
+    },
+    "MainPatternGuards16_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard16_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 524,
+      "seconds": 13.02,
+      "source_sha256": "f32760ce7bf2c5a817183e082f1686561de3878a47d4ad5c1169f723a2e97319"
+    },
+    "MainPatternGuards17_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard17_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 535,
+      "seconds": 10.52,
+      "source_sha256": "dca1335a438f81a19bf358be4a90d81e9658b0af769c2ffcc7a754840eb191be"
+    },
+    "MainPatternGuards17_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard17_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 532,
+      "seconds": 10.76,
+      "source_sha256": "1fe95a03fc2be8c8553f76fb7146deba98d28212dc99706f1a15656783086bca"
+    },
+    "MainPatternGuards17_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard17_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 535,
+      "seconds": 11.01,
+      "source_sha256": "b58f5b125e4d5970f2c1015872416a43d13a4ad1e391859750959a5eb9cb0af4"
+    },
+    "MainPatternGuards17_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard17_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 535,
+      "seconds": 11.77,
+      "source_sha256": "36c36df25373bb0398df9a73939a7234dab44ea8d18e890a6ca08d91cc9a5b77"
+    },
+    "MainPatternGuards18_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard18_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 547,
+      "seconds": 12.02,
+      "source_sha256": "20d89a37ad189e45682de76148d73e3b8f97c4ded0637835211286afd0c810b9"
+    },
+    "MainPatternGuards18_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard18_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 541,
+      "seconds": 12.52,
+      "source_sha256": "dfa3d33dc6b75a81b195f1484fe705464ef34df608ffbe5492b1bc0d9e625275"
+    },
+    "MainPatternGuards18_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard18_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 540,
+      "seconds": 12.02,
+      "source_sha256": "c79a477a24c4d8c246ace78b38ce68742cb12e2cb9bb45dc42324cea5579fb57"
+    },
+    "MainPatternGuards18_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard18_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 539,
+      "seconds": 13.02,
+      "source_sha256": "830d0df9950fe9c1497ff71c7abcbc41c93c544bd1a0b364fc35ee74d9c7de1e"
+    },
+    "MainPatternGuards19_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard19_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 556,
+      "seconds": 13.52,
+      "source_sha256": "092ece6ac1d06370f83642bf66aa15a24e93fa7b94ed6ed353aeddae7e624324"
+    },
+    "MainPatternGuards19_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard19_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 552,
+      "seconds": 11.77,
+      "source_sha256": "4ab4dadfd054c5e7960a6d8332c3b934fa02523a000be822d0316033fc5829c7"
+    },
+    "MainPatternGuards19_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard19_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 551,
+      "seconds": 16.28,
+      "source_sha256": "c87aab1c395ca718c333c88dbc24adc8d344ee9c7800cd28666264ae25e92e9a"
+    },
+    "MainPatternGuards19_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard19_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 550,
+      "seconds": 11.27,
+      "source_sha256": "48fa11a9c14864931d73d113ccb3d80924a754cb35d0fad69fe75be019dc744a"
+    },
+    "MainPatternGuards20_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard20_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 569,
+      "seconds": 14.28,
+      "source_sha256": "e1a680a6449ac50744be0820e014aa19f1e35024b70f14325008795afb648e58"
+    },
+    "MainPatternGuards20_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard20_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 568,
+      "seconds": 12.77,
+      "source_sha256": "e0e803f1f34a150efe4c7dccd75e4f3a806e24cda141c698a2632df0e54c6184"
+    },
+    "MainPatternGuards20_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard20_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 564,
+      "seconds": 12.52,
+      "source_sha256": "96cd5b816d3618ee06beafe3c5f2239164450bacfb140d5f241ec9dc0b5e7ff4"
+    },
+    "MainPatternGuards20_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard20_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 569,
+      "seconds": 16.77,
+      "source_sha256": "a63f339c60e87d3c1758d4a0d6d4f88a7f699d8875ff03940830dce15cde9990"
+    },
+    "MainPatternGuards21_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard21_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 581,
+      "seconds": 16.27,
+      "source_sha256": "043cafd83415b1492ad9d7dbeef9e174a6cbdbc0e1b38a0ba77f172335753f4a"
+    },
+    "MainPatternGuards21_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard21_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 601,
+      "seconds": 13.77,
+      "source_sha256": "f3ba37b085ebb19c4070f76629ad722b980ed9d1d40ec64fe83194c087107b8c"
+    },
+    "MainPatternGuards21_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard21_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 578,
+      "seconds": 15.52,
+      "source_sha256": "0a47579d6d481e8733997117cc9a03890f4301f279c3df77948f3bc1ec6f4c8a"
+    },
+    "MainPatternGuards21_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard21_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 574,
+      "seconds": 15.52,
+      "source_sha256": "7c15165f818c6638951cf9fad0f6195430994db870f321d6af663c2aa1e96763"
+    },
+    "MainPatternGuards22_0": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard22_42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 592,
+      "seconds": 16.52,
+      "source_sha256": "b1841ae4aa3c5891598c8afe28fe3fa62c89613d7fa99e24f763cb6f70e7b7aa"
+    },
+    "MainPatternGuards22_1": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard22_210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 600,
+      "seconds": 16.53,
+      "source_sha256": "746d29a36d5799ea337cc11cee809e390fb58fda08a9f14cc4cff7ba43f79030"
+    },
+    "MainPatternGuards22_2": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard22_910": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 586,
+      "seconds": 15.53,
+      "source_sha256": "705e95244741caf596cce019dfe5b1933454c0ab4964bba95f28c95a0d0c2d94"
+    },
+    "MainPatternGuards22_3": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternGuard22_30030": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 584,
+      "seconds": 18.03,
+      "source_sha256": "6953a9aeeb020ad082796b9f1c90caa0f601723481adbe8a15ccea51f1b4a99d"
+    },
+    "MainPatternPredicates": {
+      "axioms": {},
+      "peak_private_mib": 466,
+      "seconds": 7.77,
+      "source_sha256": "5e7d772301f2f15457e6e82cf785b179dafef44d425c8d6491a3add6288e13d3"
+    },
+    "MainPatternProject": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.project_main_term_of_hundred_million_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 470,
+      "seconds": 5.01,
+      "source_sha256": "89ee1aadb69d28d9b2a80ead9627f24caa9dbbafae0db8353d790c209090a6fc"
+    },
+    "MainPatternRange": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.cutoff_hundred_million": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.gcd_mem_smallMasks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 1130,
+      "seconds": 16.03,
+      "source_sha256": "6a2da99ca0ff840a3184eb486372e67653cd657580c32d8b9b7e6d12d8b70b85"
+    },
+    "MainPatternRows": {
+      "axioms": {},
+      "peak_private_mib": 466,
+      "seconds": 7.51,
+      "source_sha256": "0d54c5e9a187699206315c1d90fa0fbc507ac14acfe4e449fd03b375c229efb3"
+    },
+    "MainPatternRows00": {
+      "axioms": {},
+      "peak_private_mib": 470,
+      "seconds": 9.52,
+      "source_sha256": "824de0009c044942c92a27f3b19b358980e8650fa77d8ea2c30ed4d76c3140fd"
+    },
+    "MainPatternRows01": {
+      "axioms": {},
+      "peak_private_mib": 474,
+      "seconds": 11.28,
+      "source_sha256": "76dcf93ce4c51448814bab8f98673fa24771db1563fd8f488088056fc7880eb1"
+    },
+    "MainPatternRows02": {
+      "axioms": {},
+      "peak_private_mib": 480,
+      "seconds": 12.27,
+      "source_sha256": "f23795f1087f324a0b6f10f1f8df0067eb32f46d4bb757a6c29ca523bbdf01cc"
+    },
+    "MainPatternRows03": {
+      "axioms": {},
+      "peak_private_mib": 481,
+      "seconds": 13.53,
+      "source_sha256": "77dd667a03aa1482659f6165fa0445a3e505c767f32f3c3030219fa743360780"
+    },
+    "MainPatternRows04": {
+      "axioms": {},
+      "peak_private_mib": 491,
+      "seconds": 15.04,
+      "source_sha256": "10c5eae9df78bc47a54661fecd7ddeeb75ad7b6f3554ebac7929cd83c8596fd6"
+    },
+    "MainPatternRows05": {
+      "axioms": {},
+      "peak_private_mib": 499,
+      "seconds": 13.27,
+      "source_sha256": "12ec6747f327b1b546c42f83c5013a03e8ca227f6a5ca1cd9408c3dc69ee6b3e"
+    },
+    "MainPatternRows06": {
+      "axioms": {},
+      "peak_private_mib": 506,
+      "seconds": 16.28,
+      "source_sha256": "c8b32b31ecc5fae4b2b374daff6eab1c9ecd7f29a864c2928721109c07741863"
+    },
+    "MainPatternRows07": {
+      "axioms": {},
+      "peak_private_mib": 515,
+      "seconds": 18.78,
+      "source_sha256": "ce0483a16ff99a0c015e18a6d84d49a2803fa589ff85b7e8e06ef13b9d6e4a52"
+    },
+    "MainPatternRows08": {
+      "axioms": {},
+      "peak_private_mib": 525,
+      "seconds": 19.78,
+      "source_sha256": "b30fa7171765acfd40fb3e72e55ac0d70f3d1eb10d7987e921bca606928f773d"
+    },
+    "MainPatternRows09": {
+      "axioms": {},
+      "peak_private_mib": 535,
+      "seconds": 19.78,
+      "source_sha256": "5822f09523f549d06b7a9f73059169e44a908ba0ed6a6f99a30be20125c29fe1"
+    },
+    "MainPatternRows10": {
+      "axioms": {},
+      "peak_private_mib": 548,
+      "seconds": 23.78,
+      "source_sha256": "4ff4205a545c2f45310ad5316b38df024edfb8b8c2fcde67a2c8965c85bf69fd"
+    },
+    "MainPatternRows11": {
+      "axioms": {},
+      "peak_private_mib": 559,
+      "seconds": 24.03,
+      "source_sha256": "3093d9668a36a54db6315cf0ca36eeb3c0bca47e208ce63995b67e9039174495"
+    },
+    "MainPatternRows12": {
+      "axioms": {},
+      "peak_private_mib": 575,
+      "seconds": 26.54,
+      "source_sha256": "607884237b7ddd9c1ab27606fe7dcb46239826cc347c802d461f9edad6912f6e"
+    },
+    "MainPatternRows13": {
+      "axioms": {},
+      "peak_private_mib": 585,
+      "seconds": 22.28,
+      "source_sha256": "b0e3e51d1e1c0cec42539c1db70867e4af300b49ef226cb515c817ea048c8639"
+    },
+    "MainPatternRows14": {
+      "axioms": {},
+      "peak_private_mib": 600,
+      "seconds": 23.03,
+      "source_sha256": "76d8f9304778b702ea9a883ae3f9cc4ef975a5267c68b5095accf774752dba29"
+    },
+    "MainPatternRows15": {
+      "axioms": {},
+      "peak_private_mib": 609,
+      "seconds": 18.78,
+      "source_sha256": "89b7f708ddbf17fe53b4a738764efb0a3eeadee0345e2525f89b9688dc641e92"
+    },
+    "MainPatternTable": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.patternRow_correct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 467,
+      "seconds": 5.76,
+      "source_sha256": "8eb03567fac0335023393c6a1001bf12eb628c19aacf0db253024e26a1b80eb3"
+    },
+    "MainPeriodic": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.main_block": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.GoldbachMainTerm.sliceMask_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 481,
+      "seconds": 8.77,
+      "source_sha256": "d169b1549e6f25ab4d1d1f4bf1f3522c0722335cb347d3b43239e3fe342aeb28"
+    },
+    "MainTermHundredMillion": {
+      "axioms": {
+        "OMA.GoldbachMainTerm.main_term_through_hundred_million": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "peak_private_mib": 481,
+      "seconds": 6.01,
+      "source_sha256": "a94a2667dd79660b4ef06ca3c65389d105b07a678cb4f13aaf27d288992f5f16"
+    },
+    "OMAReductions.R_GoldbachConjecture_goldbach_R2": {
+      "axioms": {},
+      "peak_private_mib": 526,
+      "seconds": 21.05,
+      "source_sha256": "f5ce0ca80a211f25c0407a0d951fd708de33d46af9e95119b8dc142a224826d8"
+    },
+    "OMAReductions.R_GoldbachConjecture_goldbach_R2_H2_R1": {
+      "axioms": {},
+      "peak_private_mib": 472,
+      "seconds": 8.01,
+      "source_sha256": "3e114676338f58243c3112dcad8db1a3fcc1bdb63d6cc689e40dd2e539776643"
+    }
+  },
+  "targets": {
+    "MainPatternProject": "OMA.GoldbachMainTerm.project_main_term_of_hundred_million_tail",
+    "MainTermHundredMillion": "OMA.GoldbachMainTerm.main_term_through_hundred_million"
+  }
+}
