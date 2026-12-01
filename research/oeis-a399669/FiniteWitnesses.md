@@ -1,13 +1,13 @@
 # Finite verification of new Goldbach summands
 
-For every tested index `n`, Lean proves the existence of a prime `p < 2*n` such that `2*n-p` is composite or one and `2*n+2-p` is prime. Thus `p` is a summand for `2*n+2` which was absent from every prime partition of `2*n`.
+For every index from 106 through 100,000,105 `n`, Lean proves the existence of a prime `p < 2*n` such that `2*n-p` is composite or one and `2*n+2-p` is prime. Thus `p` is a summand for `2*n+2` which was absent from every prime partition of `2*n`.
 
 A block contains 200,000 indices, starting with 106. In each block the bit at position `j` represents the odd integer `2*(base+j)+1`. The sieve marks proper multiples of each odd prime up to the square root bound and clears the bit for 1. The resulting mask is exact for every integer in the interval. An AND with the shifted complement retains odd primes whose predecessor two units earlier is composite or one. For each prime summand `2*r+1 ≤ 1489`, shifting this last mask by `r` marks the indices it covers. The kernel checks that the union contains every bit of the block.
 
-The single-file checker builds the entire proof against Mathlib. The following command proves all indices from 106 through 5,000,105. For another cutoff of the form `105 + 200000*k`, replace 25 with `k`, with `1 ≤ k ≤ 500`.
+The single-file checker builds the entire proof against Mathlib. The following command generates the standalone statement for all 100,000,000 indices. For another cutoff of the form `105 + 200000*k`, replace 500 with `k`, with `1 ≤ k ≤ 500`.
 
 ```sh
-python3 research/oeis-a399669/finite_prefix.py 25 /tmp/WitnessPrefix.lean --check
+python3 research/oeis-a399669/finite_prefix.py 500 /tmp/WitnessPrefix.lean --check
 ```
 
 The sharded checker additionally generates literal prime masks with a conventional Eratosthenes sieve starting at prime squares. Lean certifies those bits against the formal sieve and independently verifies every coverage equality. To build all 500 blocks, run from the repository root with a new or previously verified build directory.
