@@ -89,3 +89,44 @@ More generally, let \(W=(m,l)\) be a prescribed product direction. Take \(U=\ope
        [(k\alpha-\gamma)^2+4k\beta^2]l^2 .
 \]
 The remaining equation for the scale is \(r^2=kQ_W(V)\). The discriminant of this binary quadratic in \(V\) is \(16(m^2-kl^2)[Bm+(D+kA)l]^2\). In particular when \(m^2-kl^2\) is a nonzero rational square and \(W\) is away from the balanced direction, the inverse conic has rational points. The two distinct rational linear factors of \(Q_W\) give points at infinity and parametrize its finite points. The denominator of the resulting fixed chart point remains the cubic evaluated at its residual parameter, with its usual fixed content bound. No argument here makes that denominator one or starts the contraction from a prescribed point of least denominator. [Balanced line, square class and inverse conic](CubicGapExceptionalContraction.lean)
+
+## Integral tangent coordinates and the three factors of the level
+
+Take a homogeneous surface point \((x,y,z,e)\) and set \(N=x^3+y^3+z^3=ne^3\). Define
+\[
+ A=(z^2,0,-x^2,0),\quad B=(0,z^2,-y^2,0),\quad
+ q=xz^4+zx^4,\quad J=qB-zx^2y^2 A,\quad k=-xyz^5N.
+\]
+The tangent vector \(D=sA+tJ\) has quadratic term \(q(s^2-kt^2)\). Its cubic \(F(s,t)=\sum D_i^3\) has leading coefficient \(a=z^6-x^6\) and coefficient \(c=0\). Each parameter gives the surface point \(F(s,t)(x,y,z,e)-3q(s^2-kt^2)D\). When \(x,y,z\) are nonzero with pairwise distinct squares, Fermat's theorem for exponent three proves \(F\) irreducible over \(\mathbb Q\). [Actual chart](CubicGapExceptionalTangentChart.lean) · [Irreducibility](CubicGapExceptionalTangentIrreducible.lean)
+
+The full matrix content factor splits in the base field for every such center. Its exact identity is
+\[
+ C_0(s,t)=-3z^4N^2D_0D_1D_2
+ =3x^2z^9(x^3+z^3)N^2\,t(s-tx^2y^2z)(sx+ty^2z^4).
+\]
+Thus its three roots are the directions in the original tangent plane that have one vanishing numerator coordinate. [Kernel-checked factorization](CubicGapExceptionalSplitLevel.lean)
+
+Lean checks the auxiliary-prime existence, including a residue point on the moving cubic where the retraction is defined. The prime may exceed any cutoff and avoid any given nonzero modulus. The shift may avoid the zeros of a given nonzero integral polynomial. The proof finds a prime splitting two quadratic fields using an integral quartic with constant term one. It then parametrizes the split binary Hessian to choose a nonsquare value and avoids an additional cubic on the polar conic by a polynomial of degree at most eight. [Auxiliary prime and point](CubicGapExceptionalAuxiliaryPoint.lean) · [Quartic prime selection](CubicGapExceptionalSplitAuxiliary.lean) · [Conic avoidance](CubicGapExceptionalConicTest.lean)
+
+On a selected conic, the orbit theorem gives unbounded input values with a fixed signed gap and any prescribed contraction factor, under its explicit hypotheses on the shift, seed, and divisibility. It preserves the seed modulo any specified positive multiple of the content divisor. The residual-point theorem identifies the reduced pair with the actual surface chord, including tangent residuals, whenever the displayed matrix scalar is nonzero. [Contracting Pell orbit](CubicGapExceptionalContractingOrbit.lean) · [Residual point on the three-cubes surface](CubicGapExceptionalExactResidual.lean)
+
+
+Lean chooses one canonical tangent chart on each admissible nonzero target. One nonzero integer polynomial in the shift slope controls simultaneous old and new denominator poles for all six permutations, over every field. On the same chart, the rational midpoint can meet arbitrary finitely many local integrality conditions while its rotated-gradient shift and its own slope each avoid the zero set of a prescribed nonzero real polynomial. [All-target eliminant](CubicGapExceptionalEveryTargetEliminant.lean) · [Locally integral generic midpoint](CubicGapExceptionalGenericBase.lean)
+
+Near this boundary midpoint the three normalized quantities are the midpoint slope, the shift slope, and the displacement divided by the leading midpoint coordinate. The parametrization attains every neighborhood of their boundary values in each real or p-adic completion. The rational boundary shift has nonzero square Hessian by the rotated-gradient identity. Requiring nonsquare Hessian at the independent auxiliary prime excludes precisely that slope as a possible repetition. An interval about the boundary slope can therefore rule out every candidate shift of any given bounded primitive height, while retaining the same finite-place neighborhoods. [Boundary germs](CubicGapExceptionalGermPatch.lean) · [Rotated-gradient identity](CubicGapExceptionalPolarDirections.lean) · [Auxiliary nonsquare lift](CubicGapExceptionalAuxiliaryLift.lean)
+
+The three linear factors also give an explicit small-prime exclusion for the full-power lift. Write (D_{ij}=i^6-j^6) and (S_{ij}=i^3+j^3). Direct expansion in the canonical coordinates gives these values.
+
+| Primitive direction over the base field, up to scale | (F) | (B_0) |
+| --- | --- | --- |
+| ((1,0)) | (D_{zx}) | (-3x^2y^2z^4 S_{xz}) |
+| ((x^2y^2z,1)) | (x^3z^3 S_{xz}^3 D_{zy}) | (3x^5y^2z^7 S_{xz}^3 S_{yz}) |
+| ((-y^2z^4,x)) | (z^9 S_{xz}^3 D_{xy}) | (-3x^2y^2z^{13}S_{xy}S_{xz}^3) |
+
+Consequently, outside the prime divisors of (3xyz(x^3+y^3+z^3)D_{xy}D_{xz}D_{yz}), every projectively nonzero shift with (C_0=0) has (F B_0 N
+e0) in the residue field. In particular the prime exclusion is independent of the shift and can be checked directly. The six expansion identities and the implication over fields are kernel-checked. [Exceptional-level prime support](CubicGapExceptionalLevelSupport.lean)
+
+Lean also verifies simultaneous selection of actual moving-cubic points in the real and finite-place germ neighborhoods, including the obstruction to a rational-square Hessian. For any prescribed finite set of rational slopes a point can be selected outside it, and normalizing its shift to coprime integers produces a rational point on the resulting conic. Near the original small-prime midpoint the two old points have equal raw denominator norms and are both integral. [Simultaneous specialization](CubicGapExceptionalMovingPlaces.lean) · [Finite slope avoidance](CubicGapExceptionalMovingInfinite.lean) · [Primitive shift](CubicGapExceptionalPrimitiveShift.lean) · [Paired local windows](CubicGapExceptionalPairedWindow.lean)
+
+
+For a prescribed least-denominator input, the earlier fixed-source analysis proves finiteness of rational tangent centers by the branch-quartic description and Faltings' theorem. The new elementary certificate proves smoothness directly from the quartic equation over every characteristic-zero field, assuming that none of the three source coordinates cubes to the nonzero target. It includes inputs with a vanishing coordinate. It also derives the quartic and its parameter recovery from the surface and tangent equations. The genus formula and Faltings' finiteness theorem are external to the Lean certificate. [Earlier contact-quartic argument](tangent_contact_descent.md) · [Algebraic certificate](FixedSourceTangentQuartic.lean) · [Faltings, 1983](https://doi.org/10.1007/BF01388432)
