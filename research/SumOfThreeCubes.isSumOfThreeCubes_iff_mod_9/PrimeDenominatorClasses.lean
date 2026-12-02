@@ -27,8 +27,8 @@ private theorem at_endpoints {a b c d : ℤ} (hc : IsCoprime a d) (p : ℕ) (hp 
       (hc.isUnit_of_dvd' ha hd)
   · exact ⟨1,0,by simpa [form] using ha⟩
 
-private theorem unit_value {a b c d : ℤ} (hc : IsCoprime a d) (M : ℕ) (hm : M≠0) :
-    ∃ x y : ℤ, IsCoprime (M:ℤ) (form a b c d x y) := by
+theorem primitive_unit_value {a b c d : ℤ} (hc : IsCoprime a d) (M : ℕ) (hm : M≠0) :
+    ∃ t : ℤ, IsCoprime (M:ℤ) (form a b c d t (1-t)) := by
   let D : ℤ[X] := cubic (C a) (C b) (C c) (C d) X (1-X)
   have ev (t : ℤ) : D.eval t=form a b c d t (1-t) := by simp [D,cubic,form]
   obtain ⟨t,ht⟩ := FlexAvoidance.select D M hm (by
@@ -38,7 +38,12 @@ private theorem unit_value {a b c d : ℤ} (hc : IsCoprime a d) (M : ℕ) (hm : 
       simpa [D,cubic] using (fun hd => (Int.prime_iff_natAbs_prime.2 (by simpa using hp) :
         Prime (p:ℤ)).not_isUnit (hc.isUnit_of_dvd' h hd))
     · exact ⟨1,by simpa [D,cubic] using h⟩)
-  exact ⟨t,1-t,ev t ▸ ht⟩
+  exact ⟨t,ev t ▸ ht⟩
+
+private theorem unit_value {a b c d : ℤ} (hc : IsCoprime a d) (M : ℕ) (hm : M≠0) :
+    ∃ x y : ℤ, IsCoprime (M:ℤ) (form a b c d x y) := by
+  obtain ⟨t,ht⟩ := primitive_unit_value hc M hm
+  exact ⟨t,1-t,ht⟩
 
 private theorem homogeneous (a b c d x y k : ℤ) :
     form a b c d (k*x) (k*y)=k^3*form a b c d x y := by unfold form; ring

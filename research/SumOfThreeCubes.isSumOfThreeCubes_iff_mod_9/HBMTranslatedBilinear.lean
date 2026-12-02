@@ -140,6 +140,35 @@ theorem inverse_square {n c : ℕ} [NeZero n] [NeZero c] {J : Type*} [Fintype J]
   rw [show (c:ℝ)^3/(2*(n:ℝ)^2)*E*((n:ℝ)*c)^6=((c:ℝ)^6*(n:ℝ)^3*n*c^3*E)/2 by field_simp]
   linarith
 
+/-- The exact coefficient entering (5.2) after the two small residue
+vectors are fixed. The number of admissible pairs is at most c⁶. -/
+noncomputable def completed {n : ℕ} [NeZero n] {ι : Type*}
+    (S : Finset ι) (phase : ι → ℂ) (w : Triple n) : ℂ :=
+  ∑ i ∈ S,∑ v : Triple n,phase i*stdAddChar (dot3 w v)
+
+theorem completed_inverse_square {n c : ℕ} [NeZero n] [NeZero c] {ι J : Type*} [Fintype J]
+    (lifts : Fintype.card J=c^3) (A B : Triple n → J → ℂ)
+    (allowed : (ZMod n)ˣ → Triple n → Triple n → J → J → Finset ι)
+    (phase : (ZMod n)ˣ → Triple n → Triple n → J → J → ι → ℂ)
+    (size : ∀ l x y i j,(allowed l x y i j).card≤c^6)
+    (unit : ∀ l x y i j,∀ z ∈ allowed l x y i j, ‖phase l x y i j z‖≤1) :
+    let coeff l x y i j := completed (allowed l x y i j) (phase l x y i j) (x-l • y)
+    ‖∑ l : (ZMod n)ˣ,∑ y : Triple n,∑ i : J,∑ j : J,∑ x : Triple n,coeff l x y i j*A x i*B y j‖ /
+        ((n:ℝ)*c)^6 ≤ (c:ℝ)^3/(2*(n:ℝ)^2)*
+          ((∑ v : Triple n,∑ i : J,‖A v i‖^2)+(∑ v : Triple n,∑ j : J,‖B v j‖^2)) := by
+  apply inverse_square lifts
+  · intro l x y i j ne
+    have bound := phase_bound (allowed l x y i j) (phase l x y i j) (unit l x y i j) (x-l • y)
+    rw [if_neg (sub_ne_zero.2 ne)] at bound
+    exact norm_le_zero_iff.1 bound
+  · intro l y i j
+    have bound := phase_bound (allowed l (l • y) y i j) (phase l (l • y) y i j)
+      (unit l (l • y) y i j) (l • y-l • y)
+    rw [if_pos (sub_self _)] at bound
+    apply bound.trans
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast size l (l • y) y i j) (by positivity)
+
+#print axioms completed_inverse_square
 #print axioms inverse_square
 #print axioms supported_energy
 #print axioms orth3

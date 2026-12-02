@@ -47,3 +47,17 @@ bash research/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9/check_research_corpus.
 bash research/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9/polynomial_degree_five/check_lean.sh
 bash tools/check.sh reductions/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R3.lean /tmp/three-cubes-r3-verdict.json
 ```
+
+## Failure primes and pairs of exact denominators, 2 December at 12:50 UTC
+
+Fix an admissible integer $n$. A failure prime is a prime $p>\max(3,|n|)$ for which there is a positive squarefree $q$ coprime to $pn$, with every prime factor of $q$ smaller than $p$, such that $n(pq)^3$ is a sum of three integer cubes and $nq^3$ is unrepresented. If $n$ is an integral counterexample, its failure primes satisfy
+$$
+\sum_{\substack{p\le X\\ p\text{ a failure prime}}}\frac1p\ \ge\ c_n\log\log X
+$$
+for a constant $c_n>0$ and all sufficiently large $X$. If $n$ is represented, scaling its triple shows that its failure set is empty. Thus it would suffice to find arbitrarily large cutoffs at which the normalized sum tends to zero for each admissible $n$. That upper bound remains open. Lean also proves the positive lower bound after restricting to primes with a root of one fixed irreducible chart and witnesses with $q<p^{24001}$ and at most 24,001 distinct prime factors. [Fixed-target density and equivalences](PositiveDensityCubeCancellation.lean) · [Bounded witnesses](BoundedDensityCubeCancellation.lean) · [Counting argument](positive_density_cube_cancellation.md)
+
+For every admissible $n$ and positive modulus $M$, there is a positive gap $K$ and arbitrarily large $D$ such that $D$ and $D+K$ are exact denominators of two rational representations of $n$. They are coprime to each other and to $M$. The same coordinate witnesses both denominators. At a counterexample all three coordinates can be required to be individually reduced. The construction uses units in a real quadratic field to preserve a polar quadratic and the difference of two values of the denominator cubic. The gap may depend on $n$ and $M$. [Lean theorem](CubicDenominatorGaps.lean) · [Construction and numerical example](coprime_denominator_gaps.md)
+
+A separate operation on the elliptic curve obtained by fixing one coordinate gives an explicit formula for the change of denominator. Its algebra is checked in Lean. The argument producing arbitrarily large decreases at selected starting points uses elliptic-curve specialization outside the formal proof. Applying a decrease to a point of least denominator greater than one is still open. In the Heath–Brown–Moroz formalization, the primitive Type I estimate for regular squarefree ideals and a progression that forces all squarefree divisors into that family have been verified. The prime-producing estimate still requires further analytic work. [Elliptic construction](fiber_ratio_tangent_contraction.md) · [Type I theorem](HBMTranslatedRegularTypeI.lean) · [Sifted progression](HBMTranslatedSiftedProgression.lean)
+
+An independent source replay accepted all 562 top-level research modules in this checkpoint. Lean inspected the transitive axiom dependencies of all 8,735 exported proof declarations. Every dependency belonged to `propext`, `Classical.choice`, and `Quot.sound`. The general conjecture remains open. [Corpus checker](check_research_corpus.sh)

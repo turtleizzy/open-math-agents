@@ -10,7 +10,7 @@ open Finset CubicPath PrimeDenominatorForms SquarefreeCubicSector
 
 noncomputable def rationalPolynomial (f : Cubic) := polynomial (f 0) (f 1) (f 2) (f 3)
 
-private theorem two_bound (f g : Cubic) (lead : f 0 ≠ 0)
+theorem two_bound (f g : Cubic) (lead : f 0 ≠ 0)
     (cop : IsCoprime (rationalPolynomial f) (rationalPolynomial g)) :
     ∃ R : ℕ, 0<R ∧ ∀ x y : ℤ, IsCoprime x y → ∀ p : ℕ,
       (p:ℤ) ∣ evaluate f x y → (p:ℤ) ∣ evaluate g x y → p ∣ R := by

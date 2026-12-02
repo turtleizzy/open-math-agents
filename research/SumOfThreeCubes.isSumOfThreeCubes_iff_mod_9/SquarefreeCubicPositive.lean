@@ -9,7 +9,7 @@ namespace ThreeCubesResearch.SquarefreeCubicPositive
 
 open PrimeDenominatorForms SquarefreeCubicCongruences
 
-private theorem positive_shear {a b c d : ℤ} (ha : 0 < a) (cop : IsCoprime a d) :
+theorem positive_shear {a b c d : ℤ} (ha : 0 < a) (cop : IsCoprime a d) :
     ∃ t B C D : ℤ, 0 ≤ B ∧ 0 ≤ C ∧ 0 ≤ D ∧ IsCoprime a D ∧
       ∀ x y : ℤ, form a B C D x y = form a b c d (x+t*y) y := by
   let k := |b| + |c| + |d| + 2
