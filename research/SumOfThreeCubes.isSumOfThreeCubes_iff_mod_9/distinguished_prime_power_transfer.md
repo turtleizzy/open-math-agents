@@ -1,0 +1,52 @@
+# A fixed tangent map removing prescribed old prime powers
+
+Write \(P=(x:y:z:e)\) for a primitive rational point on \(X_n\), \(x^3+y^3+z^3=ne^3\), with \(n\ne0\). The distinguished tangent map in the fixed-source construction takes the third intersection on the line spanned by \(P\) and
+\[
+ (x(z^3-y^3),y(x^3-z^3),z(y^3-x^3),0).
+\]
+The following statements concern ordinary directions with finite output, denoted \(P'\). The construction of this direction and its interpretation as a self-image source on the exceptional elliptic curve are separate from its denominator arithmetic. [Direction](FixedSourceDistinguishedDirection.lean) · [Origin on the fixed-source curve](fixed_source_exceptional_heights.md)
+
+## Exact valuation at a good old flex prime
+
+Let \(p\ge5\) divide \(e\) to order \(l\) and suppose \(p\nmid nxy\) and \(w=z/e\in\mathbb Z_p\). The new exact common denominator has \(p\)-adic exponent
+\[
+ \max\{0,\ l-v_p(27w^3-n)\}.
+\]
+Set \(X=x^3,Y=y^3,W=w^3,Z=e^3W,N=ne^3\). The first affine output is
+\[
+ \frac{x}{e}\frac{n(X+2Y)(X+2Z)-27XYW}{n(X-Y)(X-Z)},
+\]
+with the corresponding permutation of \(X,Y,Z\) for each other numerator, preserving the common term \(27XYW\). The first two multiplier denominators are units. The third coordinate starts at \(w\), and both factors \(Z-X,Z-Y\) are units, so it stays integral. In the first multiplier numerator substitute \(Y=-X+e^3(n-W)\), obtaining
+\[
+ X^2(27W-n)+e^3\big[(2n^2-31nW+27W^2)X+4ne^3(n-W)W\big].
+\]
+The second has the same expansion with \(Y\) in place of \(X\). This proves the valuation formula up to the exact cutoff \(l\). After dividing the original four polynomial coordinates by their common \(e^3\), reduction modulo any divisor of \(e\) gives exactly
+\[
+ (x^{10}(n-27w^3),\;yx^9(n-27w^3),\;0,\;0).
+\]
+The identity is valid over any commutative ring, including the quotients by prime powers. [Kernel-checked formulas](FixedSourceDistinguishedCancellation.lean)
+
+For example, prescribe any \(e\ge1\) coprime to \(6\). Choose \(L\) so that \(3L\equiv26\pmod e\). The primitive source \((1,-1+Le^3,e,e)\) has exact denominator \(e\) and target \(n=1+3L-3L^2e^3+L^3e^6\). Its third affine coordinate is \(1\), and \(e\mid n-27\). The same map clears all prime powers of \(e\) in one step for every nondegenerate such \(L\). The numerical size of the new denominator depends on \(L\). [Source identity and full congruence](FixedSourceDistinguishedCancellation.lean)
+
+## Universality at any finite collection of places
+
+Fix \(n\ne0\). At a prime \(p\) where \(n\) has a cube root \(s\in\mathbb Q_p\), put \(w_0=s/3\). In the projective chart \(x=1\) near the rational flex \(F=[1:-1:0:0]\), set \(e=\epsilon,\ z=\epsilon w,\ w=w_0+\lambda\epsilon\). The implicit function theorem near \(y=-1\) on \(1+y^3=\epsilon^3(n-w^3)\) defines \(y\) for sufficiently small \(\epsilon\). This applies at \(2,3\) as well, since the base field has characteristic zero. The multiplier expansion above gives
+\[
+ P'_{\mathrm{aff}}\longrightarrow
+ \left(\frac{3\lambda}{2w_0},-\frac{3\lambda}{2w_0},3w_0\right).
+\]
+In the first multiplier use \(27w^3-n=81w_0^2\lambda\epsilon+O(\epsilon^2)\); in the second use \(y\to-1\). The third multiplier tends to \(3\). Since \(n\) is an integer, \(s\) is integral at \(p\). Taking \(\lambda=0\) yields integral outputs once \(v_p(\epsilon)\) is large. Varying \(\lambda\) realizes arbitrary finite neighborhoods of the local integral points on that line by sufficiently deep inputs. The chart can also be used at the real place.
+
+There is a rational parametrization of \(X_n\) which is smooth at a rational parameter mapping to \(F\). The surface has the rational point \(F\) and is smooth, so Kollár's unirationality theorem gives a dominant rational parametrization. In characteristic zero choose a rational parameter where it is smooth, mapping to an affine \(A=(a,b,c)\) with \(a\ne b,\ a+b\ne0\). Let \(B=(b,a,c)\). The line \(AB\) meets \(X_n\) at the three distinct points \(A,B,F\), with simple multiplicity: \(A\) and \(B\) are exchanged by the transposition, and the line is not in the tangent plane \(x+y=0\) at \(F\). The chord reflection about \(B\) is therefore a local isomorphism from \(A\) to \(F\), with inverse the same reflection. Compose the maps. Its image over each \(\mathbb Q_p\) contains a neighborhood of \(F\) by smoothness. Ordinary weak approximation in the rational parameter space now gives infinitely many rational inputs simultaneously in the open neighborhoods of the local test points just constructed. Exact old valuations and output integrality persist throughout sufficiently small neighborhoods. The nondegenerate chart conditions remove only proper algebraic closed subsets. Thus one and the same distinguished map removes every prescribed sufficiently deep old prime power, simultaneously at any finite collection of local cube places of the fixed target \(n\). A prescribed old exponent at one place is independent of the choices at the others. Other prime factors of the old and new denominators may occur. This argument uses classical local inversion, weak approximation and cubic unirationality outside Lean. [Kollár's unirationality theorem](https://arxiv.org/abs/math/0005146)
+
+Conversely, if some sequence of rational or local points tending to \(F\) has a \(p\)-integral tangent output at each step, compactness in \(\mathbb Z_p^3\) supplies a convergent subsequence of outputs. The limiting point lies in the tangent plane \(x+y=0\) at \(F\), and its third coordinate is a cube root of \(n\). This equivalence concerns inputs tending to this flex; other boundary points may permit different tangent moves. The earlier finite-field flex obstruction and local nonflex analysis give complementary results. [Flex tangent polars](FlexPrimeSecant.lean) · [Earlier local analysis](radial_cyclic_obstruction.md)
+
+For admissible \(n\) the existing higher-neighborhood theorem additionally produces exact global input denominators \(mq\). Suppose the primes \(p\mid m\) are sufficiently large, \(p\nmid 6n\), and \(n\) is a cube in \(\mathbb Q_p\). Prescribe \(e=p^{v_p(m)},w=s/3,\ x=1\), and the local solution \(y\equiv-1\bmod p\). Take the projective precision sufficiently high to preserve \(v_p(e)\) and \(v_p(27(z/e)^3-n)\ge v_p(m)\). The prime-companion theorem gives arbitrarily large \(q\) in any fixed unit progression coprime to \(m\), such that the distinguished output clears all of \(m\). On its fixed tangent pencil the boundary points have all three numerators nonzero over the algebraic closure. Indeed no geometric flex is on its rational tangent plane, since the squared center coordinates are distinct rational numbers and nontrivial cubic roots of unity are nonrational. Resultants then give three \(q\)-unit numerators for all sufficiently large \(q\). The other branch of the distinguished formula gives \(q^4\) in the output denominator. In particular \(q^3>m\) precludes strict numerical decrease for that output. The prime-companion input here is the published analytic theorem and the geometric reduction in the earlier note, not a new Lean proof of that analytic theorem. [Prescribing deeper projective neighborhoods](prescribed_boundary_prime_companions.md) · [All-unit branch](FixedSourceDistinguishedDirection.lean)
+
+## The first level at three
+
+Suppose \(3\mid e\) primitively. Exactly one of \(x,y,z\) is divisible by \(3\), as can be seen from the cube residues modulo \(9\). Permute it to be \(z\). The first two are units, \(x^3+y^3\equiv0\bmod27\), and \(x^2\equiv y^2\bmod9\). For a tangent-plane point \((A:B:C:D)\) with \(3\nmid D\), the equation \(x^2A+y^2B+z^2C=ne^2D\) implies \(A+B\equiv0\bmod9\). The surface equation then gives \(n\equiv(C/D)^3\bmod9\), forcing \(n\) to have residue \(0,1,8\). This extends the existing tangent persistence result for \(\pm3\) to the additional admissible residue classes \(\pm2\). [Full modulo-nine necessity](TangentThreeCubeNecessity.lean) · [Earlier classes](SecantsAtThree.lean)
+
+For \(n\equiv\pm2,\pm3\bmod9\), a secant through any existing 3-integral rational point leaves the 3-pole branch in one move. For the classes \(\pm2\), the 3-integral affine residues consist of two equal nonzero entries and a zero; for \(\pm3\) all three entries are equal and nonzero. The sum of each pair is nonzero modulo three, whereas the squared entries of a primitive 3-pole are \(1,1,0\) in some order. Its tangent polar evaluated at any 3-integral point is consequently a unit. In the ordinary chord formula this gives a unit fourth coordinate. Conversely, on any line joining a pole to a 3-integral point the third distinct point is also 3-integral, by expanding the surface equation in primitive line parameters. Hence no secant or tangent chain generated entirely from 3-poles can escape that branch for these residues. For noncube targets in these classes there are no rational lines on the diagonal cubic surface. This strengthens the earlier \(\pm3\) mixed-secant theorem. The denominator away from three is uncontrolled by this argument. [Mixed chords and all primitive line parameters](ThreePoleMixedSecants.lean)
+
+The same pole closure holds over every finite extension of the 3-adic field with ramification index one or two, of any residue degree. If the index is e and the maximal ideal is generated by π, reduce modulo π^(e+1). Every element t of the residue kernel satisfies 3t=t³=0 in that quotient. At a primitive pole the sum of its three numerator residues is zero in the residue field. Writing s for the sum of the three entries, the identity a³+b³+c³=s³−3s(ab+bc+ca)+3abc then forces 3abc=0 in the quotient. Since 3 is nonzero there, at least one entry is a nonunit, giving one of the three rational flex reductions. Conversely a finite affine point with the sum of its first two entries in the residue kernel would satisfy n=c³ in the quotient. Its residue c must equal the unique cube root of the residue of n, namely the residue of r=0 or ±1. Expanding c³ with c−r in the kernel gives n=r³ in the quotient. This is impossible for n≡±2,±3 modulo 9, since n−r³ has valuation exactly e. Hence each pair of finite affine entries has nonzero sum in the residue field, and every mixed polar is a unit. The same reversibility of line intersection prohibits creating a finite point from poles throughout any quadratic extension, even if one takes the secant joining points conjugate over that extension. [Kernel-checked quotient-ring implications](ThreePoleRamificationThreshold.lean)
