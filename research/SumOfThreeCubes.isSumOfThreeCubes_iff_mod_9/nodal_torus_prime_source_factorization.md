@@ -12,7 +12,15 @@ For a small example take \(n=36\), and the nodal tangent section at \((1,2,3)\).
 \[
     (19,-124,129)/19,\qquad (11,-32,33)/5,\qquad (-7,-14,15)/2 .
 \]
-The terminal denominators multiply to 10. The group arithmetic and sieve in the general theorem are mathematical deductions below. The local discriminant, binary division identity, abstract balanced-factor extraction and exact example have separate Lean certificates. [Algebraic certificates](NodalTorusFactorDescent.lean)
+The terminal denominators multiply to 10. On the very same plane one may start from the prime denominator 93493 and obtain the full tree of exact denominators
+
+| Parent | Children | Product |
+|---:|---:|---:|
+| 93493 | 334, 221 | 73814 |
+| 334 | 5, 19 | 95 |
+| 221 | 2, 47 | 94 |
+
+The seven projective representatives, primality, positive denominators, primitive content, plane and surface equations, three chord evaluations, and all three product inequalities are kernel-checked in `prime_tree_example`. The local discriminant, binary division identity and abstract balanced-factor extraction also have Lean certificates. The infinite statements proved below additionally use classical quadratic arithmetic, prime values of translated cubic forms and upper-bound sieve estimates. [Algebraic certificates](NodalTorusFactorDescent.lean)
 
 ## Nonsplit node on the all-target prime chart
 
@@ -89,3 +97,45 @@ As \(j\) varies, the marked projective valuations of \(z_B\), namely \(v_{\mathf
 ## Scope at the last denominator
 
 This constructs split lines and a strict multiplicative decrease on the original level while their old prime source moves. It does not apply to every prime source, and the two composite terminal denominators are not prescribed in advance. The lower bound on their parameter heights is intentional: a fixed plane with three conjugate boundary places has only finitely many rational points of bounded denominator by Thue's theorem. It cannot supply infinitely many *distinct* bounded-denominator endpoints. Restarting at an arbitrary output, in particular one of least denominator, would require additional control of that point's nodal parameters or a change of plane.
+
+## Restarting throughout a prescribed finite tree
+
+There is also a genuinely iterative version. Given any fixed depth \(d\ge1\) and product-saving factor \(\Lambda>0\), on the same original level and a fixed nodal chart there are infinitely many prime-denominator roots of *full binary trees of genuine ordinary chords* of depth \(d\). At every internal node \(A\) its chord children \(B,C\) have
+\[
+ d(B),d(C)\le d(A)^{1-\eta},\qquad d(B)d(C)<d(A)/\Lambda
+\]
+for a positive \(\eta\) depending on all fixed data including depth. All terminal denominators in these trees tend to infinity. We give the additional sieve and recursive bookkeeping, since the one-step existence assertion alone cannot be iterated at an arbitrary output.
+
+**Many independently movable prime ideals.** Set \(J=2^d\). Choose a fixed \(\kappa<\min(1/(100J),1/s)\), with \(s\) from the fixed admissible upper-sieve range above. For a sufficiently small constant \(0<\delta<\kappa\), a positive proportion of the prime-value box have at least \(J\) distinct rational primes in
+\[
+              X^\delta < l\le X^\kappa
+\]
+dividing \(Nz\). They are all split outside the fixed exceptional primes, since an inert divisor of a primitive parameter is excluded. Only one of the two prime ideals over each such \(l\) divides \(z\). This argument allows any fixed prior angular reservation.
+
+For the estimate, enumerate the exact set of \(j<J\) rational primes from the interval dividing \(Nz\). The choice of one of the two prime ideals over each has lattice index \(\gg m=\prod l\), with \(m\le X^{J\kappa}\). Sieve \(F\) at all good primes up to \(X^{1/s}\), and additionally sieve \(Q\) at primes in the displayed interval other than those dividing \(m\). The dimension bound is at most two, and the same CRT calculation gives total error \(o(A_X/\log X)\) since \(J\kappa<1/100\). Degree-one-prime Mertens now gives the local product bound
+\[
+ \ll (\log X)^{-1}\,(\delta/\kappa)
+       \prod_{l\mid m}(1+C/l).
+\]
+The extra \(\delta/\kappa\) is the interval product for the root counts of \(Q\). Summing inverse indices over the \(j\) selected prime ideals costs \(O_J((1+\log(\kappa/\delta))^j)\), by ordinary prime Mertens and the at most two possible orientations. Thus the exceptional fraction relative to the HBM lower bound is
+\[
+ \ll_{J,\mathrm{chart}}(\delta/\kappa)(1+\log(\kappa/\delta))^{J-1}+o(1).
+\]
+The constant is independent of \(\delta\) for fixed chart and fixed \(\kappa\); first fix these data, then choose the constant \(\delta\), then let \(X\) grow. This makes the exceptional fraction smaller than half. It bypasses any need for a distribution theorem for cubic prime values in the varying ideal lattices.
+
+**Bookkeeping at the leaves.** Give one different marked prime to each leaf. At every split distribute the entire ideal power of each marked prime to the child above its designated leaf, assigning any unmarked remainder to either child. The class correction at each node uses only the fixed list of \(J\)-ideals from principalization; here a class representative is denoted \(I\) to distinguish it from the number \(J\) of leaves. It has bounded norm and meets none of the marked primes for large \(X\). The constant \(\theta\) also misses them. Passing to a child in the collinearity formula conjugates its marked ideals. All orientations at a given depth have been conjugated the same number of times, and no marked rational prime ever appears in a different subtree. Thus the two children represent different projective torus classes, and each child has absolute norm at least \(X^\delta\). The value of the product of their absolute norms is \(|N\theta|(NI)^2\) times the norm of the parent; hence the norm of either child is \(\ll N(\mathrm{parent})X^{-\delta}\). In these size inequalities \(N\) denotes absolute norm.
+
+**Simultaneous archimedean control.** For real quadratic \(K\) it is useful to switch the sign component at every node. Reserve a fixed negative-norm element \(\zeta\) whose numerator ideal misses its conjugate and all the old bad primes, the supports of \(\eta,\theta\), and the class-ideal representatives. To construct it, write \(\mathcal O_K=\mathbb Z[\omega]\); the real conjugates of \(\omega\) are separated by \(\sqrt{\mathrm{disc}(K)}>2\). Choose \(k_0\in\mathbb Z\) strictly between the negatives of these conjugates, so \(N(k_0+\omega)<0\). Put \(\zeta=1+m(k_0+\omega)\) with a sufficiently large integer \(m\) divisible by all the forbidden and ramified primes. Its basis coefficients are coprime, its norm is negative, and it is a unit at forbidden primes. At any other prime a divisor common to it and its conjugate would force both basis coefficients to vanish modulo the rational prime. Therefore its prime ideal factors have distinct conjugate orientations and give additional compatible node-branch CRT conditions. Allocating one reserved \(\zeta\), or its conjugate, to one side of a split instead of the other switches both children's norm signs. This places the designated child in the component of any desired real boundary root. Imaginary quadratic \(K\) needs no sign switch.
+
+Preselect actual real projective directions for the whole finite tree starting at a source direction where \(FQ\ne0\). At an internal node choose the first child close enough to a fixed real boundary root for the product inequality, and choose its exact direction unequal to the root. The second child direction is forced by the product relation. Exclude the finitely many choices that put that second child on a boundary root, or either child on a node branch. The normalized cubic on the second stays bounded while the first approaches the root, since the forced second stays away from the node branches. For each point of the resulting finite configuration shrink an open neighborhood enough to retain a strict product inequality. One chooses tolerances for descendants after fixing their parent directions and then, by continuity, may shrink all the earlier neighborhoods. At each split the exact denominator for a point \(w\) in such a neighborhood is bounded above and below by fixed positive constants times \(|Nw|^{3/2}\). For the lower estimate, if the rational integer content of the parent is \(c\) then those of \(\beta,\gamma\) are \(\le (NI)c\) by their exact product. Multiplication by integral \(\theta\) costs at most \(|N\theta|\) in this bound (multiply once more by \(\bar\theta\)). Hence at fixed depth these contents have bounds depending only on the original primitive lattice, fixed class ideals, \(\theta\) and depth, independently of the sizes of angular reservations. The homogeneous Bézout constant then bounds the remaining projective coordinate content. For the child chosen close to the boundary use instead the upper estimate with its actual arbitrarily small normalized cubic. This justifies choosing \(\Lambda\) and all neighborhoods before determining how many reserved small-prime powers will be needed.
+
+Choose the finite real rotation nets associated to \(\eta\) after these neighborhoods are fixed. Reserve sufficient powers initially for all the upcoming splits. Explicitly, if two subtrees require \(k_1,k_2\) copies and the current rotation net uses \(0\le j\le b\), assign \(k_1+j\) to the first child and the remaining \(k_2+b-j\) to the second. Any surplus from higher levels changes only the starting angular phase. Apply the sign switch with one analogous reserved copy of \(\zeta\), as well as the fixed amounts needed by the descendants. Removing the designated principal reserves prior to each ideal-class correction and reinserting their assigned powers afterwards leaves \(\beta\gamma=(NI)w\) exact. Conjugated copies give the same rotations with reversed sign at the next depth. In the real case the compensating inverse units at each split lift the chosen class modulo the regulator to its actual interval. Because each chosen net works from *every* starting phase, these decisions can be made recursively without introducing new congruences after the root is chosen.
+
+Finally all node norms are \(O(X^2)\), by the fixed product constants, and every node has a marked prime of norm \(>X^\delta\). The compact archimedean bounds give
+\[
+ d(\mathrm{child})\ll d(\mathrm{parent})X^{-3\delta/2},\qquad
+ d(\mathrm{parent})\ll X^3.
+\]
+Every denominator goes to infinity; after absorbing constants even \(\eta=\delta/4\) suffices. The marked valuations and the strict decreases ensure ordinary distinct children and exclude tangent or repeated-parent degeneracies. This entire finite-tree strengthening is a mathematical deduction, building on the checked nodal identities and the external prime-value and sieve estimates. Its choice of the root depends on the requested tree depth. No single finitely valued root can support strict descent to arbitrary depth.
+
+One can fix the initial nodal plane once for the chosen target and progression: the depth and archimedean reservations affect only the parameter congruences and the starting real box on it. At depth \(d\), multiplying the estimates upwards gives a bound \(p/\Lambda^{2^d-1}\) for the product of all leaf denominators. Take \(\Lambda=1\) and, for each increasing depth, choose a root prime larger than the previous one and all its leaf denominators larger than the depth. This provides an increasing sequence of prime roots on one plane with a reachable leaf of unbounded denominator \(p^{o(1)}\). This diagonal conclusion gives no rate for the growth of the depth with the size of the selected prime.

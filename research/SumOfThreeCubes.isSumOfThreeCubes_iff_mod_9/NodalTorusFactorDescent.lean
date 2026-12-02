@@ -70,10 +70,34 @@ theorem prime_example :
   unfold On
   decide +kernel
 
+def treePoint : Fin 7 → Point ℤ :=
+  ![![-394757,429536,226929,93493], ![-989,290,1317,334],
+    ![-79,-1508,1563,221], ![11,-32,33,5], ![-161,164,21,19],
+    ![17,-20,15,2], ![-253,-236,321,47]]
+
+def exactPositive (P : Point ℤ) : Prop :=
+  0 < P 3 ∧ Nat.gcd (Int.gcd (P 0) (P 1)) (Int.gcd (P 2) (P 3)) = 1
+
+def treeFork (a b c : Fin 7) (k : ℤ) : Prop :=
+  (∀ i : Fin 4, chord 36 (treePoint b) (treePoint c) i = k * treePoint a i) ∧
+    treePoint b 3 * treePoint c 3 < treePoint a 3
+
+/-- An exact depth-two tree certified on one nodal plane. -/
+theorem prime_tree_example :
+    Nat.Prime 93493 ∧
+      (∀ j, On 36 (treePoint j) ∧ exactPositive (treePoint j) ∧
+        treePoint j 0 + 4 * treePoint j 1 + 9 * treePoint j 2 = 36 * treePoint j 3) ∧
+      treeFork 0 1 2 7902036 ∧ treeFork 1 3 4 (-18144) ∧ treeFork 2 5 6 34020 := by
+  constructor
+  · norm_num1
+  · unfold On exactPositive treeFork
+    decide +kernel
+
 #print axioms hessian
 #print axioms richmond
 #print axioms division
 #print axioms line_of_remainders
 #print axioms balanced_factor
 #print axioms prime_example
+#print axioms prime_tree_example
 end ThreeCubesResearch.NodalTorusFactorDescent

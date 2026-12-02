@@ -9,6 +9,8 @@ m=ΣPᵢVᵢ²/3,         B=ΣPᵢ²Vᵢ/3,       Δ=m²−4qB.
 
 In an aligned direction `(u,−u+3l,3h)` with the normalized leading coefficient a 3-adic unit, `u² l` is a unit modulo 3. Multiplication by the unit `1/l` sets `l=1` and multiplies the discriminant by a fourth power. Consequently one can prescribe a class `(u,h)≡(u₀,h₀) modulo 3^e` with `3∤u₀` on which `Δ` is a nonzero square over the 3-adic field. Every integral specialization of this class is primitive since its first two coordinates have gcd one. [Construction at three](ramified_prime_direction_square.md)
 
+An exact [finite catalog of genuinely prime directions](high_prime_directions.md) at `H≥1000q` complements the infinite results below. It provides at least five distinct primes at `H≥125q` for every hard source. A second [all-source catalog](interior_prime_directions.md) gives four distinct primes in the interior range `H³≤q²≤4H³` and a globally successful example for one specified target.
+
 ## An unconditional supply with at most two prime factors
 
 Choose any fixed positive even `h≡h₀ mod 3^e`. The positive monic quadratic `f_h(u)=q` has negative discriminant `−3−12h³`. It is odd at every integer and is a 3-unit throughout the progression. At every prime `p>3` it has at most two roots modulo `p`. Furthermore
@@ -36,6 +38,18 @@ As `t→+∞`, `H/q→1/c`, `m/u²→L`, and `B/u→Lk`. Under the same single-p
 
 Even on this higher path eventual global splitting fails for a generic permissible choice of constants. For a square `Δ`, its small integral half-factor `r` satisfies `r(m−r)=qB`. As `qB/m²→0`, we have `r=qB/m+o(1)→kc`. Thus eventually `r=kc`. The polynomial `qB−kc m+(kc)²` has coefficient `−864c z²−648w²(a²−b²)` in degree five. This can be kept nonzero in the same parameter lattice since `a²−b²≠0`. There are then only finitely many globally split parameters. The path proves conditional supply for the height and the stated local conditions.
 
+## Conditional prime supply at every interior power
+
+For every rational `1<λ<2` there is a one-variable specialization for which the prime-values conjecture supplies infinitely many genuine primes `q≍H^λ`. The construction preserves the local real, 3-adic, and moving-prime square tests. Write `λ=1+e/(3r)` with integers `0<e<3r`, and set
+
+```
+h=w−12t^(2r),       u=72t^(3r)−9w t^r+d+t^e.
+```
+
+The preceding cubic identity applied to `t^r`, followed by the perturbation `u↦u+t^e`, shows `q=F(V)/9` has degree `3r+e` and leading coefficient 144, whereas `H∼72t^(3r)`. Over `ℚ[w,d,t]` this polynomial is irreducible. As a monic quadratic in `d` it has discriminant `−3−12(w−12t^(2r))³`, of odd degree in `w`. Gauss's lemma then gives irreducibility in `t` over `ℚ(w,d)`. The polar `3m` is coprime to `q` there: in the polynomial ring the difference `3m−(a+b)q` is linear in `d` with nonzero coefficient `3(a−b)`. An irreducible polynomial of positive degree in `t` remains prime after inverting nonzero elements of `ℚ[w,d]`. The resultant in `t` can therefore be kept nonzero under specialization.
+
+Put `D=3r+e`. Choose `w` even, prescribe `w≡h₀,d≡u₀ mod 3^k` for the source-local class, and set `w≡d≡0 mod p` at each `3<p≤D`. Integral Hilbert irreducibility in these fixed parameter progressions gives `w,d` with `q(t)` irreducible and the resultant nonzero; an invertible affine change of the parameters over the rationals preserves generic irreducibility. Now replace `t` by `M t` with `M` divisible by `3^k` and by all primes up to `D`, with no other prime divisors. The constant `q(0)=d²−3d+3+3w³` is a unit at every prime of `M`. At all other primes the leading coefficient `144 M^D` is a unit and the degree is smaller than the prime, so there is no fixed prime divisor. The single-polynomial case of Hypothesis H now gives infinitely many primes. The 3-adic congruence is unchanged, at the moving prime the polar is a unit outside the finite resultant support, and the real discriminant is positive since `m∼L u²`, `B∼Lk u`, and `q=o(H²)`. The prime-values statement is the only conjectural input. [Integral Hilbert irreducibility, Theorem 1.2](https://pi.math.cornell.edu/~zywina/papers/Quantitative-HIT.pdf#page=2) · [Hypothesis H](https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm)
+
 ## Global split directions on the full affine chart
 
 There is an effective obstruction for all normalized leading coefficients, including composite values. Put `E=qL²−Lm+B`. Two exact identities are
@@ -60,6 +74,24 @@ There is a stronger finiteness assertion when `q` is positive prime. If `Δ` is 
 ```
 
 The constant on the right is nonzero unless `S³=4F(P)`, which makes `n=2v³` for some integer `v` and gives a direct representation. For each other `S`, the Mordell equation has finitely many integral solutions, recoverable by classical cubic Thue methods. Each `(X,Z,t)` determines `V`. Thus, for `n` outside the cube and twice-cube classes, the chart admits only finitely many globally split prime directions with `q≥δH²`, simultaneously over all `u,h`. More generally the same reasoning works for primitive directions with finitely many allowed, nonzero values of `V₁+V₂`, provided `B≠0` and the normalized leading coefficient is prime. [Bennett and Ghadermarzi, Mordell's equation: a classical approach](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CB62147F66768E3777082ABC1DBFCE27/S1461157015000182a.pdf/div-class-title-mordell-s-equation-a-classical-approach-div.pdf)
+
+## The linear-height end is finite for every fixed source
+
+For every fixed positive constant `C`, only finitely many integral pairs on the entire affine chart have `0<q≤C H` and globally square `Δ`. This conclusion permits composite `q`. Along any unbounded set in that range, `H∼|u|`, `3h³∼−u²`, `m∼L u²`, and `B∼Lk u`. Indeed `|h|³=O(u²+H)` first implies `h=o(H)`, after which the asymptotics follow from the formulas. A global square gives integral half-factors `j,m−j` with `j(m−j)=qB`; take the smaller absolute value. Then `0<|j|≤2q|B|/|m|=O_{C,P}(1)`. Nonvanishing follows from `B≡a² mod3`. It suffices to fix a nonzero `j`.
+
+The resulting plane quartic `K_j=qB−jm+j²` has top homogeneous form `3h³(Lk u+z²h)`. Its two geometric places on the line at infinity are rational and smooth. At `[u:h:w]=[1:0:0]` the coefficient of `w` in the local expansion of the homogenization is `Lk≠0`. At the other infinity point `h≠0`, the top form has a simple zero. Their intersection multiplicities with the infinity line are three and one. Every projective component meets that line, and neither point can belong to two components or a multiple component by smoothness. Consequently any nontrivial factorization over the algebraic closure has just two factors, of degrees three and one, both defined over the rationals. The line factor must be of the form `B=β`.
+
+On that line `u=(β−b²−z²h)/(Lk)`; in `K_j` the cubic term in `h` is exactly `3βh³`. Hence `β=0`, and now `m` would have to be identically `j`. Its coefficient of `h` is `2ab z²/(Lk²)`, nonzero for `z≠0`. Therefore for every source with nonzero third coordinate the curve is absolutely irreducible, and its two rational coprime leading factors satisfy Runge's condition for effective finiteness of integral points. The same applies when `z=0` and there is no line factor. [Beukers and Tengely's algorithm for Runge's method](https://shrek.unideb.hu/~tengely/BTRunge.pdf)
+
+In the remaining case `z=0`, any line component has `u=u₀=−b²/(Lk)` and `j=3ab(a²−ab+b²)/((a−b)²(a+b))`. The line has no integral parameters since `B≡a² mod3`. The residual cubic is obtained by dividing by `B` and completing the square. It has equation
+```
+(2u−3−j/k)²+12h³+C₀=0,
+C₀=3E(a,b)/((a−b)⁶(a+b)²),
+E(a,b)=a⁸−10a⁷b+43a⁶b²−92a⁵b³+113a⁴b⁴−92a³b⁵+43a²b⁶−10ab⁷+b⁸.
+```
+For example the residual polynomial before completing the square is `q−j[(u+u₀)/k−2b/(Lk)]`. The monic integer polynomial `E(X,1)` has constant term one and values `−3,405` at `1,−1`. By the rational-root theorem `C₀≠0`. Clearing the fixed denominators and scaling gives a nonsingular Mordell equation, again with effectively finitely many integral points. These calculations, the Runge application, and the reduction of the exceptional cubic are paper proofs.
+
+An explicit [auxiliary polynomial](prime_direction_runge_bound.md) sharpens the lower bound to `q≫_P H^(10/9)` for every globally split direction, with exponent `3/2` when the third source coordinate is zero. Combining the two ends, any infinite sequence of distinct globally split prime directions on this chart for a fixed target outside the cube and twice-cube classes must satisfy **both** `q/H→∞` and `q/H²→0`. This allows an isolated successful direction at other sizes. In particular the actual high primes in the [finite catalogs](high_prime_directions.md) supply local candidates precisely in a region where only finitely many global successes are possible for each fixed source.
 
 ## Direct completion to a norm
 

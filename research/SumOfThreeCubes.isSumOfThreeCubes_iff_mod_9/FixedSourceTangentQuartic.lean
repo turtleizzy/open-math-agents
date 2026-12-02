@@ -56,7 +56,8 @@ theorem no_line {x y z u v w : K} (n : C x y z≠0)
     apply mul_right_cancel₀ (mul_ne_zero un vn)
     dsimp [C]; linear_combination (x*v+y*u)*a-x*y*b
 
-theorem smooth {x y z u v w : K} (n : C x y z≠0)
+omit [CharZero K] in
+theorem smooth_away_six [NeZero (2:K)] [NeZero (3:K)] {x y z u v w : K} (n : C x y z≠0)
     (nx : C x y z≠x^3) (ny : C x y z≠y^3) (nz : C x y z≠z^3)
     (dir : u≠0 ∨ v≠0 ∨ w≠0) (on : quartic x y z u v w=0) :
     let a := A x y z u v w; let b := B x y z u v w; let c := C u v w;
@@ -83,19 +84,26 @@ theorem smooth {x y z u v w : K} (n : C x y z≠0)
       change b*c=0
       linear_combination -t
     have eb := (mul_eq_zero.mp rel).resolve_right cn
-    simp [eb,cn] at rx ry rz
+    simp [eb,cn,NeZero.ne (2:K)] at rx ry rz
     exact n (by simp [C,rx,ry,rz])
-  have eb : b=0 := by simpa [ec] using on
+  have eb : b=0 := by simpa [ec,NeZero.ne (3:K)] using on
   have ea : a=0 := by
     dsimp only [gradient] at hx hy hz
     change 3*b*x*u-c*x^2-3*a*u^2=0 at hx
     change 3*b*y*v-c*y^2-3*a*v^2=0 at hy
     change 3*b*z*w-c*z^2-3*a*w^2=0 at hz
     rcases dir with un|vn|wn
-    · simpa [eb,ec,un] using hx
-    · simpa [eb,ec,vn] using hy
-    · simpa [eb,ec,wn] using hz
+    · simpa [eb,ec,un,NeZero.ne (3:K)] using hx
+    · simpa [eb,ec,vn,NeZero.ne (3:K)] using hy
+    · simpa [eb,ec,wn,NeZero.ne (3:K)] using hz
   exact no_line n nx ny nz dir ea eb ec
+
+theorem smooth {x y z u v w : K} (n : C x y z≠0)
+    (nx : C x y z≠x^3) (ny : C x y z≠y^3) (nz : C x y z≠z^3)
+    (dir : u≠0 ∨ v≠0 ∨ w≠0) (on : quartic x y z u v w=0) :
+    let a := A x y z u v w; let b := B x y z u v w; let c := C u v w;
+    gradient a b c x u≠0 ∨ gradient a b c y v≠0 ∨ gradient a b c z w≠0 :=
+  smooth_away_six n nx ny nz dir on
 
 theorem reconstruct {x y z u v w h : K} (hn : h≠0) (n : C x y z≠0)
     (nx : C x y z≠x^3) (ny : C x y z≠y^3) (nz : C x y z≠z^3)

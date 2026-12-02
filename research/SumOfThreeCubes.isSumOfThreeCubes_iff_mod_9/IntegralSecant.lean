@@ -25,7 +25,8 @@ private theorem peel_quad {a b c x d : ℤ} (hd : d≠0) (hx : IsCoprime d x)
   apply mul_left_cancel₀ hd
   linear_combination he
 
-private theorem peel_cubic {a b c h x d : ℤ} (hd : d≠0) (hx : IsCoprime d x)
+/-- Integral coefficients of the quotient by a primitive linear factor. -/
+theorem peel_cubic {a b c h x d : ℤ} (hd : d≠0) (hx : IsCoprime d x)
     (hr : a*x^3+b*x^2*d+c*x*d^2+h*d^3=0) :
     ∃ A B C : ℤ, a=d*A ∧ b=d*B-x*A ∧ c=d*C-x*B ∧ h= -x*C := by
   have hda : d ∣ a := hx.pow_right.dvd_of_dvd_mul_right
