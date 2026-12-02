@@ -25,7 +25,8 @@ private theorem step (B k : ℕ) (hk : 0<k) :
     _ = B/(k+1)*(k+1) := by ring
     _ ≤ B := b
 
-private theorem tail (B T j : ℕ) (ht : 0<T) :
+/-- A finite upper bound for the tail of the reciprocal-square sum with natural division. -/
+theorem tail (B T j : ℕ) (ht : 0<T) :
     (∑ k ∈ Ico T (T+j), B/(k+1)^2)+B/(T+j)≤B/T := by
   induction j with
   | zero => simp

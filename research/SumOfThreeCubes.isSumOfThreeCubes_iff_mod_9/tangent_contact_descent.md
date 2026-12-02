@@ -1,0 +1,49 @@
+# Choosing a tangent plane through a given rational input
+
+## The contact quartic at one input
+
+Let $X=(x_1,x_2,x_3)$ be any rational representation of a noncube integer $n$. For the affine direction $V=(u_1,u_2,u_3)$ put $A=\sum x_i^2u_i$, $B=\sum x_iu_i^2$ and $C=\sum u_i^3$. On the line $X+tV$ the residual intersections with the cubic surface solve $Ct^2+3Bt+3A=0$. A tangent at a second point requires
+$$
+ 3 B^2-4AC=0.
+$$
+When $C\ne0$, its candidate center is $Y=X-3BV/(2C)$. A double root at $t=0$ returns $X$; a repeated root at infinity yields no finite second center. Each rational tangent plane through $X$ at a distinct affine center arises by this test.
+
+The quartic in direction space is smooth. Over the algebraic closure any line on the cubic surface pairs its four coordinate linear forms into two proportional pairs. Indeed the cubes of up to four pairwise nonproportional binary linear forms are linearly independent by the Vandermonde determinant, after a parameter change avoiding zero leading coefficients. Group the four terms by proportionality. Each group must cancel, so there are two pairs, with one pair containing the homogenizing coordinate. Its other coordinate equals a cube root of $n$ in the affine chart. In particular the rational affine point $X$ is on no geometric line when $n$ is a noncube. Its blowup is a smooth del Pezzo surface of degree two; equivalently projection from $X$ resolves to a finite double cover of the direction plane, since no line through it is contracted. The residual quadratic above describes its branch. Since the double cover is smooth in characteristic zero its quartic branch is smooth, of genus three. Faltings gives only finitely many rational choices of the additional tangent center for each fixed input, without giving an effective enumeration. [Salgado, Testa and Várilly-Alvarado, §2](https://arxiv.org/abs/1304.6798) · [Faltings, Satz 7](https://math.uchicago.edu/~drinfeld/Deligne%27s_conjecture_Manin_conf/Faltings_argument/Faltings.pdf#page=17)
+
+## Two rational smaller centers from a square
+
+On a fixed nodal rational tangent plane use [the explicit parametrization and matrices](tangent_forward_secants.md). Let $G$ be its irreducible cubic denominator and $Q=u^2+h uv+s v^2$ the nondegenerate node quadratic. The rational degree-two map $\theta(y)=L_y y$ gives the residual point of the tangent at the point of direction $y$ within this plane. For a smooth input direction $x$, the possible smooth contact centers on this same original plane satisfy
+$$
+ (c x_1+d x_2)y_1^2 + 2(d x_1+m x_2)y_1y_2+(m x_1+e x_2)y_2^2=0.
+$$
+Its half-discriminant is exactly $\delta Q(x)$. Consequently $\delta Q(x)$ being a rational square is necessary and sufficient for two distinct rational centers, apart from the finitely many parameters at which the input is itself one of these centers. The square class is intrinsic to the projective representative. The centers define distinct rational tangent planes through the input: their tangent lines in the original plane cannot coincide because this would give a line meeting its irreducible plane cubic with total multiplicity at least four. Each new plane differs from the old plane, whose only singular point is its original center. [Lean-checked contact and discriminant identities](TangentSecantMobius.lean)
+
+Here $\theta$ is a morphism of degree two. If $L_y y=0$ then $Q(y)=0$ by $Q(L_y y)=\delta Q(y)^2$. At a root $z$ of $z^2+h z+s$, its second output component equals $-(cz+d)(2z+h)$, which is nonzero by coprimality and the two distinct node branches. The discriminant calculation gives its only branch values, the two roots of $Q$. Neither is a root of $G$. Thus $G(\theta(y))$ is a binary sextic with six distinct roots and no rational projective root. Its four projective output coordinates have bounded common gcd at primitive inputs, again by the two resultant identities.
+
+Write $H=\max(|u|,|v|)$ for a primitive input direction $y=(u,v)$. Away from small real neighborhoods of the real roots, the sextic has magnitude $\gg H^6$. Close to a root, its magnitude is $\gg H^6$ times the projective distance to that root, because all roots are simple. Every real root is an algebraic irrational. Roth's theorem bounds each such distance below by $c_\epsilon H^{-2-\epsilon}$. Therefore
+$$
+ d\bigl(\Phi(\theta(y))\bigr)\gg_\epsilon H^{4-\epsilon},\qquad d\bigl(\Phi(y)\bigr)\ll H^3.
+$$
+For every $\eta>0$ both rational centers have denominator $\ll_\eta d(X)^{3/4+\eta}$. In particular both have strictly smaller denominators at every sufficiently large passing input. Passing inputs are infinite by direct parametrization $x=\theta(y)$. The exponent and the ineffective threshold use [Roth's theorem](https://doi.org/10.1112/S0025579300000644). The points themselves are found by a rational quadratic equation and their denominators can be compared exactly at any specified input.
+
+These two new tangent planes are available for subsequent operations. The two smaller contact centers lie on the original plane as well. This proof does not ensure a subsequent smaller point off that plane. A nodal tangent with irreducible denominator exists for every nonzero admissible noncube target: take a tangent pencil from the uniform construction and a generic rational parameter on it as a new center. Its full-coordinate nonvanishing and distinct numerator squares are open conditions and impose only finitely many exclusions on the irreducible tangent cubic. Such a center lies on no geometric line by the preceding argument. Its tangent section is geometrically irreducible (a reducible section singular at the center would have a line through it) and has an ordinary node by the nonvanishing diagonal Hessian. The tangent's infinity line contains none of the three rational Fermat flexes, and hence its binary denominator cubic is irreducible over the rationals.
+
+Having arbitrarily many **prime** denominators in the square-test subfamily is a separate arithmetic problem. If the sextic factors over the rationals it has two irreducible cubic factors: a point over a cubic root of $G$ has residual degree one or two under the degree-two map. If a product of the two integer forms is prime after division by the bounded evaluation gcd, one factor must have absolute value in a fixed finite set. Each of the resulting binary cubic Thue equations has finitely many primitive solutions, so only finitely many prime inputs can then pass. For an irreducible sextic the binary cubic prime-values theorem does not apply.
+
+## Prime inputs in a cuspidal pencil
+
+Suppose $A^3+B^3=n d^3$, where $d>0$, $\gcd(A,B,d)=1$, $AB\ne0$, $A\ne\pm B$, $\gcd(d,3n)=1$, and $n$ is a cube modulo $d$. The cusp plane through the center $(A,B,0)/d$ is $A^2 x+B^2 y=n d^2$. Put
+$$
+ G(u,v)=u^3+n(B^3-A^3)v^3.
+$$
+The homogeneous coordinates for points on the plane are
+$$
+ (A[u^3-n(A^3+2B^3)v^3],\ B[u^3+n(2A^3+B^3)v^3],\ -3ABnd\,uv^2,\ dG(u,v)).
+$$
+They follow from the tangent direction $(B^2v,-A^2v,du)$. For finite parameters $t=u/v$ the three independent plane coordinates span $1,t,t^3$. The residual intersection of the tangent at $y$ therefore has parameter $x=-2y$. Every input at $t$ has a rational extra tangent plane with center of parameter $-t/2$ outside finitely many flex exceptions, and this plane varies with the input.
+
+To get prime input denominators, choose $h^3\equiv n\pmod d$ and prescribe $v\equiv1$, $u\equiv hB\pmod d$. Every prime of $d$ misses both $A$ and $B$ by primitivity and the original two-cube equation. The first two numerators are divisible by $d$, and $G(u,v)\equiv3nB^3\pmod d$ is a unit. Away from $d$ the form has no fixed prime divisor because $G(1,0)=1$. It is irreducible: a rational cube value of $n(A^3-B^3)$ would make $A^6-B^6$ a rational cube, impossible by Fermat's theorem for three applied to $(A^2,B^2)$. For arbitrarily large positive primes $q=G(u,v)$ on this lattice, the common input denominator is exactly $q$; outside the fixed coefficient primes the third coordinate numerator is a unit modulo $q$, since a primitive zero of $G$ has $u,v$ units. The translated shrinking-box prime theorem allows any fixed real sector of positive $G$. Near a real root of $G(-u,2v)$, the old $G(u,v)$ is nonzero. Choose a smaller sector avoiding that exact root so that $d|G(-u,2v)|<\epsilon G(u,v)$. Then the smaller contact center has reduced common denominator at most $d|G(-u,2v)|<\epsilon q$; it grows without bound in this sector by the bounded gcd. The prime-values input is [Heath-Brown and Moroz, Theorem 2](https://ora.ox.ac.uk/objects/uuid%3Af9bbed32-c170-427e-b683-8fd72a426827/files/m98f5c889f0f41496bdbd5f3cfca2b711#page=2).
+
+This works for rational two-cube seeds satisfying the stated conditions even with $d>1$. For instance $d=5$, $B=1$, $A=125t-1$ and $5\nmid t$ give $n=15625t^3-375t^2+3t$ with $5\nmid n$ and a unit cube root modulo five. The checked polynomial identities include the exact tangent-plane contact at every parameter. [Cusp identities in Lean](TangentCuspContact.lean) The cusp section with $n=9$, $(A,B,d)=(1,2,1)$ gives $X=(7,68,-36)/31$, contact center $Y=(-10,7,9)/2$, with new plane $100x+49y+81z=36$. Both lie on the original plane $x+4y=9$.
+
+Under the standing $\gcd(d,3n)=1$ assumption the cube condition modulo $d$ is necessary as well. At any $p\mid d$ the primitive $A,B$ are units and $A^3\equiv-B^3\pmod p$. An affine point integral at $p$ on this cusp plane satisfies $A^2x+B^2y\equiv0$, hence $x^3+y^3\equiv0\pmod p$ and $z^3\equiv n\pmod p$. This is already necessary for any prime denominator outside the prime divisors of $d$. Hensel lifts these unit roots to every power in $d$ because $p\nmid3n$. Thus the congruence is an exact test for arbitrarily large prime denominators on this specific cusp plane, together with the stated strictly smaller contact centers.

@@ -25,3 +25,25 @@ With the project’s pinned Formal Conjectures checkout available, run the follo
 bash research/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9/check.sh
 bash tools/check.sh reductions/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R2.lean /tmp/three-cubes-r2-verdict.json
 ```
+
+## General denominator descent, 2 December at 11:10 UTC
+
+For every admissible integer $n$ and every cutoff $L$, Lean proves that there is a positive squarefree $D$ with at most 42 prime factors, all greater than $L$, for which $D^3n$ is a sum of three integer cubes. An integral representation permits $D=1$. The original conjecture is equivalent to a single outstanding assertion. For all sufficiently large primes $p$, if $|m|<p^{124}$, every prime factor of $m$ is smaller than $p$, and $p^3m$ is represented, then $m$ is represented. The exponent and factor bound use the formalized Mertens theorem. [Lean equivalence](SquarefreeBoundedCancellationTheorem.lean) · [Definitions of both statements](SquarefreeCancellationWindow.lean) · [Quantitative proof](quantitative_squarefree_cancellation.md)
+
+There is a separate result on exact denominators. For every admissible $n$, every positive modulus $M$ and every unit class $r$ modulo $M$, there are arbitrarily large squarefree exact denominators $D\equiv r\pmod M$ with all prime factors above any prescribed cutoff. The 42-factor bound above and the residue prescription are separate existence theorems. [Exact denominators](SquarefreeDenominatorProgressions.lean)
+
+The direct descent starts at $a^3+b^3+c^3=nd^3$. If $M\mid a^3+b^3$ and $\gcd(M,b^2d)=1$, the single congruence $b^2d\,s\equiv ac^2t\pmod M$ forces $M^2$ to divide all four coordinates of the tangent construction. After that division the new denominator is the value of an integral binary cubic. The first bound on a nonzero value depends on the starting point. A proof of descent still needs a new denominator smaller than $|d|$ at a hypothetical least denominator $|d|>1$. The three possible coordinate pairings, whenever their chart hypotheses hold, give bases of one common lattice of tangent directions. [Square divisibility](QuarticTangentSquareLattice.lean) · [Quantitative bound](QuarticTangentShortDescent.lean) · [Intrinsic lattice](TangentBoundaryLattice.lean)
+
+The analytic route also has an unconditional input. For each irreducible denominator cubic and integers $0<h<k$, there is a constant $c>0$ and arbitrarily large $t$ such that the primes $t^h<p\le t^k$ where the cubic has a root carry reciprocal sum at least $c$. The formal proof uses ideal counting and degree-one prime ideals. The separate formalization of the Heath–Brown–Moroz theorem on prime values of a translated binary cubic still needs its analytic estimates. [Interval theorem](DegreeOneRichIntervals.lean) · [Degree-one prime counts](DegreeOnePrimeGrowth.lean) · [Prime-values formalization](hbm_translated_formal_progress.md)
+
+A polynomial identity of the form $x(T)^3+y(T)^3+z(T)^3=mT+n$ over $\mathbb Q$, with $m\ne0$, requires at least one coordinate of degree greater than five. The kernel checked both coefficient charts and every elimination identity in an independent rebuild. This restriction concerns polynomial families. The integral conjecture remains open. [Degree-five theorem and reproduction instructions](polynomial_degree_five/degree_five.md)
+
+The source replay covered 496 top-level research modules. The Lean audit inspected the transitive axioms of all 8,087 exported theorem and axiom declarations in those modules. Every dependency was among `propext`, `Classical.choice`, and `Quot.sound`. The generated degree-five proof has a separate clean build and axiom check. The project checker also accepted the standalone R3 implication from its two explicitly stated prime-power cancellation hypotheses to the original declaration. [Corpus checker](check_research_corpus.sh) · [Degree-five checker](polynomial_degree_five/check_lean.sh) · [R3 reduction](../../reductions/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R3.lean) · [R3 checker verdict](r3-reduction-verdict.json)
+
+Run the following from the repository root with the pinned Formal Conjectures checkout available. For the full corpus, set `BV_PROJECT` to a prepared checkout of `kimihiro64/bombieri-vinogradov` at `7a1748306e026825ed6a5555516cc2f28989b2ac` with its Lake dependencies and the LeanArchitect and checkdecls libraries built. The script verifies the pins and recompiles the two original PrimeNumberTheoremAnd arithmetic modules it needs. Positional module names select a smaller import closure. [External dependency pins](prepare_mertens.sh) · [Bombieri–Vinogradov checkout](https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac)
+
+```sh
+bash research/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9/check_research_corpus.sh
+bash research/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9/polynomial_degree_five/check_lean.sh
+bash tools/check.sh reductions/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R3.lean /tmp/three-cubes-r3-verdict.json
+```
