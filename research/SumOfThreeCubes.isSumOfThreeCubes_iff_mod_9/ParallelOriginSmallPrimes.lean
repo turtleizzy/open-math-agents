@@ -51,10 +51,23 @@ theorem reduced_cubic (x y z d n : ZMod 27) :
   have : (3:ZMod 27)^3=0 := by decide +kernel
   simp [mul_pow,this]
 
+theorem denominator_obstruction_example :
+    (31:ℤ)^3+(-30)^3+5^3=4*9^3 ∧
+    ∀ x y z d : ZMod 9, x^3+y^3+z^3=4*d^3 → 3*d=0 := by
+  constructor
+  · norm_num
+  · decide +kernel
+
+theorem additive_boundary {R : Type*} [CommRing R] (x y m n d : R) :
+    x^3+y^3+(-x-y+3*m)^3-n*(3*d)^3 =
+    -3*x*y*(x+y)+9*((x+y)^2*m-3*(x+y)*m^2+3*m^3-3*n*d^3) := by ring
+
 #print axioms dyadic_point
 #print axioms dyadic_quadratic
 #print axioms small_counts
 #print axioms mod_nine_zero
 #print axioms ramified_nonsplit
 #print axioms reduced_cubic
+#print axioms denominator_obstruction_example
+#print axioms additive_boundary
 end ThreeCubesResearch.ParallelOriginSmallPrimes

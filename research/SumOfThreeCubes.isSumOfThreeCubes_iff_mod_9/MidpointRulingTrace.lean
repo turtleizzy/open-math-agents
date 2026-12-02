@@ -76,6 +76,40 @@ theorem tangent_origin :
     tangentQuadric (scale (row1.k*dir.x) row0.B) (imagDiff row0 row1).x=0 ∧
     cross row0.B dir≠⟨0,0,0⟩ := by decide
 
+/-- The difference of a ternary level and the product of the three joining
+lines is a plane cubic. Its quadratic-in-z coefficient is affine-linear in
+x, and its cubic-in-z coefficient is constant. The two matched parallel
+lines at z=±r force the affine residual line. -/
+theorem residual_line {k : Type*} [Field k] [CharZero k]
+    (c₀ c₁ : k → k) (l m n x z r : k) (hr : r≠0)
+    (plus : c₀ x+c₁ x*r+(l*x+n)*r^2+m*r^3=0)
+    (minus : c₀ x+c₁ x*(-r)+(l*x+n)*(-r)^2+m*(-r)^3=0)
+    (third : c₀ x+c₁ x*z+(l*x+n)*z^2+m*z^3=0)
+    (newPoint : z^2≠r^2) : l*x+m*z+n=0 := by
+  have hopen : (2:k)*r≠0 := mul_ne_zero (by norm_num) hr
+  have h : ((2:k)*r)*((z^2-r^2)*(l*x+m*z+n))=0 := by
+    linear_combination 2*r*third-(r+z)*plus-(r-z)*minus
+  exact (mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hopen)).resolve_left
+    (sub_ne_zero.mpr newPoint)
+
+/-- Three distinct roots force the whole quadratic restriction to vanish. -/
+theorem third_quadric {k : Type*} [Field k] {a b c s : k} (hs : s≠0) (hs' : s≠1)
+    (h0 : c=0) (h1 : a+b+c=0) (h2 : a*s^2+b*s+c=0) :
+    a=0 ∧ b=0 ∧ c=0 := by
+  have h : a*s*(s-1)=0 := by linear_combination h2-s*h1+(s-1)*h0
+  have ha := (mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_right (sub_ne_zero.mpr hs'))).resolve_right hs
+  exact ⟨ha,by linear_combination h1-h0-ha,h0⟩
+
+/-- The determinant on a join between opposite rulings through [1:0:0:0]. -/
+theorem segre_join {k : Type*} [Field k] (s a b c d : k) (hs : s≠0) (hs' : s≠1)
+    (det : ((1-s)*a+s*c)*0-((1-s)*b)*(s*d)=0) : b=0 ∨ d=0 := by
+  have h : (1-s)*s*(b*d)=0 := by linear_combination -det
+  exact mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_left
+    (mul_ne_zero (sub_ne_zero.mpr (Ne.symm hs')) hs))
+
+#print axioms residual_line
+#print axioms third_quadric
+#print axioms segre_join
 #print axioms tangent_origin
 #print axioms rows
 #print axioms line

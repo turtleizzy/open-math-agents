@@ -85,10 +85,35 @@ $$
 $$
 The entire region $\beta\ge1-c_K/(1+\log P)$ contains at most one zero of the associated $L$-function. Such a zero is real and has meromorphic order exactly one. The outer-height estimate follows from the three-factor Euler inequality. In a neighborhood of the real point the product of the principal factor and the real character factor decreases horizontally. Two nearby zeros, counted with multiplicity, would make this product increase, since each contributes a factor at most $1/3$ to the horizontal norm ratio. Complex conjugation preserves the genuine continuation and the region, forcing a unique zero to be real. The same-modulus result above restricts simultaneous exceptional finite parts. [Principal zero-free region](HBMTranslatedHeckePrincipalZeroFree.lean) · [Real and simple exceptional-zero alternative](HBMTranslatedHeckeRealExceptionalAlternative.lean) · [Count with multiplicity](HBMTranslatedHeckeSingleExceptional.lean) · [Conjugation](HBMTranslatedHeckeGlobalConjugation.lean)
 
-The remaining analytical requirements include a quantitative prime sum with the principal pole and potential quadratic exceptional zero accounted for, treatment of unit harmonics whose finite part is principal or quadratic but whose ideal-character square is nonprincipal, and coupling all frequencies to the shrinking angular region. Reciprocal divergence for ordinary class characters does not give the required error term. The published argument invokes a zero-free region and controls a possible exceptional real zero. Its small-modulus input and the final sieve assembly remain open in this formalization. [Heath-Brown, Lemma 9.4](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6604-11511_2006_Article_BF02392715.pdf) · [Heath-Brown–Moroz, Section 7](https://ora.ox.ac.uk/objects/uuid%3Ae1fc87e1-42f5-4827-9b1e-acbc13c8bc99/files/m55653d0698350e03b318cdbb5ef1eccc)
+For the principal ideal character, the sharp degree-one prime sum has a main term with a de la Vallée Poussin error. There are field constants $B,c>0$ and $H_0\ge1$ such that for every $H\ge H_0$, every nonzero integral ideal $Q$ with $NQ\le e^H$, and $X=e^{H^2}$,
+$$
+ \left|\sum_{\substack{NP\le X,\;NP\ {\rm prime}\\P\nmid Q}} \log NP-X\right|\le B X e^{-cH}.
+$$
+The prime-ideal-power count satisfies the same estimate with field-dependent constants. A shrinking ramp of width $b$ has exact pole contribution $b((1+b/2)X-1)$ on the initial Perron line. After removing this term, the zero-free region for the regularized imprimitive Dedekind product permits a contour shift with bounds uniform in both the width and the modulus. [Degree-one prime count](HBMTranslatedHeckePrincipalSharpDegreeOne.lean) · [Prime-ideal powers](HBMTranslatedHeckePrincipalSharpPNT.lean) · [Principal pole integral](HBMTranslatedHeckePoleInversion.lean) · [Contour estimate](HBMTranslatedHeckePrincipalTestEstimate.lean)
+
+A single global generator estimate now covers compatible finite characters of every order, ordinary class characters and unit harmonics. Let $a$ be the imprimitive ideal character, with Euler factors outside $(q)$, and let $H_Y(I)$ be the compact logarithmic tent centered at $(NI)^{1/3}=Y$. If one Euler factor differs from the corresponding principal factor, the global ideal sum satisfies
+$$
+ \left|\sum_I a(I) H_Y(I)\right|\le C_K\,q(1+\|t\|)Y^2
+ \qquad (Y>0).
+$$
+For each ideal class, restrictions on the actual generator lattice have a cubic volume term equal to the archimedean integral times the exact finite mean. Restricting to generators divisible by an auxiliary ideal $A$ with $(NA,q)=1$ divides that mean by $NA$. Rescaling the class windows by $(NJ)^{1/3}$ gives a common norm window. Multiplication by $A$ then takes the global count exactly to $a(A)$ times the count at $Y/(NA)^{1/3}$. A nonprincipal Euler factor supplies $A$ with $a(A)\ne1$, so uniqueness of the global cubic term forces it to vanish. The remaining bound is independent of the detecting ideal. The Mellin transform of this common window, with its explicit normalization, equals the genuine Euler product on $\Re s>1$. [Global harmonic saving](HBMTranslatedHeckeGlobalHarmonicSaving.lean) · [Euler-factor detector](HBMTranslatedHeckePrimeHarmonicDetector.lean) · [Uniform class volumes](HBMTranslatedHeckeFilteredClassVolume.lean) · [Global rescaling](HBMTranslatedHeckeGlobalRadialDilation.lean) · [Mellin identity](HBMTranslatedHeckeGlobalHarmonicMellin.lean)
+
+For every compatible cubic-field Euler product whose prime-factor function differs from the imprimitive principal one, this saving gives a holomorphic continuation to $\Re s>2/3$. On $3/4\le\Re s\le2$, the continuation satisfies
+$$
+ |L(s)|\le B_K q(1+\|t\|)|s|^2 .
+$$
+Both the continuation and the strip estimate permit principal and quadratic finite components. The criterion applies directly to the actual Euler factors. [Complete harmonic continuation and growth](HBMTranslatedHeckeFullHarmonicContinuation.lean)
+
+If the squared Euler-factor function differs from the imprimitive principal one, the continued $L$-function is zero-free throughout
+$$
+ \Re s\ \ge\ 1-\frac{\kappa_K}{1+\log\!\big(q(1+\|t\|)(2+|\Im s|)^2\big)} .
+$$
+The constant is uniform across all compatible angular and ideal-class frequencies, including those whose finite component has order one or two. The proof applies the two-point Euler inequality to the actual character and its square, with their global analytic continuations. [Full logarithmic zero-free region](HBMTranslatedHeckeFullLogWidth.lean)
+
+The remaining analytical requirements include a quantitative prime sum with the potential quadratic exceptional zero accounted for, a quantitative prime estimate for unit harmonics whose finite part is principal or quadratic but whose ideal-character square is nonprincipal, and coupling all frequencies to the shrinking angular region. Reciprocal divergence for ordinary class characters does not give the required error term. The published argument invokes a zero-free region and controls a possible exceptional real zero. Its small-modulus input and the final sieve assembly remain open in this formalization. [Heath-Brown, Lemma 9.4](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6604-11511_2006_Article_BF02392715.pdf) · [Heath-Brown–Moroz, Section 7](https://ora.ox.ac.uk/objects/uuid%3Ae1fc87e1-42f5-4827-9b1e-acbc13c8bc99/files/m55653d0698350e03b318cdbb5ef1eccc)
 
 From this directory, these roots and their full transitive declaration audits can be reproduced with the pinned Lean toolchain.
 
 ```sh
-bash check_research_corpus.sh HBMTranslatedHeckeDegreeOne HBMTranslatedHeckeClassBoundary HBMTranslatedHeckeUniformPrincipal HBMTranslatedHeckeSharpDegreeOne HBMTranslatedHeckeLandauPage HBMTranslatedHeckePrincipalZeroFree HBMTranslatedHeckeRealExceptionalAlternative HBMTranslatedHeckeClassHarmonics HBMTranslatedHeckeFullModeJensen
+bash check_research_corpus.sh HBMTranslatedHeckeDegreeOne HBMTranslatedHeckeClassBoundary HBMTranslatedHeckeUniformPrincipal HBMTranslatedHeckeSharpDegreeOne HBMTranslatedHeckePrincipalSharpDegreeOne HBMTranslatedHeckeFullLogWidth HBMTranslatedHeckeLandauPage HBMTranslatedHeckePrincipalZeroFree HBMTranslatedHeckeRealExceptionalAlternative HBMTranslatedHeckeClassHarmonics HBMTranslatedHeckeFullModeJensen
 ```

@@ -83,11 +83,16 @@ theorem prime_distribution (q e₁ e₂ e₃ content : ℕ) (hq : 0 < q)
   rw [eq3] at prod
   have h1 : content*e₁*e₂=1 :=
     Nat.eq_of_mul_eq_mul_right hq (by simpa using prod)
-  have hab : content*e₁=1 := by
-    first | exact Nat.eq_one_of_mul_eq_one_left h1 | exact Nat.eq_one_of_mul_eq_one_right h1
+  have hab : content*e₁=1 := Nat.eq_one_of_mul_eq_one_right h1
   refine ⟨?_,?_,eq3⟩
-  · first | exact Nat.eq_one_of_mul_eq_one_left hab | exact Nat.eq_one_of_mul_eq_one_right hab
-  · first | exact Nat.eq_one_of_mul_eq_one_left h1 | exact Nat.eq_one_of_mul_eq_one_right h1
+  · exact Nat.eq_one_of_mul_eq_one_left hab
+  · exact Nat.eq_one_of_mul_eq_one_left h1
+
+theorem direction_cube_sum {R : Type*} [CommRing R] (n d q a b c x y z : R)
+    (source : a^3+b^3+c^3=n*d^3) (companion : x^3+y^3+z^3=n*q^3) :
+    (d*x-q*a)^3+(d*y-q*b)^3+(d*z-q*c)^3 =
+      -3*d*q*(d*(x^2*a+y^2*b+z^2*c)-q*(a^2*x+b^2*y+c^2*z)) := by
+  linear_combination d^3*companion-q^3*source
 
 def points242 : Fin 3 → CubicPath.Point ℤ :=
   ![![101896880588687278811670,31071586229910622941483,-41179080174906361180729,
@@ -123,4 +128,5 @@ theorem exact_242 :
 #print axioms infinite_order_check
 #print axioms line_denominator
 #print axioms prime_distribution
+#print axioms direction_cube_sum
 end ThreeCubesResearch.OrderedParallelNodalSection
