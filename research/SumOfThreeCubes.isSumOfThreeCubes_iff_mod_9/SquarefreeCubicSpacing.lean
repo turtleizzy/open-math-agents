@@ -53,36 +53,40 @@ private theorem primitive_eq {a b c d : ℕ} (hb : 0 < b) (hd : 0 < d)
   obtain rfl := Nat.dvd_antisymm h₁ h₂
   exact Prod.ext (Nat.eq_of_mul_eq_mul_right hb he) rfl
 
-theorem count_class (X m : ℕ) (hX : 0 < X) (hm : 0 < m) (r : ZMod m) :
-    ((box X).filter fun a => a.1.Coprime a.2 ∧ (a.1 : ZMod m) = r * a.2).card ≤
-        8 * X ^ 2 / m + 1 := by
+def rectangle (X Y : ℕ) : Finset (ℕ × ℕ) := Ico X (2 * X) ×ˢ Ico Y (2 * Y)
+
+theorem count_rectangle (X Y m : ℕ) (hY : 0 < Y) (hm : 0 < m) (r : ZMod m) :
+    ((rectangle X Y).filter fun a => a.1.Coprime a.2 ∧ (a.1 : ZMod m) = r * a.2).card ≤
+        8 * X * Y / m + 1 := by
   classical
-  rw [← card_range (8 * X ^ 2 / m + 1)]
-  apply card_le_card_of_injOn (bin X m)
+  rw [← card_range (8 * X * Y / m + 1)]
+  apply card_le_card_of_injOn (bin Y m)
   · intro ⟨a, b⟩ h
     obtain ⟨ha, hb⟩ := mem_product.mp (mem_filter.mp h).1
     obtain ⟨_, ha⟩ := mem_Ico.mp ha
     obtain ⟨hb, _⟩ := mem_Ico.mp hb
-    have hbp : 0 < b := hX.trans_le hb
-    have hab : a ≤ 2 * b := by omega
+    have hbp : 0 < b := hY.trans_le hb
+    have hab : Y * a ≤ (2 * X) * b := by
+      simpa only [Nat.mul_comm Y a] using Nat.mul_le_mul ha.le hb
     apply mem_range.mpr
     apply Nat.lt_succ_of_le
     apply (Nat.le_div_iff_mul_le hm).mpr
     apply (Nat.le_of_mul_le_mul_right · hbp)
     calc
-      (bin X m (a, b) * m) * b = (4 * X ^ 2 * a / (m * b)) * (m * b) := by simp [bin, mul_assoc]
-      _ ≤ 4 * X ^ 2 * a := Nat.div_mul_le_self _ _
-      _ ≤ 4 * X ^ 2 * (2 * b) := Nat.mul_le_mul_left _ hab
-      _ = 8 * X ^ 2 * b := by ring
+      (bin Y m (a, b) * m) * b = (4 * Y ^ 2 * a / (m * b)) * (m * b) := by simp [bin, mul_assoc]
+      _ ≤ 4 * Y ^ 2 * a := Nat.div_mul_le_self _ _
+      _ = (4 * Y) * (Y * a) := by ring
+      _ ≤ (4 * Y) * (2 * X * b) := Nat.mul_le_mul_left _ hab
+      _ = 8 * X * Y * b := by ring
   · intro ⟨a, b⟩ hab ⟨c, d⟩ hcd he
     obtain ⟨hab, cop₁, root₁⟩ := mem_filter.mp hab
     obtain ⟨hcd, cop₂, root₂⟩ := mem_filter.mp hcd
     obtain ⟨hb₁, hb₂⟩ := mem_Ico.mp (mem_product.mp hab).2
     obtain ⟨hd₁, hd₂⟩ := mem_Ico.mp (mem_product.mp hcd).2
-    have hb : 0 < b := hX.trans_le hb₁
-    have hd : 0 < d := hX.trans_le hd₁
-    have bound : b * d ≤ 4 * X ^ 2 := calc
-      _ ≤ (2 * X) * (2 * X) := Nat.mul_le_mul hb₂.le hd₂.le
+    have hb : 0 < b := hY.trans_le hb₁
+    have hd : 0 < d := hY.trans_le hd₁
+    have bound : b * d ≤ 4 * Y ^ 2 := calc
+      _ ≤ (2 * Y) * (2 * Y) := Nat.mul_le_mul hb₂.le hd₂.le
       _ = _ := by ring
     have hmde : a * d ≡ c * b [MOD m] := by
       apply (ZMod.natCast_eq_natCast_iff ..).mp
@@ -91,11 +95,17 @@ theorem count_class (X m : ℕ) (hX : 0 < X) (hm : 0 < m) (r : ZMod m) :
       push_cast
       rw [root₁, root₂]
       ring
-    have hK : 0 < 4 * X ^ 2 := by positivity
+    have hK : 0 < 4 * Y ^ 2 := by positivity
     exact primitive_eq hb hd cop₁ cop₂ (congruent_close hmde
       (cross_lt hK hm hb hd bound he)
       (cross_lt hK hm hd hb (Nat.mul_comm b d ▸ bound) he.symm))
 
+theorem count_class (X m : ℕ) (hX : 0 < X) (hm : 0 < m) (r : ZMod m) :
+    ((box X).filter fun a => a.1.Coprime a.2 ∧ (a.1 : ZMod m) = r * a.2).card ≤
+        8 * X ^ 2 / m + 1 := by
+  simpa only [box, rectangle, pow_two, Nat.mul_assoc] using count_rectangle X X m hX hm r
+
+#print axioms count_rectangle
 #print axioms count_class
 
 end ThreeCubesResearch.SquarefreeCubicSpacing

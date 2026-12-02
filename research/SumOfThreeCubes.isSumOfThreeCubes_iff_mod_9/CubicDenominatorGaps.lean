@@ -55,6 +55,24 @@ private theorem positive_point {n : ℤ} {P : Point ℤ} (on : On n P) (nz : P 3
     dsimp [On] at on ⊢
     linear_combination -on
 
+/-- A resultant bound turns a primitive parameter with unit denominator
+modulo the resultant into an exact reduced point in every selected coordinate. -/
+theorem reduced_of_chart {n R m x y : ℤ} {P : Point ℤ} {selected : Fin 3 → Prop}
+    (on : On n P) (nz : P 3≠0) (prim : IsCoprime x y)
+    (unit : IsCoprime (m*|R|) (P 3))
+    (bound : ∀ k : ℤ, IsCoprime x y → k∣P 3 → ∀ i : Fin 3, selected i → k∣P i.castSucc → k∣R) :
+    IsCoprime m |P 3| ∧ ReducedAt n |P 3| selected := by
+  refine ⟨unit.of_mul_left_left.abs_right,positive_point on nz ?_⟩
+  intro i hi
+  apply Int.isCoprime_iff_nat_coprime.mpr
+  apply Nat.coprime_of_dvd
+  intro p hp pd pn
+  have d₁ := Int.natCast_dvd.mpr pd
+  have pr := bound p prim d₁ i hi (Int.natCast_dvd.mpr pn)
+  have rcp : IsCoprime R (P 3) := (IsCoprime.abs_left_iff ..).mp unit.of_mul_left_right
+  exact (Int.prime_iff_natAbs_prime.mpr (by simpa using hp) : Prime (p:ℤ)).not_isUnit
+    (rcp.isUnit_of_dvd' pr d₁)
+
 private theorem from_chart {n : ℤ} (A B C D : Point ℤ) (R : ℤ) (rn : R≠0) (ha : A 3≠0)
     (hc : IsCoprime (A 3) (D 3)) (irr : Irreducible (polynomial (A 3) (B 3) (C 3) (D 3)))
     (on : ∀ u v, On n (atBinary A B C D u v)) (selected : Fin 3 → Prop)
@@ -70,18 +88,8 @@ private theorem from_chart {n : ℤ} (A B C D : Point ℤ) (R : ℤ) (rn : R≠0
   let W := atBinary A B C D
   have eqL : (L:ℤ)=(M:ℤ)*|R| := by dsimp [L]; push_cast; rfl
   have get {x y : ℤ} (prim : IsCoprime x y) (unit : IsCoprime (L:ℤ) (W x y 3))
-      (nz : W x y 3≠0) : IsCoprime (M:ℤ) |W x y 3| ∧ ReducedAt n |W x y 3| selected := by
-    rw [eqL] at unit
-    refine ⟨unit.of_mul_left_left.abs_right,positive_point (on x y) nz ?_⟩
-    intro i hi
-    apply Int.isCoprime_iff_nat_coprime.mpr
-    apply Nat.coprime_of_dvd
-    intro p hp pd pn
-    have d₁ := Int.natCast_dvd.mpr pd
-    have pr := bound x y p prim d₁ i hi (Int.natCast_dvd.mpr pn)
-    have rcp : IsCoprime R (W x y 3) := (IsCoprime.abs_left_iff ..).mp unit.of_mul_left_right
-    exact (Int.prime_iff_natAbs_prime.mpr (by simpa using hp) : Prime (p:ℤ)).not_isUnit
-      (rcp.isUnit_of_dvd' pr d₁)
+      (nz : W x y 3≠0) : IsCoprime (M:ℤ) |W x y 3| ∧ ReducedAt n |W x y 3| selected :=
+    reduced_of_chart (on x y) nz prim (eqL ▸ unit) (bound x y)
   change max H 0 < |W x y 3| at gx
   change max H 0 < |W u v 3| at gu
   have ⟨dx,rx⟩ := get hxy lx (abs_pos.mp ((le_max_right ..).trans_lt gx))
