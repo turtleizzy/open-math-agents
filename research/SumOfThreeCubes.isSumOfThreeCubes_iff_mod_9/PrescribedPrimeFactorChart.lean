@@ -17,7 +17,7 @@ theorem normalized {a b c d r Q h : ℤ} (eqn : form a b c d r 1=Q*h) (s t : ℤ
   dsimp [form,slopeDerivative] at *
   linear_combination t^3*eqn
 
-private theorem translated_unit (pv : TranslatedPrimeValues) {a b c d : ℤ}
+theorem translated_unit (pv : TranslatedPrimeValues) {a b c d : ℤ}
     (ha : a≠0) (hc : IsCoprime a d) (irr : Irreducible (polynomial a b c d))
     (Q : ℕ) (pos : 0<Q) (s t : ℤ) (good : IsCoprime (Q:ℤ) (form a b c d s t))
     (L : ℕ) : ∃ (p : ℕ) (x y : ℤ), p.Prime ∧ L<p ∧

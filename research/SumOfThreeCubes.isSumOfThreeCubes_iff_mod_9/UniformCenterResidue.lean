@@ -1,5 +1,6 @@
 import UniformPrimeProgressions
 import TangentDirectionCRT
+import TangentConeVertex
 
 /-! A prescribed local tangent direction at one global center is enough
 for arbitrarily large primes in the requested residue class. -/
@@ -20,7 +21,7 @@ theorem zero_target {M : ℕ} (hM : M≠0) {r : ℤ} (hr : IsCoprime (M:ℤ) r) 
   simpa [W] using (show ¬(p:ℤ)∣1 from
     fun h => (Int.prime_iff_natAbs_prime.2 (by simpa using hp)).not_isUnit (isUnit_of_dvd_one h))
 
-theorem pencil_of_center_residue {n : ℤ} {M : ℕ} (hM : M≠0)
+theorem cone_pencil_of_center_residue {n : ℤ} {M : ℕ} (hM : M≠0)
     {r e : ℤ} (he6 : IsCoprime (6:ℤ) e) (heM : (e:ZMod M)=r)
     (P : Point ℤ) (hp : On n P) (hd : P 3≠0) (hp0 : P 0≠0)
     (h01 : P 0^2≠P 1^2) (h02 : P 0^2≠P 2^2) (h12 : P 1^2≠P 2^2)
@@ -29,7 +30,7 @@ theorem pencil_of_center_residue {n : ℤ} {M : ℕ} (hM : M≠0)
     {q : ℕ} (hq : q.Prime) (hqD : (q:ℤ)∣P 3) (hqm : q.Coprime (g*(6*M)))
     (U : Point (ZMod (g*(6*M)))) (hU : mix (n:ZMod _) (reduce _ P) U=0)
     (hu3 : U 3=0) (hden : third (n:ZMod _) (reduce _ P) U 3=(g:ZMod _)*(e:ZMod _))
-    : HasPencil n M r := by
+    : HasConePencil n M r := by
   let m := g*(6*M)
   let : Fact q.Prime := ⟨hq⟩
   have g0 : g≠0 := by omega
@@ -100,8 +101,23 @@ theorem pencil_of_center_residue {n : ℤ} {M : ℕ} (hM : M≠0)
     have bad := bz ▸ ha6
     norm_num [Int.isCoprime_iff_gcd_eq_one] at bad
   obtain ⟨h,hh⟩ : (g:ℤ)∣6 := g3.trans (by decide)
-  exact pencil_of_tangent hp hd hp0 h01 h02 h12 hprim hc hW hw0 hF hh.symm
-    (_root_.funext hA) ha6 ⟨i,fun d => nq (qa.trans d)⟩ haM
+  refine ⟨A,pencil_at_tangent hp hd hp0 h01 h02 h12 hprim hc hW hw0 hF hh.symm
+    (_root_.funext hA) ha6 ⟨i,fun d => nq (qa.trans d)⟩ haM,?_⟩
+  intro p prime target unit
+  exact TangentConeVertex.endpoint hp hprim hg hw0 (_root_.funext hA) hPg prime target unit
+
+theorem pencil_of_center_residue {n : ℤ} {M : ℕ} (hM : M≠0)
+    {r e : ℤ} (he6 : IsCoprime (6:ℤ) e) (heM : (e:ZMod M)=r)
+    (P : Point ℤ) (hp : On n P) (hd : P 3≠0) (hp0 : P 0≠0)
+    (h01 : P 0^2≠P 1^2) (h02 : P 0^2≠P 2^2) (h12 : P 1^2≠P 2^2)
+    (hprim : PrimitiveNumerators P) (hc : ∀ i : Fin 3, IsCoprime (P 3) (P i.castSucc))
+    (g : ℕ) (hg : g=1 ∨ g=3) (hPg : IsCoprime (g:ℤ) (P 3))
+    {q : ℕ} (hq : q.Prime) (hqD : (q:ℤ)∣P 3) (hqm : q.Coprime (g*(6*M)))
+    (U : Point (ZMod (g*(6*M)))) (hU : mix (n:ZMod _) (reduce _ P) U=0)
+    (hu3 : U 3=0) (hden : third (n:ZMod _) (reduce _ P) U 3=(g:ZMod _)*(e:ZMod _))
+    : HasPencil n M r :=
+  (cone_pencil_of_center_residue hM he6 heM P hp hd hp0 h01 h02 h12 hprim hc g hg hPg hq hqD
+    hqm U hU hu3 hden).forget
 
 theorem of_center_residue (pv : TranslatedPrimeValues) {n : ℤ} {M : ℕ} (hM : M≠0)
     {r e : ℤ} (hr : IsCoprime (M:ℤ) r) (he6 : IsCoprime (6:ℤ) e) (heM : (e:ZMod M)=r)

@@ -3,7 +3,7 @@ import SquarefreeSieveTowerBound
 /-! The genuine Y-rough census exceeds any fixed multiple of Z^195 for arbitrarily
 large Z, with Y=Z^7 and box side X=Z^98. -/
 namespace ThreeCubesResearch.SquarefreeBonferroni
-open Finset Real SquarefreeMertensBlocks
+open Finset Real SquarefreeMertensBlocks SquarefreeCubicDensities
 
 private theorem logs_small (A κ : ℝ) (ha : 0≤A) (hk : 0<κ) :
     ∃T:ℕ,2≤T ∧ ∀z:ℝ,(T:ℝ)≤z → A*(log (z^7))^3<κ*z := by
@@ -27,9 +27,9 @@ private theorem tower_large {B : ℕ} (hb:2≤B) (N : ℕ) : N≤tower B (3*N) :
   have m : N≤2^(3*N) := (show N<2^N from Nat.lt_two_pow_self).le.trans (Nat.pow_le_pow_right (by decide) (by omega))
   exact (show N<2^N from Nat.lt_two_pow_self).le.trans ((Nat.pow_le_pow_left hb N).trans (Nat.pow_le_pow_right (by omega) m))
 
-private theorem abundance_at (mertens : MertensInput) (a b c d : ℤ) (cop : IsCoprime a d) (H L e : ℕ) (he:96≤e) :
-    ∃Z:ℕ,L≤Z ∧ 2≤Z ∧ H*Z^195<(survivors a b c d (Z^98) (pool (Z^7))).card := by
-  obtain ⟨B,b2,κ,hk,tb⟩ := tower_bound mertens a b c d cop e he
+theorem grid_abundance_at (mertens : MertensInput) (a b c d : ℤ) (cop : IsCoprime a d) (model : RoughGrid a b c d) (H L e : ℕ) (he:96≤e) :
+    ∃Z:ℕ,L≤Z ∧ 2≤Z ∧ H*Z^195<(gridSurvivors model.hit (Z^98) (pool (Z^7))).card := by
+  obtain ⟨B,b2,κ,hk,tb⟩ := grid_tower_bound mertens a b c d cop model e he
   let C : ℕ := 3^(3^e)
   obtain ⟨T,ht,logs⟩ := logs_small ((H:ℝ)+3*C) κ (by positivity) hk
   let M := max (max L T) (∏p∈pool (B^7),p)
@@ -42,7 +42,7 @@ private theorem abundance_at (mertens : MertensInput) (a b c d : ℤ) (cop : IsC
   have zpos : 0<(Z:ℝ) := by linarith
   have ε := logs (Z:ℝ) (by exact_mod_cast tm.trans mz)
   have base := tb M ((le_max_right _ _).trans mz)
-  change κ*(Z:ℝ)^196/(log ((Z:ℝ)^7))^3≤((survivors a b c d (Z^98) (pool (Z^7))).card:ℝ) + (Z:ℝ)^96*((C*Z:ℕ):ℝ)*(2*(Z:ℝ)^98+(Z:ℝ)^96) at base
+  change κ*(Z:ℝ)^196/(log ((Z:ℝ)^7))^3≤((gridSurvivors model.hit (Z^98) (pool (Z^7))).card:ℝ) + (Z:ℝ)^96*((C*Z:ℕ):ℝ)*(2*(Z:ℝ)^98+(Z:ℝ)^96) at base
   have logpos : 0<log ((Z:ℝ)^7) := by
     have lz : 1<(Z:ℝ) := by exact_mod_cast (show 1<Z by omega)
     rw [log_pow];exact mul_pos (by norm_num) (log_pos lz)
@@ -57,13 +57,13 @@ private theorem abundance_at (mertens : MertensInput) (a b c d : ℤ) (cop : IsC
     calc _ ≤ (Z:ℝ)^96*(C*Z)*(2*(Z:ℝ)^98+(Z:ℝ)^98) := by gcongr
          _ = _ := by ring
   refine ⟨Z,lm.trans mz,z2,?_⟩
-  have goal : (H:ℝ)*(Z:ℝ)^195<((survivors a b c d (Z^98) (pool (Z^7))).card:ℝ) := by
+  have goal : (H:ℝ)*(Z:ℝ)^195<((gridSurvivors model.hit (Z^98) (pool (Z^7))).card:ℝ) := by
     linarith only [LHS.trans_le base,error]
   exact_mod_cast goal
 
 theorem rough_abundance (mertens : MertensInput) (a b c d : ℤ) (cop : IsCoprime a d) (H L : ℕ) :
     ∃Z:ℕ,L≤Z ∧ 2≤Z ∧ H*Z^195<(survivors a b c d (Z^98) (pool (Z^7))).card :=
-  abundance_at mertens a b c d cop H L 96 (by decide)
+  grid_abundance_at mertens a b c d cop (homogeneousGrid a b c d cop) H L 96 (by decide)
 
 #print axioms rough_abundance
 end ThreeCubesResearch.SquarefreeBonferroni

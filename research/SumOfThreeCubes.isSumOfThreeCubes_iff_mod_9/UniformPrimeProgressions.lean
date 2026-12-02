@@ -42,11 +42,42 @@ private theorem one_bound (A B C D : Point ℤ) (i : Fin 3) (ha : A 3≠0)
 
 /-- An integral tangent pencil with a fixed resultant bounding common
 divisors of its cubic denominator and one specified numerator. -/
-def HasPencil (n : ℤ) (M : ℕ) (r : ℤ) : Prop :=
-  ∃ (A B C D : Point ℤ) (i : Fin 3) (R : ℤ), A 3≠0 ∧ IsCoprime (A 3) (D 3) ∧
+def PencilAt (n : ℤ) (M : ℕ) (r : ℤ) (A : Point ℤ) : Prop :=
+  ∃ (B C D : Point ℤ) (i : Fin 3) (R : ℤ), A 3≠0 ∧ IsCoprime (A 3) (D 3) ∧
     Irreducible (polynomial (A 3) (B 3) (C 3) (D 3)) ∧
     (∀ x y : ℤ, On n (atBinary A B C D x y)) ∧ ((A 3:ℤ):ZMod M)=r ∧ R≠0 ∧
     ∀ u v k : ℤ, IsCoprime u v → k∣atBinary A B C D u v 3 → k∣atBinary A B C D u v i.castSucc → k∣R
+
+def HasPencil (n : ℤ) (M : ℕ) (r : ℤ) : Prop :=
+  ∃ A, PencilAt n M r A
+
+/-- A primitive endpoint retained at every prime whose cube divides the target. -/
+def HasConePencil (n : ℤ) (M : ℕ) (r : ℤ) : Prop :=
+  ∃ A, PencilAt n M r A ∧ ∀ p : ℕ, p.Prime → (p:ℤ)^3∣n → ¬(p:ℤ)∣A 3 →
+    ∃ i : Fin 3, ¬(p:ℤ)∣A i.castSucc
+
+theorem HasConePencil.forget {n r : ℤ} {M : ℕ} (family : HasConePencil n M r) :
+    HasPencil n M r := by
+  obtain ⟨A,pencil,_⟩ := family
+  exact ⟨A,pencil⟩
+
+theorem pencil_at_tangent {n g h : ℤ} {P U A : Point ℤ}
+    (hp : On n P) (hd : P 3≠0) (hp0 : P 0≠0) (h01 : P 0^2≠P 1^2)
+    (h02 : P 0^2≠P 2^2) (h12 : P 1^2≠P 2^2) (hprim : TangentLifts.PrimitiveNumerators P)
+    (hc : ∀ i : Fin 3, IsCoprime (P 3) (P i.castSucc))
+    (hU : mix n P U=0) (hu3 : U 3=0) (hF : surface n U≠0) (hgh : g*h=6)
+    (hA : third n P U=scale g A) (hA6 : IsCoprime (A 3) 6)
+    (hres : ∃ i : Fin 3, ¬ A 3 ∣ A i.castSucc)
+    {M : ℕ} {r : ℤ} (hclass : (A 3:ZMod M)=r) :
+    PencilAt n M r A := by
+  obtain ⟨i,hi⟩ := hres
+  obtain ⟨B,C,D,ha,hcop,hirr,hon⟩ := TangentResidueNine.complete hp hd hp0 h01 h02 h12
+    hprim hc hU hu3 hF hgh hA hA6
+  have hsep : A i.castSucc*D 3≠A 3*D i.castSucc := by
+    intro e
+    exact hi (hcop.dvd_of_dvd_mul_right (e ▸ dvd_mul_right _ _))
+  obtain ⟨R,hR,bd⟩ := one_bound A B C D i ha (CubicCancellation.endpoint_coprime ha hcop hirr hsep)
+  exact ⟨B,C,D,i,R,ha,hcop,hirr,hon,hclass,hR,bd⟩
 
 theorem pencil_of_tangent {n g h : ℤ} {P U A : Point ℤ}
     (hp : On n P) (hd : P 3≠0) (hp0 : P 0≠0) (h01 : P 0^2≠P 1^2)
@@ -56,15 +87,7 @@ theorem pencil_of_tangent {n g h : ℤ} {P U A : Point ℤ}
     (hA : third n P U=scale g A) (hA6 : IsCoprime (A 3) 6)
     (hres : ∃ i : Fin 3, ¬ A 3 ∣ A i.castSucc)
     {M : ℕ} {r : ℤ} (hclass : (A 3:ZMod M)=r) :
-    HasPencil n M r := by
-  obtain ⟨i,hi⟩ := hres
-  obtain ⟨B,C,D,ha,hcop,hirr,hon⟩ := TangentResidueNine.complete hp hd hp0 h01 h02 h12
-    hprim hc hU hu3 hF hgh hA hA6
-  have hsep : A i.castSucc*D 3≠A 3*D i.castSucc := by
-    intro e
-    exact hi (hcop.dvd_of_dvd_mul_right (e ▸ dvd_mul_right _ _))
-  obtain ⟨R,hR,bd⟩ := one_bound A B C D i ha (CubicCancellation.endpoint_coprime ha hcop hirr hsep)
-  exact ⟨A,B,C,D,i,R,ha,hcop,hirr,hon,hclass,hR,bd⟩
+    HasPencil n M r := ⟨A,pencil_at_tangent hp hd hp0 h01 h02 h12 hprim hc hU hu3 hF hgh hA hA6 hres hclass⟩
 
 theorem primes_of_pencil (pv : TranslatedPrimeValues) {n r : ℤ} {M : ℕ} (hM : M≠0)
     (hr : IsCoprime (M:ℤ) r) (family : HasPencil n M r) (L : ℕ) :

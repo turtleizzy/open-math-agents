@@ -20,10 +20,10 @@ private theorem factor {a b c : ℤ} (hd : a∣b) (h : IsCoprime b c) : IsCoprim
   obtain ⟨k,rfl⟩ := hd
   exact h.of_mul_left_left
 
-theorem pencil_from_local_center {n : ℤ} {M : ℕ} (hm : M≠0)
+theorem cone_pencil_from_local_center {n : ℤ} {M : ℕ} (hm : M≠0)
     {r e : ℤ} (he : IsCoprime (6*(M:ℤ)) e)
     (heM : (e:ZMod M)=r) (center : HasLocalCenter n M e) :
-    HasPencil n M r := by
+    HasConePencil n M r := by
   obtain ⟨P,g,hp,hd,h6M,h0,h01,h02,h12,prim,hc,hg,hl⟩ := center
   have g0 : g≠0 := by omega
   have g6 : g∣6 := by rcases hg with rfl|rfl <;> decide
@@ -43,8 +43,14 @@ theorem pencil_from_local_center {n : ℤ} {M : ℕ} (hm : M≠0)
     exact (Int.prime_iff_natAbs_prime.2 (by simpa using hq) : Prime (q:ℤ)).not_isUnit
       (h6M.isUnit_of_dvd' dz qD))
   have pd : P 3≠0 := by rintro z; rw [z] at hd; simp at hd
-  exact pencil_of_center_residue hm he.of_mul_left_left heM P hp pd h0 h01 h02 h12 prim hc g hg
+  exact cone_pencil_of_center_residue hm he.of_mul_left_left heM P hp pd h0 h01 h02 h12 prim hc g hg
     (factor gM h6M) hq qD qcop U hU hu3 hUd
+
+theorem pencil_from_local_center {n : ℤ} {M : ℕ} (hm : M≠0)
+    {r e : ℤ} (he : IsCoprime (6*(M:ℤ)) e)
+    (heM : (e:ZMod M)=r) (center : HasLocalCenter n M e) :
+    HasPencil n M r :=
+  (cone_pencil_from_local_center hm he heM center).forget
 
 theorem from_local_center (pv : TranslatedPrimeValues) {n : ℤ} {M : ℕ} (hm : M≠0)
     {r e : ℤ} (hr : IsCoprime (M:ℤ) r) (he : IsCoprime (6*(M:ℤ)) e)
