@@ -115,16 +115,15 @@ Lean chooses one canonical tangent chart on each admissible nonzero target. One 
 
 Near this boundary midpoint the three normalized quantities are the midpoint slope, the shift slope, and the displacement divided by the leading midpoint coordinate. The parametrization attains every neighborhood of their boundary values in each real or p-adic completion. The rational boundary shift has nonzero square Hessian by the rotated-gradient identity. Requiring nonsquare Hessian at the independent auxiliary prime excludes precisely that slope as a possible repetition. An interval about the boundary slope can therefore rule out every candidate shift of any given bounded primitive height, while retaining the same finite-place neighborhoods. [Boundary germs](CubicGapExceptionalGermPatch.lean) · [Rotated-gradient identity](CubicGapExceptionalPolarDirections.lean) · [Auxiliary nonsquare lift](CubicGapExceptionalAuxiliaryLift.lean)
 
-The three linear factors also give an explicit small-prime exclusion for the full-power lift. Write (D_{ij}=i^6-j^6) and (S_{ij}=i^3+j^3). Direct expansion in the canonical coordinates gives these values.
+The three linear factors also give an explicit small-prime exclusion for the full-power lift. Write \(D_{ij}=i^6-j^6\) and \(S_{ij}=i^3+j^3\). Direct expansion in the canonical coordinates gives these values.
 
-| Primitive direction over the base field, up to scale | (F) | (B_0) |
+| Direction over the base field, up to scale | \(F\) | \(B_0\) |
 | --- | --- | --- |
-| ((1,0)) | (D_{zx}) | (-3x^2y^2z^4 S_{xz}) |
-| ((x^2y^2z,1)) | (x^3z^3 S_{xz}^3 D_{zy}) | (3x^5y^2z^7 S_{xz}^3 S_{yz}) |
-| ((-y^2z^4,x)) | (z^9 S_{xz}^3 D_{xy}) | (-3x^2y^2z^{13}S_{xy}S_{xz}^3) |
+| \((1,0)\) | \(D_{zx}\) | \(-3x^2y^2z^4 S_{xz}\) |
+| \((x^2y^2z,1)\) | \(x^3z^3 S_{xz}^3 D_{zy}\) | \(3x^5y^2z^7 S_{xz}^3 S_{yz}\) |
+| \((-y^2z^4,x)\) | \(z^9 S_{xz}^3 D_{xy}\) | \(-3x^2y^2z^{13}S_{xy}S_{xz}^3\) |
 
-Consequently, outside the prime divisors of (3xyz(x^3+y^3+z^3)D_{xy}D_{xz}D_{yz}), every projectively nonzero shift with (C_0=0) has (F B_0 N
-e0) in the residue field. In particular the prime exclusion is independent of the shift and can be checked directly. The six expansion identities and the implication over fields are kernel-checked. [Exceptional-level prime support](CubicGapExceptionalLevelSupport.lean)
+Outside the prime divisors of \(3xyz(x^3+y^3+z^3)D_{xy}D_{xz}D_{yz}\), every projectively nonzero shift with \(C_0=0\) has \(F B_0 N\ne0\) in the residue field. The finite prime exclusion is independent of the shift. Lean checks the six expansion identities and the implication over fields. [Exceptional-level prime support](CubicGapExceptionalLevelSupport.lean)
 
 Lean also verifies simultaneous selection of actual moving-cubic points in the real and finite-place germ neighborhoods, including the obstruction to a rational-square Hessian. For any prescribed finite set of rational slopes a point can be selected outside it, and normalizing its shift to coprime integers produces a rational point on the resulting conic. Near the original small-prime midpoint the two old points have equal raw denominator norms and are both integral. [Simultaneous specialization](CubicGapExceptionalMovingPlaces.lean) · [Finite slope avoidance](CubicGapExceptionalMovingInfinite.lean) · [Primitive shift](CubicGapExceptionalPrimitiveShift.lean) · [Paired local windows](CubicGapExceptionalPairedWindow.lean)
 
