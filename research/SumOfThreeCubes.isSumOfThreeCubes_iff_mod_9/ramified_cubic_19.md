@@ -1,0 +1,81 @@
+# A simple zero at 19 excludes a cubic third-coordinate section
+
+Let \(n\in\mathbf Q\) satisfy \(v_{19}(n)=1\). Let \(H\in\mathbf Z_{19}[t]\) have degree three, with arbitrary nonzero leading coefficient, and suppose its reduction has a simple zero over \(\mathbf F_{19}\). There are no rational functions \(x,y\) over \(\mathbf Q_{19}\) satisfying \(x^3+y^3+H^3=n\).
+
+Consequently, for \(n=114\) the pure cubic branch in which \(H^3-n\) has an irreducible cubic factor and an irreducible sextic factor over \(\mathbf Q(\zeta_3)\) admits no section. This holds even for a chart without an integral value. Combined with the separate cyclotomic argument, any cubic polynomial third-coordinate chart admitting a section and taking an integer value must have **all nine roots of \(H^3-114\) in \(\mathbf Q(\sqrt[3]{114},\zeta_3)\)**. [Pure cofactor restrictions](pure_cubic_cofactor.md) · [Irreducible branch](cyclotomic_cubic_integrality.md)
+
+## Root discs
+
+Normalize the valuation \(v(19)=1\). Hensel's lemma gives a root \(r_0\in\mathbf Z_{19}\) with unit derivative. Let \(r_1,r_2\) be the other roots, allowing a repeated root, and let \(a\) be the leading coefficient. All roots lie in an extension \(F/\mathbf Q_{19}\) of degree at most two. Translate so that \(r_0=0\). Write \(x_i=v(r_i)\) for \(i=1,2\). Then \(x_i\le0\). Indeed \(H(t)/t\) has integral coefficients and unit constant term, so it has no positive-valuation roots. Moreover \(v(a)+x_1+x_2=0\).
+
+Put \(\theta^3=n\). A simple-root disc centered at \(r_i\) has scale \(\theta/H'(r_i)\) whenever
+\[
+  v(\theta)>v(H'(r_i))+\max_{j\ne i}v(r_i-r_j).
+\]
+In that case, with \(V=H'(r_i)(t-r_i)/\theta\), the reduction of \(H/\theta\) is \(V\). The disc of \(r_0\) is always simple. When \(x_1<x_2\), the mutual distance has valuation \(x_1\), and the right sides in the displayed test for \(r_1,r_2\) are \(2x_1-x_2\) and \(x_2\). Both are nonpositive. Interchanging indices covers the opposite inequality.
+
+Suppose \(x_1=x_2=x\le0\) and first take distinct roots, with \(d=v(r_1-r_2)\ge x\). For either remaining root the right side is \(2d-x\). The value group of \(F\) is contained in \(\tfrac12\mathbf Z\), so this expression cannot equal \(1/3\). If it is smaller, there are three simple discs. If it is larger, \(d>x\) and the remaining roots form one cluster at this scale.
+
+Put \(r=(r_1+r_2)/2\), \(\delta=(r_1-r_2)/2\) and \(h=ar\) in this cluster case. Both \(r,h\) are defined over \(\mathbf Q_{19}\), with \(v(r)=x\) and \(v(h)=-x\). Choose \(\rho^6=n/h^3\) and use \(\theta=h\rho^2\). Then \(v(\rho)=(1/3+x)/2\), so that \(x<v(\rho)<d\). In coordinates \(t=r+\rho V\),
+\[
+  H/\theta=(1+\rho V/r)\big(V^2-\delta^2/\rho^2\big)
+  \quad\text{reduces to}\quad V^2.
+\]
+If \(r_1=r_2\), the identical calculation applies with \(\delta=0\): the strict inequality on the right is automatic.
+
+## The abelian part after semistable reduction
+
+The projective curve \(C:w^3=n-H^3\) has genus seven. Indeed \(n-H^3\) has nine distinct roots: the value of \(H\) at a critical point lies in a field of degree at most two over \(\mathbf Q_{19}\), whereas every cube root of \(n\) has degree three. The cover is unramified at infinity. A solution induces a nonconstant morphism to \(E_1:u^3+v^3=1\) via \((u,v)=(x/w,y/w)\). Multiplying \(w\) by a cube root of unity acts nontrivially on its affine image.
+
+Over a finite tame extension, take \(W=w/\theta\). Each simple disc gives a smooth elliptic tail \(W^3=1-V^3\) and the cluster disc gives a smooth genus-four tail \(W^3=1-V^6\). Their three infinity points connect to the three outer sheets. Between the discs \(|H|>|\theta|\). The expression \((w/H)^3=-(1-n/H^3)\) then splits geometrically into three unramified sheets by Hensel's lemma. Additional components in resolving the annuli are rational. Alternatively the genera account for the whole stable reduction: with three simple tails the abelian components have total genus three and the graph has four cycles, and with the double tail the total genus is five and the graph has two cycles. [Abelian part of a semistable Jacobian](https://www.math.stonybrook.edu/~kamenova/homepage_files/Bosch_Raynaud_Neron_Model_tc.pdf#page=253)
+
+A morphism to the good elliptic curve \(E_1\) gives pullback and pushforward on Jacobians, with composite multiplication by its nonzero degree. This composite remains nonzero after specialization. The torus in the semistable Jacobian has no map to an abelian variety. Over the splitting field \(F\) of the three centers, it therefore suffices to exclude inertia-invariant maps from each tail to the reduction of \(E_1\). The residue field of \(F\) is either \(\mathbf F_{19}\) or \(\mathbf F_{361}\).
+
+## Inertia on the simple and double tails
+
+At a simple center, inertia over \(F\) contains an element multiplying \(\theta\) by \(\zeta_3\), since \(v_F(n)\) is 1 or 2. It multiplies both \(V\) and \(W\) by \(\zeta_3^{-1}\). The quotient has rational function field generated by \(W/V\), because \((W/V)^3=V^{-3}-1\). It has genus zero. Thus the simple tail contributes nothing to an inertia-invariant elliptic quotient.
+
+At the double tail inertia over \(F\) acts on \(\rho\) through a subgroup of \(\mu_6\) containing \(\mu_3\). Indeed \(v_F(n/h^3)\) is prime to three, forcing ramification of order divisible by three. The order-three subgroup acts by scaling \(V,W\) with weights 1 and 2. Its quotient is generated by
+\[
+ X=W/V^2=\frac{w}{h(t-r)^2},\qquad
+ Y=1/V^3=\frac{\rho^3}{(t-r)^3},\qquad Y^2=X^3+1.
+\]
+The two displayed functions are invariant, and adjoining \(V\) recovers the full tail by \(V^3=1/Y\), \(W=XV^2\). Inertia-invariant maps of Jacobians factor through the quotient up to isogeny by the usual pullback–norm identity for a finite group action. Frobenius fixes \(X\) and takes \(\rho^3\) to \(\pm\rho^3\), because \(\rho^6=n/h^3\) is rational. Therefore any descended elliptic contribution is at most a quadratic twist of \(Y^2=X^3+1\). This also covers the case of an order-six inertia group, which further decreases the invariant part.
+
+The midpoint expansion, quotient equations, and three finite-field point counts are Lean-checked. The semistable reduction and specialization are written arguments. [Lean identities and counts](RamifiedCubic19.lean)
+
+The curve \(Y^2=X^3+1\) has trace 8 at 19 and trace 26 over \(\mathbf F_{361}\). The Fermat cubic \(E_1\), isomorphic to \(Y^2=X^3-432\), has traces \(-7\) and 11. Neither trace agrees even up to sign in the corresponding field. Neither the double tail nor a simple tail can supply the required elliptic quotient. [Frobenius and isogenies](https://www.jmilne.org/math/articles/1968a.pdf)
+
+## The pure chart consequence
+
+For \(v_{19}(n)=1\) the cube condition on the sextic cofactor excludes the alternate direction \(\beta=q\theta+\theta^2\) with \(q\in19\mathbf Z_{19}\). The proof uses that 2 is a noncube modulo 19. The remaining normalized chart \(\beta=\theta+s\theta^2\) has \(s,a\in\mathbf Z_{19}\). In this chart \(H=R_s+aM_s\) reduces to \(t-st^2+a t^3\), with simple zero at 0. The local argument therefore excludes every chart of this factorization type, with no restriction on values at rational parameters. If the sextic instead splits over \(\mathbf Q(\zeta_3)\), the remaining two solutions of \(H(t)=\theta\) are in the splitting field of \(\theta^3-n\). [Factor-field argument](cubic_five/README.md)
+
+## Arbitrary cubic centers at 19
+
+The same calculation gives a requirement on the roots of \(H\) itself, for arbitrary rational 19-adic coefficients. If there is a section, \(H\) must be irreducible over \(\mathbf Q_{19}\) and its root field must be \(\mathbf Q_{19}(\theta)\). In particular a rational zero of \(H\) is impossible whether or not it is a simple zero in some integral model.
+
+First suppose all zeros lie in an extension \(F\) of degree at most two. For a zero \(r_i\) consider the strictly increasing function
+\[
+  \Phi_i(s)=v(a)+\sum_j\min\big(s,v(r_i-r_j)\big),
+\]
+with \(v(0)=+\infty\). Its value at every finite breakpoint lies in \(\tfrac12\mathbf Z\). At the unique \(s_i\) with \(\Phi_i(s_i)=1/3\) there is therefore no breakpoint. The discs around each zero group the roots into clusters \(S\) with \(j\in S\) exactly when \(v(r_i-r_j)>s_i\). Roots in the same cluster determine the same disc and the same \(s_i\). For \(m=|S|\), choose center \(r=r_i\) and put \(h=a\prod_{j\notin S}(r-r_j)\). Choose \(\rho^{3m}=n/h^3\), so \(v(\rho)=s_i\) and \(\theta=h\rho^m\). On \(t=r+\rho V\) the reduction of \(H/\theta\) equals \(V^m\). The resulting tail \(W^3=1-V^{3m}\) has genus \(3m-2\). With \(k\) tails, their genera total \(9-2k\), and the graph with three outer sheets has \(2(k-1)\) cycles, giving genus seven.
+
+The order-three inertia calculation above handles \(m=1,2\), with \(h,r\in F\). For \(m=3\), the valuation \(v_F(n/h^3)\) is prime to three, so the inertia action on \(\rho\) has full order nine. Its quotient is rational with parameter \(W/V^3\), since \((W/V^3)^3=V^{-9}-1\). This excludes every cubic with a 19-adic zero, as the remaining quadratic roots lie in such an \(F\). It includes cubics with repeated zeros. If \(H\) is irreducible with unramified cubic root field, all three pairwise root distances are equal by Galois symmetry, and the value group of the splitting field is \(\mathbf Z\). The only possible tail sizes are 1 and 3, both excluded without a restriction on residue degree.
+
+For the remaining case the cubic root field \(M\) is totally ramified. There is a uniformizer \(\pi\) with \(\pi^3=19u\), \(u\in\mathbf Z_{19}^\times\): choose \(u\) congruent to the cube of any uniformizer divided by 19 and take the cube root of the principal-unit correction by Hensel's lemma. Since \(\mu_3\subset\mathbf Q_{19}\), the field is cyclic. Let \(r\in\mathbf Q_{19}\) be the mean of the three roots. Each \(r_i-r\) belongs to the trace-zero space spanned by \(\pi,\pi^2\). The valuations of its two possible nonzero terms have different fractional parts. Therefore the three centered values and the three mutual differences all have the same valuation \(d\in\tfrac13\mathbf Z\setminus\mathbf Z\). Put \(k=v(a)+3d\in\mathbf Z\).
+
+If \(k\ge1\), all three roots form a single cluster already centered at the rational point \(r\). Its scale satisfies \(\rho^9=n/a^3\), and the order-nine inertia action over \(\mathbf Q_{19}\) excludes the target. If \(k\le0\), the three roots are separated at the branch scale. Over \(M\) use \(W=w/\pi\) and \(V_i=H'(r_i)(t-r_i)/\pi\). All three tails reduce to \(W^3+V_i^3=\overline{n/\pi^3}\). The nonzero residue lies in one of the three cubic classes represented by 1, 2 and 4. The corresponding traces at 19 are \(-7,8,-1\). Only the first can supply the target. Consequently \(n/\pi^3\) is a cube in \(M\) by Hensel's lemma and \(M=\mathbf Q_{19}(\theta)\).
+
+## Consequences for an integral specialization
+
+For \(t_0\in\mathbf Q_{19}\), the nonintegral valuation \(d\) cannot equal \(v(t_0-r)\). Thus
+\[
+  v(H(t_0))=v(a)+3\min\big(v(t_0-r),d\big)\le k\le0.
+\]
+If \(H(t_0)\) is 19-integral, equality forces \(k=0\) and \(v(t_0-r)>d\). For each root the ratio \((t_0-r_i)/(r-r_i)\) reduces to 1. Multiplying gives \(H(t_0)\equiv H(r)\ne0\pmod{19}\): every integral value has the same nonzero residue.
+
+In the normalized depressed chart \(H=At^3+t+c\), the center is \(r=0\). One gets \(v_{19}(c)=0\), \(v_{19}(A)=-3d\), and \(d>0\), since for \(d<0\) the linear term at a root would have strictly smaller valuation than both other terms. In particular \(v_{19}(A)<0\) and \(3\nmid v_{19}(A)\). At a root \(\alpha\), the quantity \(1+\alpha/c\) is a cube principal unit, so \(\mathbf Q_{19}(\sqrt[3]{-c/A})=M=\mathbf Q_{19}(\sqrt[3]n)\). For \(i\in\{1,2\}\) with \(i\equiv-v_{19}(A)\pmod3\), this gives
+\[
+  -c/(An^i)\in\mathbf Q_{19}^{\times3}.
+\]
+Indeed an element of \(M^\times\) whose cube is rational is an eigenvector for its cubic Galois generator, and the eigenspaces are spanned by \(1,\theta,\theta^2\).

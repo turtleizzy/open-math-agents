@@ -1,0 +1,1461 @@
+#!/usr/bin/env bash
+# Rebuild the partial results from source in the pinned environment.
+set -euo pipefail
+src=$(cd "$(dirname "$0")" && pwd)
+source "$src/../lean-env.sh"
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+cd "$formal"
+project_path=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$build:$project_path"
+
+for unit in ExceptionalCore RationalFamily RyleyCone DenominatorAvoidance SplitDenominators IntegralAtThree CubicPath PolynomialDenominators SeedCoefficients FiniteDenominators IntegralSecant SecantsAtTwo SecantsAtThree RichmondIntegral BinaryTangent TangentReduction FlexAvoidance CurveSpecialization PolynomialFiberCheck SectionExpressions SectionFibers CheckedSectionFibers SecantCenters NormalizedSections NonflexCenters TangentPencil TangentLifts SmallTangentDirections BinaryFamilies DistinctCenters TangentAtInfinity PrimeDenominatorForms PrimeDenominatorClasses LocalSolutions RepeatedCoordinates FareyThue UnitThue114 TangentPlane114 ProjectiveResultant CubicCancellation CubeDescentFamily AnalyticCriterion PrimeTwistDensity PolynomialSectionFiber SectionDegreeBound PairSumFields PolynomialTargetDegree PairSumFibers PairSumNorm PairSumReciprocity QuinticEliminant PolynomialSectionNorm QuadraticTraceDescent SecantRepulsion SecantDirections SecantTwo InertCoordinate PolynomialLinearPair PolynomialQuadraticNormalization FixedSectionEliminants CyclicTraceDescent TwoCubeSeeds SplitPrimeCancellation SplitPrimeCorePrimes SplitPrimeThreeDivision TwoCubeIsogeny114 TwoCubeChord114 RichmondFiberDivision SplitPrimeDouble CubeRatioPoint TangentResidueNine CubicResidueLifts FixedPrimeForm PrimeFamilies114 CubicValueCRT PrimeClasses114 CubicNormCounting CubicNormPlane BinaryCubicValues BinaryCubicSurjectivity GoodPrimeProgressions CubicCharacter FactorCertificate SplitBadPrime114 AllPrimeClasses114 SecantHeightGap PrimeCoordinates114 PrimitiveCubicValues DenominatorClasses114 RamifiedCancellation RamifiedPrimeCores RichmondLocalCoverage PrimitiveSecantDirection FixedDirection114 ChordFibers CubeFiberPencil PairSumTwist PolynomialJacobian PrescribedSplice RamifiedShift114 RamifiedSignReversal RamifiedLocalShift RichmondArithmetic RichmondAtNine SecantQuadrics114 SecantRatioFive114 ThreeAdicSpliceCertificate ThreeAdicTargetTransfer CubeFreeResidual ThueApproximation ResidualWindow ResidualCertificates ResidualSieve ResidualCandidates114 CheckedResidualWindow JoinedResidualSieve RamifiedPell RamifiedMixedSelector RamifiedMixedPrimitive UniformFiberData UniformFiberBezout UniformFiberProjection UniformFiniteProjection UniformExceptionalPairs UniformTangentBase PrescribedSpliceContent UniformPrimeProgressions TangentDirectionCRT UniformCenterResidue UniformLocalDirections UniformLocalCenterCriterion UniformCenterTransport SpliceShape UniformSpliceCenter EisensteinResidual EisensteinCube InertResidualFactors InertResidualDescent InertResidual114 RamifiedResidualCofactors ResidualSplitSupport ResidualNormClasses PureCubic425 TwoPrimeConcentration ResidualNormCover EvenSplitResidual PureCubic425Bound ResidualNormSieve ResidualNormSmall ResidualPadic LocalResidual425 PolynomialSectionRigidity UniformFirstPath FirstPathCongruence ThreeAdicEndpointRows ThreeAdicEndpointTransfer UniformGeometry UniformCurve UniformFirstSurface UniformRichmondCurve UniformEndpoints UniformActualCurve UniformRichmondValues UniformRichmondSupport UniformSeedData UniformParameter UniformRichmondShape UniformScaleChoice UniformScalePrimes SpliceSupport UniformSupportedCenter UniformSeedCenter UniformSeedNine UniformSeedUnit UniformAllTargets UniformDenominatorMeaning TangentFunctionDenominator PolynomialCurveRigidity RamifiedMixedSeven RamifiedTotalSum RamifiedMixedTargetClass RamifiedMixedApproximation IntegerFiberGrid FirstPathGridData FirstPathGridDegree FirstPathGridLeaves FirstPathGridChecks UniformFirstBaseFree UniformPrimeDenominatorTheorem CompositeCubicValues UniformReducedProgressions SymmetricPellObstruction SumPlaneComposition Residual646Criterion Residual646 UnboundedResidual114 ResidualOrderSupport ResidualParitySupport LocalResidual646 Residual646Family Residual646LocalFamily FixedThirdCancellation FixedThirdFamily AsymmetricPellTriple FixedThirdLocal37 FixedThirdApproximation37 FixedThirdElliptic FixedThirdReciprocity19 FixedThirdResidual37 QuadraticThird37 QuadraticThirdMonomial QuadraticThirdTangent RadialDeckObstruction RadialPlaneComposition RadialCyclicObstruction SplitLatticeQuadratic SplitLatticePrimeCofactor SplitLatticeHeight SplitFlexCusp SplitLatticePrimeDirections SplitLatticeLocalSquare SplitLatticeLiftedPrimes SplitLatticeBothPrimes SplitLatticeCenters SplitLatticeOrdinary SplitLatticeQuartic SplitLatticeThirtyOne SymmetricPellThird TwoPoleNormObstruction CubicCoordinateChart CubicThirdMonomial CubicThirdSeven FixedCoordinate457 FixedCoordinateLocal FlexPrimeSecant InverseTangentBitangents PrimeCofactorTargets MultiplePrimeCofactors NonflexPrimeCofactors NonflexTangentReduction PrimeCofactorMultiplicityExample RamifiedRulingDenominator SymmetricPellThirdGeneral Fixed260Groups Fixed260Avoidance OddCubicSeven SharedDenominators114 PairwisePrimeCofactorCore PairwisePrimeCofactorSeed PairwisePrimeCofactors CommonThirdNoncollinear CriticalCubic37 CyclicRadialOrbits DiagonalSeptupling ParallelTangentCenters SharedDenominatorUnitSeed SharedDenominatorsUnit114 ThreeSharedDenominators114 Chart29Content CommonRadicand CofactorCollision CubicFiveCountsCore CubicFiveCountsA CubicFiveCountsB CubicFiveCounts CubicFiveFactors CubicFiveOrbit CyclotomicCubicLocal DistinctQuadratic114 PairClassNineteen PairClassPrincipal PairSumResolvent114 PureCubicCofactor RamifiedCubic19 SecantCoefficientContent SecantControlledPrimes FourCenterDynamics NineChordExample PellCubicLift PellPairSumTower FlexPlaneDivisors IntegralHalfPolar FlexPlaneParity SplitCubicSmall UniformCommonSquare CubicTangentDivisor CubicTraceLine DyadicSplitRuling EqualSumTransfer PolynomialDenominatorGluing RationalPolynomialGluing EqualSumApproximation EqualSumTargets FermatFace NonzeroPairSource OrdinaryTangentConic PrimeTangentCancellation RamifiedFourLines RamifiedInputFamilies RamifiedVerticalSeeds RamifiedVertical RamifiedVerticalLiftData RamifiedVerticalLiftForms RamifiedVerticalLiftNewton ResolventMordell TernaryNewtonFace UniformFermatSlices UniformNormSlices UniformNormBezout AffineTargetJacobian AffineTargetSections FlexTangentLevel QuadraticNormSlices RamifiedTransverse RamifiedVerticalLift RescaledSectionTargets UniformPrimitiveNorm PolynomialSectionScalars PolynomialTargetSlope QuadraticNormTraces RamifiedTransverseLift SectionProjectiveCharts SquarefreeSliceDensity PolynomialSectionCover SectionDivisorCount SectionOneChart FixedTargetRationalGluing ReducedSectionCertificate SectionHomogeneousLevel RationalSectionDensity FixedTargetGcdDescent PolynomialDenominatorSpectrum PolynomialCurveIntegralTest FinitePolynomialCover FixedLevelPoleTest FixedLevelCurveCertificate CancellationCounts PrimitiveCubeCounts QuadraticAllTraces RamifiedHalving RamifiedTripling RamifiedTriplingNorm TernaryCancellationMass SharpThreeCancellation SmoothPrimeCancellation SmoothPrimeCancellationMass SplitPrimeCubicCosets SplitPrimeMassBounds ThreeAdicCubeDensity TwoPolePellShells SplitPrimeFourier SplitPrimeSpectral SplitPrimePairZero SmoothPrimeCancellationBridge SplitPrimeFourierCounts SmoothPrimeCancellationSeven SmoothPrimeCancellationThirteen SharpSplitPrimeCancellation SmoothPrimeCancellationPower GeneralCancellationPowers; do
+  lean -j1 -R "$src" -o "$build/$unit.olean" "$src/$unit.lean"
+done
+
+cat >"$build/Audit.lean" <<'LEAN'
+import ExceptionalCore
+import RationalFamily
+import RyleyCone
+import DenominatorAvoidance
+import SplitDenominators
+import IntegralAtThree
+import FiniteDenominators
+import IntegralSecant
+import SecantsAtTwo
+import SecantsAtThree
+import RichmondIntegral
+import TangentReduction
+import CheckedSectionFibers
+import BinaryFamilies
+import PrimeDenominatorClasses
+import LocalSolutions
+import RepeatedCoordinates
+import UnitThue114
+import TangentPlane114
+import CubicCancellation
+import CubeDescentFamily
+import AnalyticCriterion
+import PrimeTwistDensity
+import PolynomialSectionFiber
+import SectionDegreeBound
+import PairSumFields
+import PolynomialTargetDegree
+import PairSumFibers
+import PairSumNorm
+import PairSumReciprocity
+import QuinticEliminant
+import PolynomialSectionNorm
+import QuadraticTraceDescent
+import SecantRepulsion
+import SecantDirections
+import SecantTwo
+import InertCoordinate
+import PolynomialLinearPair
+import PolynomialQuadraticNormalization
+import FixedSectionEliminants
+import CyclicTraceDescent
+import TwoCubeSeeds
+import SplitPrimeCancellation
+import SplitPrimeCorePrimes
+import SplitPrimeThreeDivision
+
+
+import TwoCubeIsogeny114
+import TwoCubeChord114
+import RichmondFiberDivision
+import SplitPrimeDouble
+import CubeRatioPoint
+import TangentResidueNine
+import CubicResidueLifts
+import FixedPrimeForm
+import PrimeFamilies114
+import CubicValueCRT
+import PrimeClasses114
+import CubicNormCounting
+import CubicNormPlane
+import BinaryCubicValues
+import BinaryCubicSurjectivity
+import GoodPrimeProgressions
+import CubicCharacter
+import FactorCertificate
+import SplitBadPrime114
+import AllPrimeClasses114
+import SecantHeightGap
+import PrimeCoordinates114
+import PrimitiveCubicValues
+import DenominatorClasses114
+import RamifiedCancellation
+import RamifiedPrimeCores
+import RichmondLocalCoverage
+import PrimitiveSecantDirection
+import FixedDirection114
+import ChordFibers
+import CubeFiberPencil
+import PairSumTwist
+import PolynomialJacobian
+import PrescribedSplice
+import RamifiedShift114
+import RamifiedSignReversal
+import RamifiedLocalShift
+import RichmondArithmetic
+import RichmondAtNine
+import SecantQuadrics114
+import SecantRatioFive114
+import ThreeAdicSpliceCertificate
+import ThreeAdicTargetTransfer
+
+import CubeFreeResidual
+import ThueApproximation
+import ResidualWindow
+import ResidualCertificates
+import ResidualSieve
+import ResidualCandidates114
+import CheckedResidualWindow
+import JoinedResidualSieve
+import RamifiedPell
+import RamifiedMixedSelector
+import RamifiedMixedPrimitive
+import UniformFiberData
+import UniformFiberBezout
+import UniformFiberProjection
+import UniformFiniteProjection
+import UniformExceptionalPairs
+import UniformTangentBase
+import PrescribedSpliceContent
+import UniformPrimeProgressions
+import TangentDirectionCRT
+import UniformCenterResidue
+import UniformLocalDirections
+import UniformLocalCenterCriterion
+import UniformCenterTransport
+import SpliceShape
+import UniformSpliceCenter
+
+import EisensteinResidual
+import EisensteinCube
+import InertResidualFactors
+import InertResidualDescent
+import InertResidual114
+import RamifiedResidualCofactors
+import ResidualSplitSupport
+import ResidualNormClasses
+import PureCubic425
+import TwoPrimeConcentration
+import ResidualNormCover
+import EvenSplitResidual
+import PureCubic425Bound
+import ResidualNormSieve
+import ResidualNormSmall
+import LocalResidual425
+import PolynomialSectionRigidity
+import UniformFirstPath
+import FirstPathCongruence
+import ThreeAdicEndpointRows
+import ThreeAdicEndpointTransfer
+import UniformGeometry
+import UniformCurve
+import UniformFirstSurface
+import UniformRichmondCurve
+import UniformEndpoints
+import UniformActualCurve
+import UniformRichmondValues
+import UniformRichmondSupport
+import UniformSeedData
+import UniformParameter
+import UniformRichmondShape
+import UniformScaleChoice
+import UniformScalePrimes
+import SpliceSupport
+import UniformSupportedCenter
+import UniformSeedCenter
+import UniformSeedNine
+import UniformSeedUnit
+import UniformAllTargets
+import UniformDenominatorMeaning
+import TangentFunctionDenominator
+import PolynomialCurveRigidity
+import RamifiedMixedSeven
+import RamifiedTotalSum
+import RamifiedMixedTargetClass
+import RamifiedMixedApproximation
+
+import ResidualPadic
+import IntegerFiberGrid
+import FirstPathGridData
+import FirstPathGridDegree
+import FirstPathGridLeaves
+import FirstPathGridChecks
+import UniformFirstBaseFree
+import UniformPrimeDenominatorTheorem
+import CompositeCubicValues
+import UniformReducedProgressions
+import SymmetricPellObstruction
+import SumPlaneComposition
+import Residual646Criterion
+import Residual646
+import UnboundedResidual114
+import ResidualOrderSupport
+import ResidualParitySupport
+import LocalResidual646
+import Residual646Family
+import Residual646LocalFamily
+import FixedThirdCancellation
+import FixedThirdFamily
+
+import AsymmetricPellTriple
+import FixedThirdApproximation37
+import FixedThirdElliptic
+import FixedThirdLocal37
+import FixedThirdReciprocity19
+import FixedThirdResidual37
+import QuadraticThird37
+import QuadraticThirdMonomial
+import QuadraticThirdTangent
+import RadialCyclicObstruction
+import RadialDeckObstruction
+import RadialPlaneComposition
+import SplitFlexCusp
+import SplitLatticeBothPrimes
+import SplitLatticeCenters
+import SplitLatticeHeight
+import SplitLatticeLiftedPrimes
+import SplitLatticeLocalSquare
+import SplitLatticeOrdinary
+import SplitLatticePrimeCofactor
+import SplitLatticePrimeDirections
+import SplitLatticeQuadratic
+import SplitLatticeQuartic
+import SplitLatticeThirtyOne
+import SymmetricPellThird
+import TwoPoleNormObstruction
+
+import CubicCoordinateChart
+import CubicThirdMonomial
+import CubicThirdSeven
+import FixedCoordinate457
+import FixedCoordinateLocal
+import FlexPrimeSecant
+import InverseTangentBitangents
+import PrimeCofactorTargets
+import MultiplePrimeCofactors
+import NonflexPrimeCofactors
+import NonflexTangentReduction
+import PrimeCofactorMultiplicityExample
+import RamifiedRulingDenominator
+import SymmetricPellThirdGeneral
+
+import Fixed260Groups
+import Fixed260Avoidance
+import OddCubicSeven
+import SharedDenominators114
+import PairwisePrimeCofactorCore
+import PairwisePrimeCofactorSeed
+import PairwisePrimeCofactors
+
+import CommonThirdNoncollinear
+import CriticalCubic37
+import CyclicRadialOrbits
+import DiagonalSeptupling
+import ParallelTangentCenters
+import SharedDenominatorUnitSeed
+import SharedDenominatorsUnit114
+import ThreeSharedDenominators114
+
+import Chart29Content
+import CommonRadicand
+import CofactorCollision
+import CubicFiveCountsCore
+import CubicFiveCountsA
+import CubicFiveCountsB
+import CubicFiveCounts
+import CubicFiveFactors
+import CubicFiveOrbit
+import CyclotomicCubicLocal
+import DistinctQuadratic114
+import PairClassNineteen
+import PairClassPrincipal
+import PairSumResolvent114
+import PureCubicCofactor
+import RamifiedCubic19
+import SecantCoefficientContent
+import SecantControlledPrimes
+
+import FourCenterDynamics
+import NineChordExample
+
+import PellCubicLift
+import PellPairSumTower
+import FlexPlaneDivisors
+import IntegralHalfPolar
+import FlexPlaneParity
+import SplitCubicSmall
+import UniformCommonSquare
+
+import CubicTangentDivisor
+import CubicTraceLine
+import DyadicSplitRuling
+import EqualSumTransfer
+import PolynomialDenominatorGluing
+import RationalPolynomialGluing
+import EqualSumApproximation
+import EqualSumTargets
+import FermatFace
+import NonzeroPairSource
+import OrdinaryTangentConic
+import PrimeTangentCancellation
+import RamifiedFourLines
+import RamifiedInputFamilies
+import RamifiedVerticalSeeds
+import RamifiedVertical
+import RamifiedVerticalLiftData
+import RamifiedVerticalLiftForms
+import RamifiedVerticalLiftNewton
+import ResolventMordell
+import TernaryNewtonFace
+import UniformFermatSlices
+import UniformNormSlices
+import UniformNormBezout
+
+import AffineTargetJacobian
+import AffineTargetSections
+import FlexTangentLevel
+import QuadraticNormSlices
+import RamifiedTransverse
+import RamifiedVerticalLift
+import RescaledSectionTargets
+import UniformPrimitiveNorm
+
+import PolynomialSectionScalars
+import PolynomialTargetSlope
+import QuadraticNormTraces
+import RamifiedTransverseLift
+import SectionProjectiveCharts
+import SquarefreeSliceDensity
+
+import PolynomialSectionCover
+import SectionDivisorCount
+
+import SectionOneChart
+
+import FixedTargetRationalGluing
+import ReducedSectionCertificate
+
+import SectionHomogeneousLevel
+import RationalSectionDensity
+
+import FixedTargetGcdDescent
+
+import PolynomialDenominatorSpectrum
+
+import PolynomialCurveIntegralTest
+
+import FinitePolynomialCover
+
+import FixedLevelPoleTest
+import FixedLevelCurveCertificate
+
+import CancellationCounts
+import PrimitiveCubeCounts
+import QuadraticAllTraces
+import RamifiedHalving
+import RamifiedTripling
+import RamifiedTriplingNorm
+import TernaryCancellationMass
+import SharpThreeCancellation
+import SmoothPrimeCancellation
+import SmoothPrimeCancellationMass
+import SplitPrimeCubicCosets
+import SplitPrimeMassBounds
+import ThreeAdicCubeDensity
+import TwoPolePellShells
+
+import SplitPrimeFourier
+import SplitPrimeSpectral
+import SplitPrimePairZero
+import SmoothPrimeCancellationBridge
+import SplitPrimeFourierCounts
+import SmoothPrimeCancellationSeven
+import SmoothPrimeCancellationThirteen
+import SharpSplitPrimeCancellation
+import SmoothPrimeCancellationPower
+
+import GeneralCancellationPowers
+
+/-! Audit the transitive dependencies of the partial results. -/
+open ThreeCubesResearch
+#print axioms exceptional_fixed_iff
+#print axioms fixed_coordinate_prime
+#print axioms exclude_prime_power
+#print axioms scaled_middle_sixth_power
+#print axioms Ryley.represents
+#print axioms Ryley.core_iff
+#print axioms Ryley.squarefree_core
+#print axioms DenominatorAvoidance.avoid
+#print axioms DenominatorAvoidance.avoid_except_three
+#print axioms SplitDenominators.arbitrarily_large
+#print axioms IntegralAtThree.criterion
+#print axioms FiniteDenominators.criterion
+#print axioms FiniteDenominators.polynomial_family
+#print axioms IntegralSecant.integral_of_small_leading
+#print axioms SecantsAtTwo.third_on_line
+#print axioms SecantsAtThree.third_on_line
+#print axioms RichmondIntegral.represents
+#print axioms RichmondIntegral.cubefree_iff
+#print axioms BinaryTangent.tangent
+#print axioms BinaryTangent.family
+#print axioms BinaryTangent.no_fixed_prime
+#print axioms BinaryTangent.irreducible
+#print axioms BinaryTangent.no_unit
+#print axioms TangentReduction.good_iff
+#print axioms FlexAvoidance.specialize
+#print axioms CurveSpecialization.avoid_pairs
+#print axioms CurveSpecialization.finite_projection
+#print axioms PolynomialFiberCheck.coprime_of_check
+#print axioms CheckedSectionFibers.finite_bad
+#print axioms FlexAvoidance.of_endpoints
+#print axioms SecantCenters.of_curves
+#print axioms NormalizedSections.finite_exceptional
+#print axioms NonflexCenters.criterion
+#print axioms TangentPencil.of_tangents
+#print axioms TangentLifts.away
+#print axioms SmallTangentDirections.choose
+#print axioms BinaryFamilies.of_admissible
+#print axioms DistinctCenters.exists_center
+#print axioms TangentAtInfinity.pencil_nonzero
+#print axioms PrimeDenominatorForms.of_admissible
+#print axioms PrimeDenominatorForms.prime_denominators
+#print axioms PrimeDenominatorClasses.in_class
+#print axioms PrimeDenominatorClasses.cancellation_criterion
+#print axioms LocalSolutions.finite_iff
+#print axioms LocalSolutions.padic_iff
+#print axioms LocalSolutions.local_114
+#print axioms RepeatedCoordinates.no_tangent_infinity_114
+#print axioms FareyThue.excludes
+#print axioms UnitThue114.represents
+#print axioms UnitThue114.large_parameter
+#print axioms UnitThue114.at_two
+#print axioms UnitThue114.at_three
+#print axioms UnitThue114.at_seven
+#print axioms TangentPlane114.divisor_bound
+#print axioms TangentPlane114.criterion
+#print axioms PrimeDenominatorForms.family_of_admissible
+#print axioms ProjectiveResultant.bound
+#print axioms CubicCancellation.bounded_family
+#print axioms CubicCancellation.prime_coordinates
+#print axioms CubicCancellation.coordinate_coprime
+#print axioms CubeDescentFamily.integral_parameter_iff
+#print axioms CubeDescentFamily.third_denominator
+#print axioms CubeDescentFamily.content_support
+#print axioms CubeDescentFamily.integral_line_of_coprime_denominators
+#print axioms CubeDescentFamily.cube_mod_content_factor
+#print axioms CubeDescentFamily.secant
+#print axioms AnalyticCriterion.block_lower
+#print axioms AnalyticCriterion.of_dyadic_saving
+#print axioms AnalyticCriterion.local_count_114
+#print axioms AnalyticCriterion.example_saving
+#print axioms PrimeTwistDensity.local_total
+#print axioms PrimeTwistDensity.local_imprimitive
+#print axioms PrimeTwistDensity.local_majority
+#print axioms PrimeTwistDensity.global_multiple
+#print axioms PrimeTwistDensity.of_twist_excess
+#print axioms PolynomialSectionFiber.fiber_identity
+#print axioms PolynomialSectionFiber.obstructed_fiber
+#print axioms PolynomialSectionFiber.slope
+#print axioms PolynomialSectionFiber.no_linear_sum
+#print axioms PolynomialSectionFiber.quadratic_root
+#print axioms SectionDegreeBound.section_bound
+#print axioms SectionDegreeBound.quadratic_candidates
+#print axioms PairSumFields.no_rational_cube
+#print axioms PairSumFields.divisor_degree
+#print axioms PairSumFields.pair_degree
+#print axioms PairSumFields.pair_field
+#print axioms PairSumFields.three_fields
+#print axioms PrimeDenominatorClasses.form_prime_in_class
+#print axioms CubicCancellation.prime_coordinates_in_class
+#print axioms PolynomialTargetDegree.pair_sum
+#print axioms PolynomialTargetDegree.maximum
+#print axioms PolynomialTargetDegree.small_degree
+#print axioms PairSumFibers.finite_mordell
+#print axioms PairSumFibers.lift_fiber_residue
+#print axioms PairSumFibers.signed_progression
+#print axioms PairSumFibers.signed_primes
+#print axioms PairSumNorm.principal_fibers
+#print axioms PairSumNorm.ternary_square_pencil
+#print axioms PairSumNorm.square_pencil
+#print axioms PairSumReciprocity.smooth_targets
+#print axioms PairSumReciprocity.all_values_off_one
+#print axioms PairSumReciprocity.lift_direction
+#print axioms QuinticEliminant.no_rational_root
+#print axioms SectionDegreeBound.quotient_coeff
+#print axioms SectionDegreeBound.quotient_of_normalized
+#print axioms PolynomialSectionNorm.divisor_cube
+#print axioms PolynomialSectionNorm.common_zero
+#print axioms QuadraticTraceDescent.secant_factorization
+#print axioms QuadraticTraceDescent.no_integer_quadratic_secant
+#print axioms SecantRepulsion.least_exists
+#print axioms SecantRepulsion.polar_difference
+#print axioms SecantRepulsion.third_point
+#print axioms SecantRepulsion.separated
+#print axioms SecantRepulsion.nonzero_difference
+#print axioms SecantRepulsion.common_factor_iff
+#print axioms SecantRepulsion.integral_criterion
+#print axioms SecantRepulsion.least_two_114
+#print axioms SecantDirections.matching_coordinates
+#print axioms SecantDirections.nonzero
+#print axioms SecantTwo.reverse_unit_or_four
+#print axioms SecantTwo.transverse
+#print axioms SecantTwo.integer_iff
+#print axioms SecantTwo.at_114
+#print axioms InertCoordinate.pair_divisible
+#print axioms InertCoordinate.height_or_integral
+#print axioms PolynomialLinearPair.no_linear_pair
+#print axioms PolynomialLinearPair.pair_degree_ne_one
+#print axioms PolynomialQuadraticNormalization.normalize
+#print axioms FixedSectionEliminants.no_twenty
+#print axioms FixedSectionEliminants.no_four
+#print axioms FixedSectionEliminants.no_seven
+#print axioms CyclicTraceDescent.resolvent
+#print axioms CyclicTraceDescent.integral_descent
+#print axioms CyclicTraceDescent.cube_ratio
+#print axioms CyclicTraceDescent.inverse_resolvent
+#print axioms CyclicTraceDescent.family
+#print axioms CyclicTraceDescent.rational_114
+#print axioms TwoCubeSeeds.denominator_at_three
+#print axioms TwoCubeSeeds.seed_114
+#print axioms SplitPrimeCancellation.seed_valid
+#print axioms SplitPrimeCancellation.tangent_valid
+#print axioms SplitPrimeCancellation.slopes_valid
+#print axioms SplitPrimeCancellation.denominator_order
+#print axioms SplitPrimeCancellation.cancel
+#print axioms SplitPrimeCancellation.same_difference_iff
+#print axioms SplitPrimeCancellation.distinct_slopes
+#print axioms SplitPrimeCancellation.forbidden_core_examples
+#print axioms SplitPrimeCancellation.eisenstein_factor
+#print axioms SplitPrimeCancellation.cancel_37
+#print axioms SplitPrimeCancellation.cancel_43
+#print axioms SplitPrimeCancellation.nonrational_flex_examples
+#print axioms SplitPrimeCorePrimes.prime_cores
+#print axioms SplitPrimeThreeDivision.chord_identity
+#print axioms SplitPrimeThreeDivision.on_curve
+#print axioms SplitPrimeThreeDivision.integral_third
+#print axioms TwoCubeIsogeny114.mordell_model
+#print axioms TwoCubeIsogeny114.image_on_curve
+#print axioms TwoCubeIsogeny114.image_of_seed
+#print axioms TwoCubeIsogeny114.primitive_product
+#print axioms TwoCubeIsogeny114.integral_x_odd
+#print axioms TwoCubeIsogeny114.no_rational_half
+#print axioms TwoCubeChord114.chord_forms
+#print axioms TwoCubeChord114.chord_range
+#print axioms TwoCubeChord114.no_small_integer
+#print axioms TwoCubeChord114.no_mixed_chord
+#print axioms RichmondFiberDivision.mordell_coordinates
+#print axioms RichmondFiberDivision.no_isogeny_preimage
+#print axioms RichmondFiberDivision.halving_ratio_iff
+#print axioms RichmondFiberDivision.hasHalf_iff
+#print axioms SplitPrimeDouble.oriented_norm
+#print axioms SplitPrimeDouble.doubling
+#print axioms SplitPrimeDouble.all_split_prime_cores
+#print axioms SplitPrimeThreeDivision.prime_of_three_division
+#print axioms CubeRatioPoint.homogeneous_identity
+#print axioms CubeRatioPoint.three_units
+#print axioms CubeRatioPoint.example_114
+#print axioms CubeRatioPoint.content_dvd_scale
+#print axioms TangentResidueNine.normalized_class
+#print axioms TangentResidueNine.complete
+#print axioms CubicResidueLifts.away_three
+#print axioms CubicResidueLifts.at_three
+#print axioms FixedPrimeForm.of_tangent
+#print axioms PrimeFamilies114.certified
+#print axioms CubicValueCRT.inert
+#print axioms CubicValueCRT.lift
+#print axioms CubicValueCRT.combine
+#print axioms CubicValueCRT.of_local
+#print axioms CubicValueCRT.in_progression
+#print axioms PrimeClasses114.exceptional_primes
+#print axioms PrimeClasses114.at_three_seven
+#print axioms Singer.three_colors
+#print axioms Singer.norm_on_plane
+#print axioms BinaryCubicValues.mordell_unit
+#print axioms BinaryCubicValues.linear_factor
+#print axioms BinaryCubicValues.of_projective_root
+#print axioms BinaryCubicValues.double_root
+#print axioms BinaryCubicValues.nonsingular_surjective
+#print axioms BinaryCubicValues.of_not_pure_cube
+#print axioms BinaryCubicValues.of_hessian
+#print axioms GoodPrimeProgressions.nonsingular
+#print axioms GoodPrimeProgressions.discriminant_ne_zero
+#print axioms GoodPrimeProgressions.away_from_finite
+#print axioms CubicCharacter.covers_of_tests
+#print axioms FactorCertificate.prime_of_certificate
+#print axioms SplitBadPrime114.covers_of_mem
+#print axioms SplitBadPrime114.mem_of_dvd_discriminant
+#print axioms AllPrimeClasses114.all_units
+#print axioms AllPrimeClasses114.prime_twists
+#print axioms SecantHeightGap.polar_identity
+#print axioms SecantHeightGap.separation
+#print axioms SecantHeightGap.near
+#print axioms PrimeCoordinates114.controlled
+#print axioms PrimeCoordinates114.prime_coordinates
+#print axioms PrimitiveCubicValues.unit_lift
+#print axioms PrimitiveCubicValues.lift_pair
+#print axioms PrimitiveCubicValues.large_primitive
+#print axioms DenominatorClasses114.in_every_progression
+#print axioms RamifiedCancellation.moving_third_iff
+#print axioms RamifiedCancellation.opposite_family
+#print axioms RamifiedCancellation.all_split_factors
+#print axioms RamifiedCancellation.line_content
+#print axioms RamifiedPrimeCores.matching
+#print axioms RamifiedPrimeCores.zero
+#print axioms RichmondLocalCoverage.every_prime_except_three
+#print axioms PrimitiveSecantDirection.denominator_product
+#print axioms PrimitiveSecantDirection.direction_equation
+#print axioms PrimitiveSecantDirection.secant_product
+#print axioms FixedDirection114.fixed_bound
+#print axioms FixedDirection114.sharp
+#print axioms FixedDirection114.fixed_index
+#print axioms ChordFibers.independent
+#print axioms ChordFibers.no_vertical
+#print axioms ChordFibers.finite_common_of_projection
+#print axioms CubeFiberPencil.thue_of_plane
+#print axioms CubeFiberPencil.point_of_thue
+#print axioms CubeFiberPencil.denominator_114
+#print axioms PairSumTwist.transfer
+#print axioms PairSumTwist.rational_iff
+#print axioms PairSumTwist.at_one
+#print axioms PairSumTwist.at_ten
+#print axioms PairSumTwist.local_family
+#print axioms PairSumTwist.mordell_one
+#print axioms PairSumTwist.mordell_ten
+#print axioms PolynomialJacobian.minors_vanish
+#print axioms PrescribedSplice.two_endpoints
+#print axioms RamifiedShift114.shift_quadric
+#print axioms RamifiedShift114.shift_mod_three
+#print axioms RamifiedShift114.boundary
+#print axioms RamifiedShift114.no_integral_at_neg394
+#print axioms RamifiedShift114.pair_mordell
+#print axioms RamifiedShift114.mordell_eight
+#print axioms RamifiedSignReversal.on_step
+#print axioms RamifiedSignReversal.stays_step
+#print axioms RamifiedSignReversal.witnesses
+#print axioms RamifiedSignReversal.family_witnesses
+#print axioms RamifiedSignReversal.divisor_criterion
+#print axioms RamifiedSignReversal.inert_bound
+#print axioms RamifiedSignReversal.failed_reversal
+#print axioms RamifiedSignReversal.unbounded_failed_inputs
+#print axioms RamifiedLocalShift.local_pair
+#print axioms RamifiedLocalShift.opposite_progression
+#print axioms RichmondArithmetic.norm_factor_fiber
+#print axioms RichmondArithmetic.zero_scale
+#print axioms RichmondArithmetic.zero_parameter
+#print axioms RichmondArithmetic.nonzero_reduction
+#print axioms RichmondArithmetic.at_nine
+#print axioms SecantQuadrics114.shear_form
+#print axioms SecantQuadrics114.shear_injective
+#print axioms SecantQuadrics114.no_line
+#print axioms SecantQuadrics114.ratio_denominator
+#print axioms SecantRatioFive114.no_ratio
+#print axioms SecantRatioFive114.no_projective_ratio
+#print axioms ThreeAdicSpliceCertificate.covers
+#print axioms ThreeAdicSpliceCertificate.example_prime
+#print axioms ThreeAdicTargetTransfer.classify
+#print axioms CubeFreeResidual.factor
+#print axioms CubeFreeResidual.residual
+#print axioms CubeFreeResidual.test_of_sum
+#print axioms CubeFreeResidual.exclude
+#print axioms CubeFreeResidual.excludes_list
+#print axioms ThueApproximation.close_to_root
+#print axioms ThueApproximation.no_large_solution
+#print axioms ResidualWindow.row_sound
+#print axioms ResidualCertificates.excludes
+#print axioms ResidualSieve.necessary
+#print axioms ResidualCandidates114.no_candidate
+#print axioms ResidualCandidates114.large_cofactor
+#print axioms CheckedResidualWindow.no_representation
+#print axioms JoinedResidualSieve.necessary
+#print axioms JoinedResidualSieve.cofactor_ge_83
+#print axioms JoinedResidualSieve.rational_cube_sum
+#print axioms RamifiedPell.witnesses
+#print axioms RamifiedMixedSelector.Effective.independent_inputs
+#print axioms RamifiedMixedPrimitive.parameters_coprime
+#print axioms RamifiedMixedPrimitive.independent_inputs
+#print axioms RamifiedMixedPrimitive.dense
+#print axioms UniformFiberBezout.coprime
+#print axioms UniformProjection.nonzero_resultant
+#print axioms UniformProjection.finite_projection
+#print axioms UniformProjection.finite_exceptional
+#print axioms TangentBaseLocus.degenerate
+#print axioms PrescribedSplice.exact_content
+#print axioms UniformPrimeProgressions.auxiliary_direction
+#print axioms UniformPrimeProgressions.reduced_primes
+#print axioms UniformPrimeProgressions.zero_target
+#print axioms UniformPrimeProgressions.of_center_residue
+#print axioms UniformPrimeProgressions.all_targets_of_local_centers
+#print axioms UniformPrimeProgressions.center_of_splice
+#print axioms EisensteinCube.conjugates_coprime
+#print axioms EisensteinCube.unit_cases
+#print axioms EisensteinCube.parametrized
+#print axioms InertResidualDescent.smaller
+#print axioms InertResidualDescent.smaller_of_concentration
+#print axioms InertResidual114.primitive
+#print axioms InertResidual114.no_three_units
+#print axioms InertResidual114.no_inert_prime_power
+#print axioms RamifiedResidualCofactors.residues
+#print axioms RamifiedResidualCofactors.prime_cofactor
+#print axioms ResidualSplitSupport.seven_together
+#print axioms ResidualSplitSupport.seven_at_114
+#print axioms TwoPrimeConcentration.concentrates
+#print axioms EvenSplitResidual.not362or398
+#print axioms EvenSplitResidual.cofactor_ge_425
+#print axioms PureCubic425.scale
+#print axioms PureCubic425.box
+#print axioms PureCubic425Bound.no_even_norm
+#print axioms PureCubic425Bound.binomial
+#print axioms PureCubic425Bound.cofactor_ge_457
+#print axioms LocalResidual425.local_global
+#print axioms ResidualNormClasses.primitive_class
+#print axioms ResidualNormSieve.necessary
+#print axioms ResidualNormSmall.cofactor
+#print axioms PolynomialSectionRigidity.normalized_minors
+#print axioms PolynomialSectionRigidity.quartic_contact
+#print axioms ThreeAdicEndpointTransfer.select
+#print axioms UniformAssembly.primes
+#print axioms UniformPrimeProgressions.all_targets_of_base
+#print axioms UniformPrimeProgressions.rational_denominator
+#print axioms UniformPrimeProgressions.admissible_of_large_prime
+#print axioms TangentFunctionDenominator.persists
+#print axioms TangentFunctionDenominator.clearing
+#print axioms RamifiedMixedSelector.prescribed_pair
+#print axioms RamifiedMixedSelector.recover_parameter
+#print axioms RamifiedMixedSelector.unit_mod_six
+#print axioms RamifiedMixedSelector.turn_norm
+#print axioms RamifiedMixedSelector.vertical
+#print axioms RamifiedMixedSelector.independent_layers
+#print axioms RamifiedMixedSelector.numerical_witness
+#print axioms RamifiedMixedSelector.Effective.first_correct
+#print axioms RamifiedMixedSelector.Effective.recover
+#print axioms RamifiedMixedSelector.Effective.output
+#print axioms RamifiedMixedSelector.Effective.numerical_witness
+#print axioms RamifiedMixedSelector.Effective.zero_of_unbounded_integral_roots
+#print axioms RamifiedMixedSelector.Effective.dense
+#print axioms RamifiedMixedPrimitive.first_iff
+#print axioms RamifiedMixedPrimitive.second_iff
+#print axioms RamifiedMixedPrimitive.parameterized
+#print axioms RamifiedMixedPrimitive.old_pair_coprime
+#print axioms RamifiedMixedPrimitive.unbounded_w
+#print axioms RamifiedMixedPrimitive.numerical_witness
+#print axioms RamifiedMixedPrimitive.boost_invariant
+#print axioms RamifiedMixedPrimitive.unbounded_u
+#print axioms RamifiedMixedPrimitive.unbounded_d
+#print axioms RamifiedMixedSeven.exclude_two
+#print axioms RamifiedMixedSeven.exclude_five
+#print axioms RamifiedMixedSeven.alternate_two
+#print axioms RamifiedMixedSeven.secondary_iff
+#print axioms RamifiedMixedSeven.local_alternate
+#print axioms RamifiedMixedSeven.numerical_witness
+#print axioms RamifiedTotalSum.factor_iff
+#print axioms RamifiedTotalSum.tate_iff
+#print axioms RamifiedTotalSum.invariants
+#print axioms RamifiedTotalSum.mixed_totals
+#print axioms RamifiedTotalSum.section_numbers
+#print axioms RamifiedMixedTargetClass.first_properties
+#print axioms RamifiedMixedTargetClass.orbit_properties
+#print axioms RamifiedMixedTargetClass.seven
+#print axioms RamifiedMixedTargetClass.vertical
+#print axioms RamifiedMixedTargetClass.independent
+#print axioms RamifiedMixedTargetClass.numerical_witness
+#print axioms PolynomialCurveRigidity.dependent_tangent
+#print axioms RamifiedMixedApproximation.seed
+#print axioms RamifiedMixedApproximation.step24
+#print axioms RamifiedMixedApproximation.orbit_invariants
+#print axioms RamifiedMixedApproximation.output
+#print axioms RamifiedMixedApproximation.bits_norm
+#print axioms RamifiedMixedApproximation.bits_cast
+#print axioms RamifiedMixedApproximation.unit_output
+#print axioms RamifiedMixedApproximation.approximation32
+#print axioms RamifiedMixedApproximation.odd_targets
+#print axioms ResidualPadic.regular
+#print axioms ResidualPadic.lift
+#print axioms LocalResidual646.local_global
+#print axioms Residual646Criterion.cyclic
+#print axioms Residual646Criterion.residue_transfer
+#print axioms Residual646Criterion.binomial
+#print axioms Residual646.binomial
+#print axioms Residual646Family.translated_binomial
+#print axioms Residual646Family.example_binomial
+#print axioms Residual646LocalFamily.joined_local_global
+#print axioms UnboundedResidual114.greater_than_1000
+#print axioms UnboundedResidual114.each_coordinate
+#print axioms ResidualNormClasses.ramified
+#print axioms ResidualNormSieve.at_two
+#print axioms ResidualOrderSupport.split_factor
+#print axioms ResidualParitySupport.odd_scale
+#print axioms ResidualParitySupport.odd_cofactor
+#print axioms ResidualParitySupport.seven_mixed
+#print axioms ResidualParitySupport.seven_at_114
+#print axioms UniformProjection.first_base_free
+#print axioms UniformPrimeProgressions.all_targets
+#print axioms UniformPrimeProgressions.all_progressions_iff_admissible
+#print axioms UniformPrimeProgressions.among_rational_points
+#print axioms UniformPrimeProgressions.prime_denominators_114
+#print axioms UniformPrimeProgressions.finite_avoidance
+#print axioms UniformPrimeProgressions.finite_primes_114
+#print axioms CompositeCubicValues.values
+#print axioms UniformPrimeProgressions.reduced_all_targets
+#print axioms UniformPrimeProgressions.reduced_114
+#print axioms UniformPrimeProgressions.rational_of_reduced
+#print axioms UniformPrimeProgressions.reduced_rational_all_targets
+#print axioms UniformPrimeProgressions.reduced_progressions_iff
+#print axioms SymmetricPellObstruction.quadratic_anisotropic
+#print axioms SumPlaneComposition.quotient_equation
+#print axioms SumPlaneComposition.quotient_denominator
+#print axioms SumPlaneComposition.two_three_witnesses
+#print axioms FixedThirdCancellation.same_third_iff
+#print axioms FixedThirdCancellation.sixth_power
+#print axioms FixedThirdCancellation.mod_nine
+#print axioms FixedThirdFamily.parameters
+#print axioms FixedThirdFamily.pair_identity
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.triple_eliminant
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.line_coordinates
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.admissible_disks7
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.diagonal_mordell
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.conic_move
+#print axioms ThreeCubesResearch.AsymmetricPellTriple.conic_cubes
+#print axioms ThreeCubesResearch.FixedThirdApproximation37.every_modulus
+#print axioms ThreeCubesResearch.FixedThirdElliptic.norm_factors
+#print axioms ThreeCubesResearch.FixedThirdElliptic.genus_two
+#print axioms ThreeCubesResearch.FixedThirdElliptic.quotient
+#print axioms ThreeCubesResearch.FixedThirdElliptic.j_identity
+#print axioms ThreeCubesResearch.FixedThirdElliptic.cyclotomic_prime
+#print axioms ThreeCubesResearch.FixedThirdElliptic.j_not_integer
+#print axioms ThreeCubesResearch.FixedThirdLocal37.identity
+#print axioms ThreeCubesResearch.FixedThirdLocal37.primitive
+#print axioms ThreeCubesResearch.FixedThirdLocal37.padic
+#print axioms ThreeCubesResearch.FixedThirdReciprocity19.obstruction
+#print axioms ThreeCubesResearch.FixedThirdReciprocity19.ninth_difference
+#print axioms ThreeCubesResearch.FixedThirdReciprocity19.no_odd_sum
+#print axioms ThreeCubesResearch.FixedThirdResidual37.represents
+#print axioms ThreeCubesResearch.FixedThirdResidual37.empty_at_nine
+#print axioms ThreeCubesResearch.FixedThirdResidual37.no_integer_cover
+#print axioms ThreeCubesResearch.QuadraticThird37.coeff_formula
+#print axioms ThreeCubesResearch.QuadraticThird37.cartier_no_eigenvalue
+#print axioms ThreeCubesResearch.QuadraticThird37.noncube
+#print axioms ThreeCubesResearch.QuadraticThird37.node
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.elliptic_first
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.elliptic_second
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.elliptic_third
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.base
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.differentials
+#print axioms ThreeCubesResearch.QuadraticThirdMonomial.twice_cube
+#print axioms ThreeCubesResearch.QuadraticThirdTangent.tangent_identity
+#print axioms ThreeCubesResearch.QuadraticThirdTangent.independent
+#print axioms ThreeCubesResearch.QuadraticThirdTangent.descent_norm
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.odd_normal
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.flex_disc
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.flex_hessian
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.flex_odd_residue
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.flex_even_residue
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.doubling_residue
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.lifted_hessian_odd
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.three_boundary
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.three_span
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.three_ordinate
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.inverse_tangent_rows
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.generator_lifts_up_to_sign
+#print axioms ThreeCubesResearch.RadialCyclicObstruction.squarefree_three_control
+#print axioms ThreeCubesResearch.RadialDeckObstruction.at_two
+#print axioms ThreeCubesResearch.RadialDeckObstruction.at_three
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.quotient_equation
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.restrict_eval
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.restrict_disc
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.square_dvd_of_bad_hessian
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.integral_lift_divides_disc
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.exact_denominator
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.twenty_chord
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.no_radial_244
+#print axioms ThreeCubesResearch.RadialPlaneComposition.Form.radial_244_witnesses
+#print axioms ThreeCubesResearch.SplitFlexCusp.square_gap
+#print axioms ThreeCubesResearch.SplitFlexCusp.lower_bound
+#print axioms ThreeCubesResearch.SplitFlexCusp.cubic_value
+#print axioms ThreeCubesResearch.SplitFlexCusp.quadratic_value
+#print axioms ThreeCubesResearch.SplitFlexCusp.cyclic
+#print axioms ThreeCubesResearch.SplitFlexCusp.incompatible
+#print axioms ThreeCubesResearch.SplitFlexCusp.no_constant
+#print axioms ThreeCubesResearch.SplitLatticeBothPrimes.reverse_polar_bound
+#print axioms ThreeCubesResearch.SplitLatticeBothPrimes.both
+#print axioms ThreeCubesResearch.SplitLatticeCenters.leading
+#print axioms ThreeCubesResearch.SplitLatticeCenters.coprime_center
+#print axioms ThreeCubesResearch.SplitLatticeCenters.reduced_center
+#print axioms ThreeCubesResearch.SplitLatticeCenters.no_monic_mod_nine
+#print axioms ThreeCubesResearch.SplitLatticeHeight.transverse
+#print axioms ThreeCubesResearch.SplitLatticeHeight.parameter_bound
+#print axioms ThreeCubesResearch.SplitLatticeHeight.total_bound
+#print axioms ThreeCubesResearch.SplitLatticeHeight.polar_bound
+#print axioms ThreeCubesResearch.SplitLatticeHeight.height_bound
+#print axioms ThreeCubesResearch.SplitLatticeLiftedPrimes.lifted
+#print axioms ThreeCubesResearch.SplitLatticeLocalSquare.identity
+#print axioms ThreeCubesResearch.SplitLatticeLocalSquare.mod_denominator
+#print axioms ThreeCubesResearch.SplitLatticeLocalSquare.regular_ratio
+#print axioms ThreeCubesResearch.SplitLatticeLocalSquare.choose_residue
+#print axioms ThreeCubesResearch.SplitLatticeLocalSquare.square_lift
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.direction_prime
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.intersections
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.source
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.two_outputs
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.distinct_outputs
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.different_sums
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.ordinary
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.core_value
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.core_forbidden
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.primitive
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.prime_cancellation
+#print axioms ThreeCubesResearch.SplitLatticeOrdinary.seed
+#print axioms ThreeCubesResearch.SplitLatticePrimeCofactor.root_of_prime_leading
+#print axioms ThreeCubesResearch.SplitLatticePrimeCofactor.integer_parameter
+#print axioms ThreeCubesResearch.SplitLatticePrimeCofactor.line_iff
+#print axioms ThreeCubesResearch.SplitLatticePrimeCofactor.cancellation
+#print axioms ThreeCubesResearch.SplitLatticePrimeCofactor.cancel_from_residues
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.cubic
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.irreducible
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.form_data
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.prime_directions
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.good_planes
+#print axioms ThreeCubesResearch.SplitLatticePrimeDirections.distinct_planes
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.factor
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.monic_root_iff
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.monic_descent
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.repeated_denominator
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.repeated_descent
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.polar_discriminant
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.polar_square_descent
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.monic_line_iff
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.polar_tangent_descent
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.center_square_divisor
+#print axioms ThreeCubesResearch.SplitLatticeQuadratic.cancel_from_residues
+#print axioms ThreeCubesResearch.SplitLatticeQuartic.increment
+#print axioms ThreeCubesResearch.SplitLatticeQuartic.nonsingular
+#print axioms ThreeCubesResearch.SplitLatticeQuartic.rational_target
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.primes
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.intersections
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.point
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.core_value
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.core_forbidden
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.ordinary
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.primitive
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.prime_cancellation
+#print axioms ThreeCubesResearch.SplitLatticeThirtyOne.seed
+#print axioms ThreeCubesResearch.SymmetricPellThird.identity
+#print axioms ThreeCubesResearch.SymmetricPellThird.nonsquare
+#print axioms ThreeCubesResearch.SymmetricPellThird.unbounded_units
+#print axioms ThreeCubesResearch.SymmetricPellThird.integral_divisor
+#print axioms ThreeCubesResearch.SymmetricPellThird.unbounded_thirds
+#print axioms ThreeCubesResearch.SymmetricPellThird.denominator_five
+#print axioms ThreeCubesResearch.SymmetricPellThird.denominator_thirty_one
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.conjugate_z_product
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.conjugate_xy_product
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.integral_slope_at_two
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.split_slope_at_nineteen
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.integral_numerator_at_nineteen
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.viable_slope_at_nineteen
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.small_slope_at_nineteen
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.small_slope_wild_units
+#print axioms ThreeCubesResearch.TwoPoleNormObstruction.common_affine_base
+
+#print axioms CubicCoordinateChart.minimal_at
+#print axioms CubicCoordinateChart.recover_at
+#print axioms CubicCoordinateChart.chart_at
+#print axioms CubicCoordinateChart.factor_at_zero
+#print axioms CubicCoordinateChart.residual_at_root
+#print axioms CubicCoordinateChart.residual_norm
+#print axioms CubicCoordinateChart.rational_two_cubes
+#print axioms CubicThirdMonomial.quotients
+#print axioms CubicThirdMonomial.reciprocal
+#print axioms CubicThirdMonomial.norm_cubic
+#print axioms CubicThirdMonomial.rotations
+#print axioms CubicThirdMonomial.normalized
+#print axioms CubicThirdMonomial.parameter
+#print axioms CubicThirdMonomial.elliptic
+#print axioms CubicThirdMonomial.classical_families
+#print axioms CubicThirdMonomial.split_degree_three_target
+#print axioms CubicThirdMonomial.split_degree_three_map
+#print axioms CubicThirdSeven.cartier_inverse
+#print axioms FixedCoordinate457.quotient
+#print axioms FixedCoordinate457.seed
+#print axioms FixedCoordinate457.cyclic_unit_denominator
+#print axioms FixedCoordinate457.local_generator
+#print axioms FixedCoordinate457.mod_23
+#print axioms FixedCoordinate457.mod_2
+#print axioms FixedCoordinate457.mod_3
+#print axioms FixedCoordinateLocal.local_pair
+#print axioms FixedCoordinateLocal.choose_nine
+#print axioms FixedCoordinateLocal.choose_seven
+#print axioms FixedCoordinateLocal.progression
+#print axioms FlexPrimeSecant.nonzero_polar
+#print axioms FlexPrimeSecant.all_flex_seven
+#print axioms FlexPrimeSecant.all_flex_thirteen
+#print axioms FlexPrimeSecant.noncube_seven
+#print axioms FlexPrimeSecant.noncube_thirteen
+#print axioms FlexPrimeSecant.polar_114_seven
+#print axioms FlexPrimeSecant.polar_114_thirteen
+#print axioms InverseTangentBitangents.branch_square
+#print axioms InverseTangentBitangents.branch_square_other
+#print axioms InverseTangentBitangents.fiber_betas
+#print axioms InverseTangentBitangents.fiber_etas
+#print axioms InverseTangentBitangents.mixed_plane
+#print axioms InverseTangentBitangents.direction_of_inverse
+#print axioms InverseTangentBitangents.dyadic_direction
+#print axioms InverseTangentBitangents.dyadic_linear_coefficient
+#print axioms PrimeCofactorTargets.cofactor_identity
+#print axioms PrimeCofactorTargets.cofactor_irred
+#print axioms PrimeCofactorTargets.positive_prime_cofactors
+#print axioms PrimeCofactorTargets.squarefree_114_prime_cofactors
+#print axioms PrimeCofactorTargets.cancellation_example
+#print axioms MultiplePrimeCofactors.transfer
+#print axioms MultiplePrimeCofactors.sum_identifies_pair
+#print axioms NonflexPrimeCofactors.all_progressions
+#print axioms NonflexTangentReduction.tangent_nonflex
+#print axioms NonflexTangentReduction.noncube_nineteen
+#print axioms NonflexTangentReduction.tangent_at_nineteen
+#print axioms NonflexTangentReduction.point_114
+#print axioms PrimeCofactorMultiplicityExample.common_third
+#print axioms PrimeCofactorMultiplicityExample.inequivalent
+#print axioms PrimeCofactorMultiplicityExample.prime_specialization
+#print axioms PrimeCofactorMultiplicityExample.small_example
+#print axioms PrimeCofactorMultiplicityExample.four_prime_specialization
+#print axioms PrimeCofactorMultiplicityExample.unbounded
+#print axioms RamifiedRulingDenominator.square_dvd_denominator
+#print axioms RamifiedRulingDenominator.example_nonflex
+#print axioms SymmetricPellThirdGeneral.identity
+#print axioms SymmetricPellThirdGeneral.third_congruence
+#print axioms SymmetricPellThirdGeneral.criterion
+#print axioms SymmetricPellThirdGeneral.large_units
+#print axioms SymmetricPellThirdGeneral.unbounded_thirds
+#print axioms SymmetricPellThirdGeneral.example_5709
+#print axioms Fixed260Groups.avoid
+#print axioms Fixed260Avoidance.avoid
+#print axioms Fixed260Avoidance.no_integral
+#print axioms OddCubicSeven.cartier_inverse
+#print axioms SharedDenominators114.unbounded
+#print axioms PairwisePrimeCofactorCore.identity
+#print axioms PairwisePrimeCofactorCore.from_seed
+#print axioms PairwisePrimeCofactorSeed.positive_seed
+#print axioms PairwisePrimeCofactors.all_progressions
+#print axioms PairwisePrimeCofactors.example_4561
+#print axioms CommonThirdNoncollinear.no_three_on_line
+#print axioms CriticalCubic37.cartier_inverse
+#print axioms CyclicRadialOrbits.invariant
+#print axioms CyclicRadialOrbits.order_three
+#print axioms CyclicRadialOrbits.lattice_polynomial
+#print axioms CyclicRadialOrbits.index_sq
+#print axioms CyclicRadialOrbits.index_sq_at_three
+#print axioms CyclicRadialOrbits.parity
+#print axioms CyclicRadialOrbits.control
+#print axioms CyclicRadialOrbits.norm_matrix
+#print axioms CyclicRadialOrbits.norm_index_square
+#print axioms CyclicRadialOrbits.cyclic_row_det
+#print axioms CyclicRadialOrbits.three_orbit
+#print axioms CyclicRadialOrbits.long_orbit
+#print axioms CyclicRadialOrbits.prime_orbits
+#print axioms DiagonalSeptupling.factor_right_zero
+#print axioms DiagonalSeptupling.factor_left_zero
+#print axioms DiagonalSeptupling.cast_factor
+#print axioms DiagonalSeptupling.identity
+#print axioms DiagonalSeptupling.maps_cubic
+#print axioms DiagonalSeptupling.boundary
+#print axioms ParallelTangentCenters.equal_center
+#print axioms ParallelTangentCenters.from_tangent_points
+#print axioms SharedDenominatorUnitSeed.seed_on
+#print axioms SharedDenominatorUnitSeed.seed_units
+#print axioms SharedDenominatorsUnit114.unbounded
+#print axioms ThreeSharedDenominators114.unbounded
+#print axioms SharedDenominators114.primitive_part
+#print axioms SharedDenominators114.prime_example
+#print axioms OddCubicSeven.affine_counts
+#print axioms Chart29Content.bound
+#print axioms Chart29Content.surface
+#print axioms CommonRadicand.coordinate_power
+#print axioms CommonRadicand.divisor_times_pair_gcd
+#print axioms CommonRadicand.primitive_common_divisor
+#print axioms CommonRadicand.common_divisor
+#print axioms CofactorCollision.normalized_roots
+#print axioms CofactorCollision.private_prime
+#print axioms CofactorCollision.at_151
+#print axioms CubicFiveCounts.count2
+#print axioms CubicFiveCounts.count4
+#print axioms CubicFiveCounts.group6_41
+#print axioms CubicFiveCounts.group6_82
+#print axioms CubicFiveCounts.count6
+#print axioms CubicFiveFactors.mixed
+#print axioms CubicFiveFactors.monomial
+#print axioms CubicFiveCounts.primitive2
+#print axioms CubicFiveCounts.primitive4
+#print axioms CubicFiveCounts.primitive6
+#print axioms CubicFiveCounts.weights_at_zero
+#print axioms CyclotomicCubicLocal.unit_valuation_cases
+#print axioms CyclotomicCubicLocal.critical_discriminant
+#print axioms CyclotomicCubicLocal.no_truncated_root
+#print axioms DistinctQuadratic114.square_values
+#print axioms DistinctQuadratic114.nonsquare
+#print axioms DistinctQuadratic114.different_classes
+#print axioms PairClassNineteen.normalized_roots
+#print axioms PairClassNineteen.normalized_exists
+#print axioms PairClassNineteen.frobenius_sign
+#print axioms PairClassNineteen.sign_zero
+#print axioms PairClassNineteen.sign_rotate
+#print axioms PairClassNineteen.sign_eisenstein
+#print axioms PairClassNineteen.normalize
+#print axioms PairClassNineteen.at_nineteen
+#print axioms PairClassPrincipal.norm_shift
+#print axioms PairClassPrincipal.norm_eight
+#print axioms PairClassPrincipal.split_cubic
+#print axioms PairClassPrincipal.split_discriminant
+#print axioms PairClassPrincipal.pell_conic
+#print axioms PairClassPrincipal.tangent_section
+#print axioms PairClassPrincipal.bad_prime_resultant
+#print axioms PairSumResolvent114.quadratic_norm
+#print axioms PairSumResolvent114.discriminant
+#print axioms PairSumResolvent114.one_pair
+#print axioms PairSumResolvent114.no_root
+#print axioms PairSumResolvent114.irreducible_rat
+#print axioms PureCubicCofactor.cube_coordinates
+#print axioms PureCubicCofactor.cofactor_primary
+#print axioms PureCubicCofactor.cofactor_dual
+#print axioms PureCubicCofactor.primary_residues
+#print axioms PureCubicCofactor.dual_residues
+#print axioms RamifiedCubic19.noncube_two
+#print axioms RamifiedCubic19.midpoint
+#print axioms RamifiedCubic19.simple_invariant
+#print axioms RamifiedCubic19.double_invariant
+#print axioms RamifiedCubic19.triple_invariant
+#print axioms RamifiedCubic19.point_counts
+#print axioms RamifiedCubic19.trace_extensions
+#print axioms SecantCoefficientContent.coefficients
+#print axioms SecantCoefficientContent.content_dvd
+#print axioms SecantControlledPrimes.eval_sextic
+#print axioms SecantControlledPrimes.chord_denominator
+#print axioms SecantControlledPrimes.simple_poles
+#print axioms SecantControlledPrimes.exact_local
+#print axioms CyclicRadialOrbits.stable_discriminant
+#print axioms CyclicRadialOrbits.stable_residual_cube
+#print axioms FourCenterDynamics.GH
+#print axioms FourCenterDynamics.HG
+#print axioms FourCenterDynamics.JG
+#print axioms FourCenterDynamics.JH
+#print axioms FourCenterDynamics.norms
+#print axioms FourCenterDynamics.strip
+#print axioms FourCenterDynamics.quarter_bound
+#print axioms NineChordExample.endpoints
+#print axioms NineChordExample.valid_points
+#print axioms NineChordExample.trajectory
+#print axioms PairClassPrincipal.tangent_resultant
+#print axioms PairClassPrincipal.compact_pell_seed
+#print axioms PairClassPrincipal.compact_cube_residue
+#print axioms PairClassPrincipal.fiber_205_rational_point
+#print axioms PairClassPrincipal.fiber_205_auxiliary
+#print axioms PellCubicLift.square_identity
+#print axioms PellCubicLift.three_division
+#print axioms PellCubicLift.integral_parameter
+#print axioms PellCubicLift.pole_divisor
+#print axioms PellPairSumTower.no_complement_six
+#print axioms PellPairSumTower.orbit_card_six
+#print axioms FlexPlaneDivisors.divisor
+#print axioms FlexPlaneDivisors.square_iff
+#print axioms FlexPlaneDivisors.fiber_iff
+#print axioms IntegralHalfPolar.polar_eight
+#print axioms IntegralHalfPolar.half_point
+#print axioms FlexPlaneParity.signature
+#print axioms FlexPlaneParity.odd_step
+#print axioms FlexPlaneParity.even_step
+#print axioms SplitCubicSmall.seven
+#print axioms SplitCubicSmall.thirteen
+#print axioms UniformCommonSquare.square_pair_bound
+#print axioms UniformCommonSquare.square_coefficient
+#print axioms UniformCommonSquare.coordinate_bound
+#print axioms DistinctQuadratic114.coefficient_cases
+#print axioms CubicTangentDivisor.endpoint_divisor
+#print axioms CubicTangentDivisor.cubic_discriminant
+#print axioms CubicTangentDivisor.integral_endpoint
+#print axioms CubicTangentDivisor.ordinary_boundary
+#print axioms CubicTraceLine.affine_sum
+#print axioms CubicTraceLine.two_factors
+#print axioms CubicTraceLine.mixed_generator
+#print axioms CubicTraceLine.mixed_discriminant
+#print axioms CubicTraceLine.sum_at_collisions
+#print axioms CubicTraceLine.square_generator
+#print axioms CubicTraceLine.varying_generator
+#print axioms CubicTraceLine.varying_discriminant
+#print axioms DyadicSplitRuling.split_identity
+#print axioms DyadicSplitRuling.sums
+#print axioms DyadicSplitRuling.prime_partners
+#print axioms DyadicSplitRuling.explicit_partners
+#print axioms EqualSumTransfer.product_identity
+#print axioms EqualSumTransfer.discriminant
+#print axioms EqualSumTransfer.transfer
+#print axioms EqualSumTransfer.interpolate
+#print axioms EqualSumTransfer.chart_equations
+#print axioms EqualSumTransfer.chart_map
+#print axioms EqualSumTransfer.odd_parameters
+#print axioms EqualSumTransfer.odd_lift
+#print axioms PolynomialDenominatorGluing.common_parameter
+#print axioms PolynomialDenominatorGluing.two_endpoints
+#print axioms PolynomialDenominatorGluing.three_cubes
+#print axioms PolynomialDenominatorGluing.endpoint_patch
+#print axioms RationalPolynomialGluing.clear_vector
+#print axioms RationalPolynomialGluing.patch
+#print axioms EqualSumApproximation.cyclic
+#print axioms EqualSumApproximation.mixed
+#print axioms EqualSumApproximation.all_moduli
+#print axioms EqualSumTargets.target_progression
+#print axioms EqualSumTargets.fresh_prime
+#print axioms FermatFace.common_direction
+#print axioms FermatFace.coefficient_minors
+#print axioms FermatFace.exceptional_root
+#print axioms NonzeroPairSource.vertical_identity
+#print axioms NonzeroPairSource.residue_cancellation
+#print axioms NonzeroPairSource.graph_chord
+#print axioms NonzeroPairSource.checked_point
+#print axioms NonzeroPairSource.reduced_point
+#print axioms NonzeroPairSource.bounded_coprime
+#print axioms NonzeroPairSource.first_factor
+#print axioms NonzeroPairSource.avoids_primes
+#print axioms OrdinaryTangentConic.parameterization
+#print axioms OrdinaryTangentConic.minor_identity
+#print axioms OrdinaryTangentConic.source_vanishes
+#print axioms OrdinaryTangentConic.exceptional_prime
+#print axioms OrdinaryTangentConic.flex_residue
+#print axioms OrdinaryTangentConic.flex_expansion
+#print axioms OrdinaryTangentConic.squarefree_transfer
+#print axioms PrimeTangentCancellation.neighbor_identities
+#print axioms PrimeTangentCancellation.reflection
+#print axioms PrimeTangentCancellation.scalar_congruence
+#print axioms PrimeTangentCancellation.cancel
+#print axioms PrimeTangentCancellation.ramified_polar
+#print axioms RamifiedFourLines.direction_divisible
+#print axioms RamifiedInputFamilies.tangent_identity
+#print axioms RamifiedInputFamilies.tangent_pair_sum
+#print axioms RamifiedInputFamilies.changing_third
+#print axioms RamifiedInputFamilies.affine_coefficients
+#print axioms RamifiedInputFamilies.affine_residues
+#print axioms RamifiedVertical.hasSeed
+#print axioms RamifiedVertical.large_four
+#print axioms RamifiedVertical.unlimited
+#print axioms RamifiedVertical.fixed_input_pair
+#print axioms RamifiedVerticalLift.relations
+#print axioms RamifiedVerticalLift.four_identity
+#print axioms RamifiedVerticalLift.level_difference
+#print axioms RamifiedVerticalLift.quintic
+#print axioms RamifiedVerticalLift.difference
+#print axioms RamifiedVerticalLift.sign_exists
+#print axioms RamifiedVerticalLift.integral
+#print axioms RamifiedVerticalLift.representation
+#print axioms RamifiedVerticalLift.function_slope
+#print axioms RamifiedVerticalLift.lift
+#print axioms RamifiedVerticalLift.slope_unit
+#print axioms ResolventMordell.twist_point
+#print axioms ResolventMordell.two_cubes
+#print axioms ResolventMordell.no_two
+#print axioms ResolventMordell.no_three
+#print axioms TernaryNewtonFace.primitive_face
+#print axioms TernaryNewtonFace.monomial_product
+#print axioms UniformFermatSlices.all_targets
+#print axioms UniformNormSlices.norm_identity
+#print axioms UniformNormSlices.divisible_three
+#print axioms UniformNormSlices.explicit_norm
+#print axioms UniformNormSlices.residue_nine
+#print axioms UniformNormSlices.bezout
+#print axioms UniformNormSlices.common_divisor
+#print axioms UniformNormSlices.small_units
+#print axioms AffineTargetJacobian.quartic_identity
+#print axioms AffineTargetJacobian.weierstrass_identity
+#print axioms AffineTargetJacobian.recover_parameters
+#print axioms AffineTargetJacobian.recover_weierstrass
+#print axioms AffineTargetJacobian.recover_source
+#print axioms AffineTargetJacobian.forward
+#print axioms AffineTargetJacobian.inverse
+#print axioms AffineTargetJacobian.recover_source_parameters
+#print axioms AffineTargetJacobian.inverse_forward
+#print axioms AffineTargetJacobian.forward_inverse
+#print axioms AffineTargetSections.minus_curve
+#print axioms AffineTargetSections.plus_curve
+#print axioms AffineTargetSections.classify
+#print axioms AffineTargetSections.integral_line
+#print axioms AffineTargetSections.richmond
+#print axioms AffineTargetSections.numerator_test
+#print axioms AffineTargetSections.good_prime
+#print axioms AffineTargetSections.squarefree_core
+#print axioms FlexTangentLevel.level
+#print axioms FlexTangentLevel.chord_level
+#print axioms FlexTangentLevel.seven
+#print axioms FlexTangentLevel.thirteen
+#print axioms QuadraticNormSlices.norm_identity
+#print axioms QuadraticNormSlices.inherits_three
+#print axioms QuadraticNormSlices.preserves_seven
+#print axioms QuadraticNormSlices.roots
+#print axioms RamifiedTransverse.norm
+#print axioms RamifiedTransverse.constructs
+#print axioms RamifiedTransverse.curve
+#print axioms RamifiedTransverse.prescribed_pair_and_third
+#print axioms RamifiedVerticalLift.prescribed
+#print axioms RamifiedVerticalLift.prescribed_unbounded
+#print axioms RescaledSectionTargets.divisors
+#print axioms RescaledSectionTargets.squarefree_finite
+#print axioms RescaledSectionTargets.combine_charts
+#print axioms RescaledSectionTargets.homogeneous_rescalings
+#print axioms UniformNormSlices.primitive_progression
+#print axioms RescaledSectionTargets.divisors_multiplier
+#print axioms RescaledSectionTargets.finite_multiplier
+#print axioms RescaledSectionTargets.fixed_squarefree_multiplier
+#print axioms PolynomialSectionScalars.absorb
+#print axioms PolynomialSectionScalars.scalar_divides
+#print axioms PolynomialTargetSlope.six_dvd
+#print axioms QuadraticNormSlices.cofactor_norm
+#print axioms QuadraticNormSlices.traces
+#print axioms QuadraticNormSlices.large_trace_gap
+#print axioms RamifiedTransverse.prescribed_direction
+#print axioms SectionProjectiveCharts.primitive_numerators
+#print axioms SectionProjectiveCharts.chart_certificate
+#print axioms SectionProjectiveCharts.projective_certificate
+#print axioms SquarefreeSliceDensity.density_zero
+#print axioms SquarefreeSliceDensity.section_density_zero
+#print axioms PolynomialSectionCover.sufficient
+#print axioms PolynomialSectionCover.finite_rows
+#print axioms SectionDivisorCount.enumerate_if
+#print axioms SectionDivisorCount.enumerate
+#print axioms SectionDivisorCount.cubefree_pole
+#print axioms SectionOneChart.leading_remainder
+#print axioms SectionOneChart.single_chart
+#print axioms FixedTargetRationalGluing.parameter
+#print axioms FixedTargetRationalGluing.same_level
+#print axioms ReducedSectionCertificate.rational_bezout
+#print axioms ReducedSectionCertificate.clear_bezout
+#print axioms ReducedSectionCertificate.uniform_certificate
+#print axioms SectionHomogeneousLevel.level
+#print axioms SectionHomogeneousLevel.rat_value
+#print axioms RationalSectionDensity.specialization
+#print axioms RationalSectionDensity.nonconstant
+#print axioms RationalSectionDensity.zero_density
+#print axioms FixedTargetGcdDescent.gcd_step
+#print axioms FixedTargetGcdDescent.descent
+#print axioms PolynomialDenominatorSpectrum.gcd_occurs
+#print axioms PolynomialDenominatorSpectrum.spectrum
+#print axioms PolynomialDenominatorSpectrum.primewise
+#print axioms PolynomialCurveIntegralTest.parameter_denominator
+#print axioms PolynomialCurveIntegralTest.finite_test
+#print axioms FinitePolynomialCover.on_finite_union
+#print axioms FinitePolynomialCover.fixed_target
+#print axioms FixedLevelPoleTest.divisor_condition
+#print axioms FixedLevelPoleTest.enumerate
+#print axioms FixedLevelCurveCertificate.numerator_ideal
+#print axioms FixedLevelCurveCertificate.uniform
+#print axioms FixedLevelCurveCertificate.pole_degree
+#print axioms FixedLevelCurveCertificate.finite_parameters
+#print axioms CancellationCounts.digit_sum
+#print axioms CancellationCounts.repeat_sum
+#print axioms CancellationCounts.table
+#print axioms CancellationCounts.shift_perm
+#print axioms PrimitiveCubeCounts.fiber
+#print axioms PrimitiveCubeCounts.primitive
+#print axioms QuadraticAllTraces.square_gap
+#print axioms QuadraticAllTraces.gap_residue
+#print axioms QuadraticAllTraces.gap_lower
+#print axioms QuadraticAllTraces.parameter_bound
+#print axioms RamifiedHalving.shape_equation
+#print axioms RamifiedHalving.square_divisors
+#print axioms RamifiedHalving.repair
+#print axioms RamifiedHalving.shape_divisor
+#print axioms RamifiedHalving.exceptional_family
+#print axioms RamifiedHalving.exceptional_old
+#print axioms RamifiedTripling.middle
+#print axioms RamifiedTripling.middle_direct
+#print axioms RamifiedTripling.cubic_discriminant
+#print axioms RamifiedTripling.triple_map
+#print axioms RamifiedTripling.chord
+#print axioms RamifiedTripling.repair
+#print axioms RamifiedTripling.family
+#print axioms RamifiedTripling.family_image
+#print axioms RamifiedTripling.family_prime
+#print axioms RamifiedTripling.primitive
+#print axioms RamifiedTripling.eisenstein_cube
+#print axioms RamifiedTripling.fourier
+#print axioms RamifiedTripling.gamma_norm
+#print axioms RamifiedTripling.divide_ramified
+#print axioms TernaryCancellationMass.count_parts
+#print axioms TernaryCancellationMass.primitive_row
+#print axioms TernaryCancellationMass.count_primitive
+#print axioms TernaryCancellationMass.divisible_row
+#print axioms SharpThreeCancellation.total
+#print axioms SharpThreeCancellation.lower
+#print axioms SharpThreeCancellation.one_seventh
+#print axioms SharpThreeCancellation.attained
+#print axioms SmoothPrimeCancellation.shift_perm
+#print axioms SmoothPrimeCancellation.fiber
+#print axioms SmoothPrimeCancellation.count_parts
+#print axioms SmoothPrimeCancellation.primitive_row
+#print axioms SmoothPrimeCancellation.all_rows
+#print axioms SmoothPrimeCancellation.divisible_row
+#print axioms SmoothPrimeCancellation.primitiveRows_congr
+#print axioms SmoothPrimeCancellation.total
+#print axioms SmoothPrimeCancellation.one_third
+#print axioms SplitPrimeCubicCosets.three_cosets
+#print axioms SplitPrimeCubicCosets.three_roots
+#print axioms SplitPrimeMassBounds.seven
+#print axioms SplitPrimeMassBounds.thirteen
+#print axioms SplitPrimeMassBounds.discriminant_bound
+#print axioms SplitPrimeMassBounds.large_prime_bound
+#print axioms ThreeAdicCubeDensity.iterate
+#print axioms ThreeAdicCubeDensity.base
+#print axioms ThreeAdicCubeDensity.stable
+#print axioms ThreeAdicCubeDensity.divisible_fraction
+#print axioms ThreeAdicCubeDensity.zero_target
+#print axioms TwoPolePellShells.common_content
+#print axioms TwoPolePellShells.integral_parameter
+#print axioms TwoPolePellShells.squarefree_denominator
+#print axioms SplitPrimeFourier.orth
+#print axioms SplitPrimeFourier.inversion
+#print axioms SplitPrimeFourier.spectrum_prod
+#print axioms SplitPrimeFourier.first
+#print axioms SplitPrimeFourier.second
+#print axioms SplitPrimeFourier.invert_one
+#print axioms SplitPrimeFourier.invert_three
+#print axioms SplitPrimeFourier.S_zero
+#print axioms SplitPrimeFourier.S_cube_unit
+#print axioms SplitPrimeFourier.S_real
+#print axioms SplitPrimeSpectral.real_spectrum
+#print axioms SplitPrimeSpectral.spectral_of_moments
+#print axioms SplitPrimeSpectral.spectral_on_field
+#print axioms SplitPrimeSpectral.spectrum
+#print axioms SplitPrimePairZero.pair_sum
+#print axioms SplitPrimePairZero.pair_zero
+#print axioms SmoothPrimeCancellation.primitiveRows_add_zero
+#print axioms SplitPrimeFourierCounts.formula
+#print axioms SplitPrimeFourierCounts.finite_bound
+#print axioms SmoothPrimeCancellation.rows_seven
+#print axioms SmoothPrimeCancellation.seven_bound
+#print axioms SmoothPrimeCancellation.seven_one_third
+#print axioms SmoothPrimeCancellation.seven_attained
+#print axioms SmoothPrimeCancellation.rows_thirteen
+#print axioms SmoothPrimeCancellation.thirteen_bound
+#print axioms SharpSplitPrimeCancellation.finite
+#print axioms SharpSplitPrimeCancellation.one_third
+#print axioms SmoothPrimeCancellation.power_total
+#print axioms SmoothPrimeCancellation.power_divisible_row
+#print axioms SmoothPrimeCancellation.power_proportion
+#print axioms GeneralCancellationPowers.split
+#print axioms GeneralCancellationPowers.three
+LEAN
+if ! lean -j1 "$build/Audit.lean" >"$build/axioms.txt"; then
+  cat "$build/axioms.txt"
+  exit 1
+fi
+cat "$build/axioms.txt"
+python3 - "$build/axioms.txt" <<'PY'
+import re
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text()
+reports = re.findall(r"depends on axioms: \[([^\]]*)\]", text)
+axiom_free = re.findall(r"does not depend on any axioms", text)
+assert len(reports) + len(axiom_free) == 1057, text
+for report in reports:
+    assert {name.strip() for name in report.split(",")} <= {"propext", "Classical.choice", "Quot.sound"}, report
+PY

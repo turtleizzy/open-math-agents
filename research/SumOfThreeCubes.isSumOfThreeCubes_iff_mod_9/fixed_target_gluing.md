@@ -1,0 +1,29 @@
+# Gluing rational points on a fixed three-cube surface
+
+Let $n$ be an integer, and let $f_1,f_2,f_3$ be rational-coefficient polynomials satisfying
+$$
+ f_1(T)^3+f_2(T)^3+f_3(T)^3=n .
+$$
+Suppose $s,t$ are rational numbers. If some integer $a$ clears all three denominators of $f_i(s)$ and some integer $b$ clears all three denominators of $f_i(t)$, with $\gcd(a,b)=1$, then this same curve contains an integral triple. In fact one may take the parameter to be $s+(t-s)v$ for some integer $v$. [Lean theorem with rational inputs](FixedTargetRationalGluing.lean)
+
+To prove it, clear the coefficient denominators of the three polynomials $f_i(s+(t-s)V)$ simultaneously by a positive integer $H$. Write the resulting integer polynomials as $P_i$. For each prime power $p^e$ exactly dividing $H$, at least one of $a,b$ is prime to $p$. If $a$ is prime to $p$, take $v\equiv0\pmod{p^e}$, which gives $p^e\mid P_i(v)$ for all $i$. Otherwise use $v\equiv1\pmod{p^e}$ and the other endpoint. The Chinese remainder theorem combines the choices. Dividing all $P_i(v)$ by $H$ gives the required integral triple, and the identity keeps the target exactly $n$. [Prime-power proof](PolynomialDenominatorGluing.lean)
+
+For every admissible $n$, it is already possible to obtain rational points on the surface avoiding any prescribed finite set of denominator primes. Thus one can find two such points with coprime clearing denominators. To apply the gluing theorem in general one still needs a rational-coefficient polynomial curve on the fixed surface through a suitable pair. [Denominator avoidance](FiniteDenominators.lean)
+
+## Removing one prime power at a time
+
+The endpoints may also have arbitrary positive clearing denominators $a,b$. Multiplying the three coordinate polynomials by $g=\gcd(a,b)$ gives a curve on the level $g^3n$ with coprime clearing denominators $a/g,b/g$. Consequently $g^3n$ has an integral representation. Equivalently, the original level has a point whose denominator divides $g$.
+
+Let $a$ be the smallest positive integer such that $a^3n$ has an integral representation. If $a>1$, it suffices to construct a polynomial curve on the fixed surface with one endpoint cleared by $a$ and a second endpoint cleared by a $b$ for which $a\nmid b$. The preceding argument would contradict minimality, since $\gcd(a,b)<a$. This allows the curve to depend on the current denominator, and the second endpoint only has to omit part of one prime power in the first denominator. Proving the existence of these curves for every hypothetical minimum is the remaining hypothesis. [Greatest-common-divisor descent in Lean](FixedTargetGcdDescent.lean)
+
+On any one polynomial curve, consider all positive integers that clear the coordinates at some rational parameter. Their set consists of **all multiples of one attained integer** $d$. It is nonempty, closed under taking multiples, and closed under greatest common divisors by the same-curve gluing argument. Its least element therefore divides every element. If each prime can be avoided somewhere on that one curve, then $d=1$ and the curve contains an integral point. This permits a different parameter for every prime. The requirement that all of them lie on a single polynomial curve is important. [Denominator spectrum and primewise criterion](PolynomialDenominatorSpectrum.lean)
+
+## A finite test on each candidate curve
+
+For a nonconstant curve with coordinates $A_i(T)/H$, where $A_i\in\mathbf Z[T]$ and $H>0$, choose a nonconstant $A_j$ with leading coefficient $c$. Any rational parameter $t$ giving an integral triple satisfies $ct\in\mathbf Z$. Indeed, if $A_j(t)=Hx$ for an integer $x$, the denominator of $t$ divides the leading coefficient of $A_j-Hx$ by the rational root theorem.
+
+Write $t=u/c$. Let $K$ clear the coefficients of every polynomial $A_i(U/c)$, and put $P_i(U)=K A_i(U/c)$. The triple is integral exactly when $KH\mid P_i(u)$ for all $i$. This condition is periodic modulo $KH$, so testing $u=0,\ldots,KH-1$ exhausts **all rational parameters** on that curve. The same test on the scaled coordinates computes whether any proposed positive denominator occurs. [Finite integral-point test in Lean](PolynomialCurveIntegralTest.lean)
+
+A finite collection of curves on the same surface also suffices if their union realizes denominator avoidance for every prescribed finite set of primes. Let $d_i$ be the least attained clearing denominator on curve $i$, and use $M=\prod_i d_i$. Choose a point on some curve $i$ with clearing denominator coprime to $M$. Then $d_i$ divides both $M$ and that denominator, so $d_i=1$. Thus it is enough to realize the independently proved denominator-avoidance property using finitely many polynomial curves at each fixed $n$. The curves and their number may depend on $n$. [Finite-curve criterion](FinitePolynomialCover.lean)
+
+A rational parametrization on a **nonzero fixed level** also has a finite test if it has a rational pole and at least one other pole. Move the rational pole to infinity, write the coordinates as $A_i(T)/D(T)$ in reduced form, and put $e=\deg D>0$ and $d=\max_i\deg A_i>e$. At a primitive pair $t=a/b$, the affine denominator in homogeneous coordinates is $W=b^{d-e}Q(a,b)$ with $Q(a,b)=b^eD(a/b)$. There is a fixed integer $L\ne0$ in the ideal of the three homogeneous numerators at every primitive pair. An integral triple forces $W\mid L$. Therefore $b$ and $Q(a,b)$ are signed divisors of $L$. Testing the at most $e$ integer roots $a$ for each such pair of divisors gives every integral specialization. In particular the number of rational parameters giving integral triples is at most $e[2\tau(|L|)]^2$. This covers rational curves with the stated pole condition even when their coordinates have nonconstant denominators. [Fixed-level curve theorem](FixedLevelCurveCertificate.lean) · [Divisor enumeration](FixedLevelPoleTest.lean)

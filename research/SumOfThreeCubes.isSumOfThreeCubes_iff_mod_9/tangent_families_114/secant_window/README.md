@@ -1,0 +1,17 @@
+# Integral endpoints on nine secant curves
+
+For each of the nine rational tangent sections in the parent directory, draw the chord from the fixed point $C=(55956937,-14232281,-55648340,2)$. None of the nine resulting curves contains an integral triple with maximum absolute coordinate at most $10^{413}$. The individual exponents, in certificate order, are $458,477,484,462,472,459,435,461,413$. The exclusion is specific to these curves.
+
+Run `python3 verify.py` with SymPy installed. The option `--row` selects one of the nine centers, indexed from zero. The option `--digits` selects the exponent of the primitive parameter bound, which defaults to 100. Both positive controls reproduce all solutions of a small exact search on a sextic with known integral endpoints, including after a unimodular parameter change.
+
+For a tangent center $P$, choose a basis of the full integer kernel of $(P_0^2,P_1^2,P_2^2)$. The fourth coordinate of each direction is zero, and $P_3$ is nonzero, so all rational lines in the tangent plane through $P$ occur. In the resulting line parameter $(u,v)$, the tangent point is a homogeneous vector $H$ of degree three. The chord gives four integral sextics $G$ after clearing their common coefficient content. The script also checks the image of the node $P$ individually.
+
+Let $F=G_3$. At an integral endpoint with coprime $u,v$, $|F(u,v)|$ equals the gcd of the four values. Its prime divisors divide all three homogeneous resultants of $F$ and the other coordinates. For each prime on this finite support, the two affine charts cover the primitive projective parameters. At a common root modulo $p$, substitute $t=r+ps$, remove the largest common coefficient power of $p$, and continue. When the reduced denominator is a unit, one obtains its valuation and the necessary linear congruence on $(u,v)$. A nonunit denominator with some unit numerator cannot give an integral point. The program checks every listed prime, divides the common resultant completely, and terminates every common-root branch. This bounds $|F(u,v)|$ by an explicit integer $K$.
+
+In each real chart $|u|\leq v$, exact Bernstein bounds partition $[-1,1]$ into regions where $|F(t,1)|\geq c>0$ or where $|F'(t,1)|\geq s>0$ between $t$ and a specified root $\alpha$. The first regions give $v^6\leq K/c$. In the others,
+$$
+  |u/v-\alpha|\leq K/(s v^6).
+$$
+Imposing local congruences gives a lattice of index $M$, with $u=A k+B l$, $v=C l$ and $M=AC$. Coprimality of $u,v$ implies coprimality of $k,l$. Once $v^4>4K/(s M)$, the approximation error for $k/l$ to $(C\alpha-B)/A$ is less than $1/(4l^2)$. The rational approximation to the root contributes less than another $1/(4l^2)$ up to the requested height. Legendre's criterion therefore puts $k/l$ among the ordinary convergents of this exact rational approximation. The short vectors below the cutoff are enumerated directly in a Gauss-reduced basis. Both charts and every candidate are checked against the original four sextics.
+
+A second Bernstein calculation gives $\max_i |G_i(u,v)|\geq L\max(|u|,|v|)^6$ with $L>0$. Beyond parameter height $10^{100}$ any integral affine endpoint therefore has a projective coordinate ratio exceeding $L10^{600}/K$. This ratio exceeds one in every row, so the largest ratio belongs to an affine coordinate. Rounding the lower bounds down to powers of ten gives the stated exclusions. Integral endpoints above those heights remain unresolved.

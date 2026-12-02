@@ -1,0 +1,68 @@
+# Chord descent with a uniform bound on the number of prime factors
+
+Let $X$ be the projective cubic $a^3+b^3+c^3=114d^3$. Write $D(R)=|d|$ for a finite rational point in primitive integer coordinates. Write $\Omega$ for prime factors counted with multiplicity, with $\Omega(1)=0$. Fix the tangent plane at $P=(-77,-17,148,29)$ and its nodal plane cubic $C$. Its explicit normalization $Q(u,v)$ has four cubic coordinates $X,Y,Z,F$. [P29 parametrization](../Chart29Content.lean)
+
+**For every finite rational $R$ outside this plane there are infinitely many rational pairs $Q,S$ satisfying**
+$$
+Q\in C,\qquad S=\tau_Q(R),\qquad S\text{ outside the plane},\qquad
+\Omega(D(S)) + \Omega(D(Q))\le 678 .
+$$
+Here $\tau_Q$ means the third intersection with $X$ on the line through $Q$ and the supplied point. Both $D(S)$ and $D(Q)$ are unbounded, with $D(S)\asymp_R D(Q)^2$. Apart from primes dividing one fixed integer $9!K$ below, their prime factors tend to infinity along the constructed sequences. In particular, by taking $D(S)$ sufficiently large one can exclude **every** prime divisor of $D(R)$ outside that fixed integer from both new denominators.
+
+The construction may be repeated indefinitely, keeping the same permitted center cubic and the same bound 678 at every step. Start with any chosen rational endpoint outside the plane and generate predecessors. Each predecessor denominator may exceed any prescribed function of the previous one. Reading a finite segment in reverse gives a strictly decreasing chain of any length. The endpoint can be the known denominator-two point $(55956937,-14232281,-55648340)/2$. Alternatively it can be any of infinitely many points of prime denominator $p$ on a different certified prime-value tangent cubic, since two different planes meet the latter in finitely many points. This uses Heath-Brown–Moroz only for the supply of prime endpoints. After one such point is fixed, all further arithmetic uses a sieve on ordinary integers. This proves an existence theorem for constructed predecessors. It does not supply a contraction starting from every rational input or a rational point of denominator one. [Prime endpoint families](../tangent_families_114/certified.json) · [Heath-Brown and Moroz, Theorem 2.1](https://ora.ox.ac.uk/objects/uuid%3Ae1fc87e1-42f5-4827-9b1e-acbc13c8bc99/files/m55653d0698350e03b318cdbb5ef1eccc)
+
+## The polar and its coefficient content
+
+For $R=(a,b,c,d)$ write $a_i=(a,b,c)_i$ and $Q_i=(X,Y,Z)_i$. A denominator coordinate of the chord $S$ is
+$$
+H_R=d\sum_i a_i Q_i^2-F\sum_i a_i^2 Q_i.
+$$
+This is a homogeneous binary sextic. Both terms involving $114d^2F^2$ in the cubic chord cancel. In the seven coefficient positions the six columns $Q_i^2,-FQ_i$ form a $7\times6$ integer matrix. Explicit integer combinations of its rows give $K$ times each of the last three standard basis vectors, where
+$$
+K=568853067886937231417927313435942528.
+$$
+Thus the coefficient content of $H_R$ divides $K$ when the $a_i^2$ have gcd one. This last hypothesis follows from cubefreeness of $114$. A prime dividing all three $a_i$ cannot divide $d$ by primitivity and would have its cube dividing $114$. Consequently $H_R$ is nonzero. The polynomial $F$ is primitive. Gauss's lemma shows the sextic-cubic product $G_R=FH_R$ has coefficient content dividing $K$. A unimodular integral change of the two parameters preserves coefficient content. [Lean-certified coefficient identities](../SecantCoefficientContent.lean)
+
+The complete factorization is
+$$
+K=2^7\,3\,(7\cdot11\cdot17\cdot19\cdot29\cdot37)^2
+\,47\cdot71\cdot131\cdot4909\cdot24709\cdot39229,
+$$
+so $\Omega(K)=26$. Choose one of the primitive parameter directions $(1,j)$, $0\le j\le 6$, where $H_R$ is nonzero. At least one works since a nonzero sextic has at most six projective roots. The denominator cubic $F$ is irreducible over the rationals. Complete this direction to a unimodular basis and put $(u',v')=(t,1)$ in the new coordinates. Now $H_R$ has degree six in $t$, $F$ has degree three, and $G_R$ has degree nine.
+
+## Reduced denominators and repetition
+
+The four raw sextic coordinates of $S$ have no common projective zero. The center $R$ misses the plane of $C$. Thus every pair $R,Q(u,v)$ spans a line, and both remaining mixed coefficients can vanish only for a line entirely contained in $X$. No geometric line of $X$ contains a rational finite point. The 27 lines of the diagonal cubic come from pairing two of its four monomials with opposite values and pairing the remaining two likewise. The pair involving the fourth coordinate would require a rational cube root of $114$ at a finite rational point. The explicit four cubics of $Q$ are also basepoint-free. Bézout identities in one variable then bound each common content at integer $t$, uniformly in $t$ for fixed $R$. Since the two denominator polynomials have degrees six and three, their reduced denominators grow respectively as $|t|^6$ and $|t|^3$ up to positive constants depending on $R$.
+
+For the chord $S$ to lie in the plane of $C$, it must coincide with $Q$, since the line $RQ$ meets that plane only at $Q$. This requires the fixed polar $\sum a_iQ_i^2-114dF^2$ to vanish. A finite rational point of $X$ has at least two nonzero numerator coordinates since $114$ is not a rational cube. The polar has matrix rank at least three, hence cannot contain a plane. Its plane restriction cannot contain the irreducible cubic $C$. Therefore only finitely many parameters yield such tangencies. Removing these parameters gives a new point eligible for the next step, with both chord applications defined and distinct apart from finitely many possible tangencies at $R$.
+
+## A dimension-nine sieve
+
+Fix $R$ before sieving. Let $U(t)=G_R(t)/h$ be primitive, where $h$ is its coefficient content. The fixed divisor $\delta=\gcd_{t\in\mathbb Z}U(t)$ divides $9!$. Indeed, the coefficients of $U$ in the binomial basis are its finite differences at zero and are multiples of $\delta$. Multiplication by $9!$ gives integer standard coefficients even after division by $\delta$, and $U$ is primitive. At each prime $q\le9$, choose a $t_q$ realizing its minimum valuation $v_q(\delta)$. Imposing $t\equiv t_q\bmod q^{1+v_q(\delta)}$ simultaneously gives a progression $t=A+Bn$. The integral polynomial $V(n)=U(A+Bn)/\delta$ is a unit at all $q\le9$. At any $q>9$ its reduction is nonzero because $U$ is primitive and the progression is invertible there. Hence its root count $\rho(q)$ satisfies $\rho(q)<q$ and $\rho(q)\le9$.
+
+For squarefree $m$ the number of $n\le N$ on which $m\mid V(n)$ equals $N\rho(m)/m+O(\rho(m))$, where $\rho$ is multiplicative and $\rho(m)\le9^{\omega(m)}$. Therefore the summed error up to $Y$ is $O(Y(1+\log Y)^9)$. The sieve dimension bound nine follows from $\rho(q)\le9$ and the Mertens prime sum. More precisely, for $w\le z$ the sum over $w\le q<z$ of $-\log(1-\rho(q)/q)$ is at most $9\log(\log z/\log w)+O(1/\log w)$, with the bounded range absorbed in the error.
+
+In the proof of Ford's Theorem 3.3 take $\alpha_j=2^{1-j}$ and $\ell_j=30+2j$ for $j\ge1$ and dimension nine. Then $1+\sum\alpha_j\ell_j=69$. For the other condition in (3.6), the error $E'$ is bounded by $512\sum_{j\ge1}7^{31+2j}/(31+2j)!<1/2$. The ratio of successive terms is at most $49/(34\cdot35)$. These choices give the allowable exponent $f(9)=70$ in the lower-bound sieve. Take $z=N^{1/71}$, so the summed error up to $z^{70}$ is $o(N/(\log N)^9)$. There are therefore infinitely many $n$ for which every prime divisor of $V(n)$ exceeds $N^{1/71}$, with the usual interpretation in intervals as $N$ grows. The same proof works on $N<n\le2N$ by counting residue classes in that interval. [Ford, Theorem 3.3 and its inequalities (3.5)–(3.6)](https://ford126.web.illinois.edu/sieve2023.pdf#page=32)
+
+For fixed $R$, $|V(n)|\ll_R N^9$, so such values have $\Omega(|V(n)|)\le639$ once $N$ is large enough. Restoring $h\delta$ costs at most $26+13$ prime factors. The product of the reduced denominators divides $|F(t)H_R(t)|$, giving $639+26+13=678$. The lower bound on the individual prime factors away from $9!K$ follows from the same sieve.
+
+## Why two fixed centers do not transfer an entire tangent cubic to a different tangent cubic
+
+For a finite rational center $A$ off the plane of a tangent cubic $C_1$, the image under $\tau_A$ is a sextic, by the same basepoint-free calculation. Its only possible point of multiplicity at least three is $A$. Away from the tangent-plane section at $A$ the Geiser involution is an isomorphism, preserving multiplicities, and $C_1$ has at most its ordinary double point. No point of that tangent-plane section other than $A$ can be the image of $C_1$, since its inverse there is $A$ and $A\notin C_1$. A new fixed finite center $B$ changes a curve of degree $e$ and multiplicity $m$ at $B$ to degree $2e-3m$ when it does not contract the curve. This follows on the degree-two del Pezzo surface obtained by blowing up $B$. The anticanonical double-cover involution sends the pullback $H$ of a hyperplane on $X$ to $2H-3E$, with $E$ the exceptional divisor. Thus a sextic can return to degree three only for $m=3$, forcing $B=A$ and recovering the original curve. A center in the initial plane preserves that plane wherever the chord does not collapse. Because different tangent plane cubics share only finitely many points, two fixed ordinary chords cannot connect different prescribed tangent cubics on infinitely many parameters. The moving-center construction above instead fixes the curve containing all admissible centers.
+
+## Centers smaller than the prime endpoint
+
+There is a uniform quantitative version. Fix $\epsilon>0$ and let $H=\max(|a|,|b|,|c|,|d|)$. For every sufficiently large primitive endpoint outside the fixed plane there are $\gg_\epsilon H^\epsilon/(\log H)^9$ parameter choices with
+$$
+D(Q)\asymp H^{3\epsilon},\qquad D(S)\asymp H^{2+6\epsilon},\qquad
+\Omega(D(S)D(Q))\le678+\lceil142/\epsilon\rceil .
+$$
+The real affine coordinates of $S$ are uniformly bounded. The constants are independent of the endpoint. Choose $\epsilon=1/6$. An endpoint from the prime-producing cubic in a fixed real sector has projective height comparable with its prime denominator $p$. The center then has denominator comparable with $\sqrt p$, the start has denominator comparable with $p^3$, and the bound on total prime factors is 1530. Each of the many choices of center is distinct up to the bounded degree of the normalization map.
+
+Some numerator of $R$ attains $H$ since $114>3$. The three bounded integer row combinations certifying $K a_i^2$ give $\max |\operatorname{coeff} H_R|\gg H^2$. Evaluation in the seven directions $(1,j)$ gives an invertible Vandermonde matrix, so a direction can be chosen with $|H_R(1,j)|\gg H^2$. Put $(u,v)=(t,jt+1)$. All coefficients of the four raw sextics are $O(H^2)$ by the chord formula, uniformly for these finitely many changes. Thus $|H_R(t,jt+1)|\asymp H^2 |t|^6$ for $|t|$ above an absolute constant, and each numerator is $O(H^2 |t|^6)$.
+
+Choose $N\asymp H^\epsilon$ and use the interval $N<n\le2N$ in the sieve above. The progression modulus $B$ is bounded by $210\cdot9!$, and one may take $0\le A<B$. Thus $t\asymp N$. The dimension bound, residue-class errors, Mertens constants and sifted lower bound are uniform in $R$. Since $|V(n)|\ll H^2 N^9$, its prime-factor count is at most $639+\lceil142/\epsilon\rceil$ for large $H$.
+
+To bound actual coordinate cancellation uniformly, write $H_0$ for the univariate raw denominator sextic and $N_0,N_1,N_2$ for the three numerator sextics in the chosen orientation. They are basepoint-free. At each complex root of $H_0$, at most two values of $k$ make $N_0+kN_1+k^2N_2$ vanish. Thus one $0\le k\le12$ makes these two univariate polynomials coprime. Their nonzero integer resultant $J_R$ is $O(H^{24})$ by the Sylvester determinant. A common prime factor of the four values divides $J_R$. At most $O_\epsilon(1)$ primes above $z=N^{1/71}$ divide $J_R$. Since the raw coefficient and fixed-divisor factors divide $K\cdot9!$, for large $H$ each such prime divides the degree-nine product on at most $9(N/q+1)$ elements of the sieved interval, even if one counts all elements without sieving. Summed over these primes this is $o_\epsilon(N/(\log N)^9)$. Discard them. For the remaining parameters the common coordinate content of $S$ divides $K\cdot9!$, since the product $FH_R$ has no other prime powers below $z$. This proves the stated two-sided estimate for the reduced denominator of $S$. The reduced denominator of $Q$ has bounded content on the fixed cubic and $F$ has nonzero leading coefficient. The uniformly bounded affine coordinates now follow by comparing the raw numerators with the raw denominator. Finitely many tangency exceptions cost a bounded number of parameters by their polynomial degrees.
+
+Every finite rational endpoint on $X$ lies outside at least one of the six coordinate permutations of the original tangent plane. A point lying on all six would satisfy $a=b=c$, by subtracting equations whose unequal coefficients have been swapped, and then $(a/d)^3=38$. The same fixed constants work for every permutation. Once an endpoint plane is selected, continue using its single center cubic throughout the tower, since each constructed predecessor avoids the selected plane. Starting at a small fixed endpoint, the unbounded first construction supplies the first large predecessor. Thereafter every step can use the displayed quantitative bounds. The endpoints after that first step have height comparable with denominator, and each new center has denominator of order the square root of the smaller endpoint denominator when $\epsilon=1/6$.

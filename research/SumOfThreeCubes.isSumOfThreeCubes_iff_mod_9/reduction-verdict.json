@@ -1,0 +1,21 @@
+{
+  "file": "reductions/SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R2.lean",
+  "type": "reduction",
+  "problem": "SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9.R2",
+  "hypotheses": [
+    "∀ (p : ℕ) (m : ℤ), p.Prime → p % 3 = 1 →\n    IsSumOfThreeCubes ((p : ℤ)^3 * (27*m)) → IsSumOfThreeCubes (27*m)",
+    "∀ n : ℤ, ¬(n ≡ 4 [ZMOD 9] ∨ n ≡ 5 [ZMOD 9]) →\n    IsSumOfThreeCubes (27*n) → IsSumOfThreeCubes n"
+  ],
+  "module": "OMAReductions.R_SumOfThreeCubes_isSumOfThreeCubes_iff_mod_9_R2",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_SumOfThreeCubes_isSumOfThreeCubes_iff_mod_9_R2.main",
+  "imports": "FormalConjectures.Wikipedia.SumOfThreeCubes",
+  "errors": [],
+  "target": "type_of% @SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9",
+  "decl": "SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "'OMA.R_SumOfThreeCubes_isSumOfThreeCubes_iff_mod_9_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

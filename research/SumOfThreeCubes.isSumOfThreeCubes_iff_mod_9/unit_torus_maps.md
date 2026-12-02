@@ -1,0 +1,17 @@
+# Regular formulas in units of a cubic field
+
+Let $K$ be a cubic number field. Its norm-one algebraic torus $T$ has dimension two. Fix $n\ne0$. A regular map defined over the rationals
+$$
+T\longrightarrow U_n,\qquad U_n=\{x^3+y^3+z^3=n\},
+$$
+has constant image or factors through a polynomial parametrization of a rational curve with one point at infinity. In particular, a family built from a fixed globally regular formula in cubic units cannot trace out a two-pole Pell curve.
+
+Over an algebraic closure, $T$ is the split two-dimensional torus. Compactify it by $\mathbb P^1\times\mathbb P^1$, whose four boundary components are rational. Resolve the rational map from this compactification to the smooth projective cubic $X_n$. The morphism on $T$ is already defined, so the blowups needed to resolve the map lie over its boundary. Their exceptional components and the strict transforms of the boundary components are all rational. If the map were dominant, the resolved proper morphism would be surjective. The inverse image of the smooth elliptic hyperplane section at infinity would lie in the boundary. Its image could not cover the elliptic curve, because every morphism from a rational curve to an elliptic curve is constant.
+
+For a nonconstant map the closure of the image is therefore a curve. The map lifts to its normalization. Over an algebraic closure at least one translate of a coordinate one-dimensional subtorus maps nonconstantly to this curve. After compactification this gives a nonconstant map from $\mathbb P^1$ to the smooth completion of the curve. The completion has genus zero, and every point omitted by the affine normalization must have a preimage among the two omitted points of the coordinate subtorus. The image of the rational identity of $T$ supplies a rational point on the normalization. Consequently its completion is $\mathbb P^1$ over the rationals and the affine normalization omits one or two geometric points. At least one point must be omitted since the map to $U_n$ is nonconstant.
+
+Suppose there are two points at infinity. The normalized curve, with the identity image as basepoint, is a one-dimensional torus, split if the two points are rational and nonsplit if they are conjugate. A morphism of tori taking identity to identity is a homomorphism. Over a splitting field this follows because all units in a Laurent polynomial ring are scalar multiples of monomials. A nonconstant morphism would therefore inject the one-dimensional rational character space of the target into that of $T$, equivariantly for Galois. The latter is the permutation module on the three embeddings of $K$, modulo its diagonal line. A Galois three-cycle acts there with irreducible polynomial $X^2+X+1$, so no such line exists.
+
+The single point at infinity is rational. The affine normalization is then $\mathbb A^1$ over the rationals, and its morphism to $U_n$ consists of three ordinary rational-coefficient polynomials. This proves the factorization. The same character calculation excludes one-dimensional rational subtori of $T$. Hence powers of an infinite-order rational norm-one unit are Zariski dense in $T$, since their closure is an algebraic subgroup defined over the rationals. A polynomial identity holding on all such powers holds on $T$. Rational formulas with poles require a separate denominator analysis.
+
+This argument uses resolution of indeterminacy for smooth surfaces and the characteristic-zero genus formula. It has not been formalized in Lean.

@@ -1,0 +1,82 @@
+# Four fixed centers for arbitrarily long denominator descent
+
+On the tangent cubic of $P=(-77:-17:148:29)$ on $X:x^3+y^3+z^3=114d^3$, there are four fixed smooth rational centers with the following property. For every $k\ge1$, infinitely many distinct prime denominators $p$ start a run of $k$ ordinary chords from this set. At each step the exact denominator drops to less than one quarter of its preceding value. For fixed $k$ the end denominators can tend to infinity. There is also a certified nine-step ordinary chord trajectory from a 428-digit prime to denominator 2. Its last chord changes curves. [Verifier and center parameters](four_centers.py) · [Primality certificate](four_centers_prime.cert)
+
+Write $F=143425u^3-586122u^2v+456452uv^2-238800v^3$. This is the denominator coordinate of the four cubics parametrizing the plane section. At a primitive parameter $w=(u,v)$, the exact denominator is $|F(w)|/c(w)$, where $1\le c(w)\le C=79043568365494784314$. The cubic is irreducible and has no fixed prime divisor. [Lean content bound](../Chart29Content.lean) · [Plane parametrization and collinearity rule](check.py)
+
+## Four matrices give four actual ordinary chords
+
+Put
+$$
+A=\begin{pmatrix}21639&-27023\\23253&-21639\end{pmatrix},\quad
+G=I+A,\quad H=I-A,\quad
+J=\begin{pmatrix}23905453&6592420\\43957878&-23905453\end{pmatrix}.
+$$
+Here $A^2=-160119498I$, $GH=HG=\ell I$ for the prime $\ell=160119499$, and $JG=HJ$, $JH=GJ$. The positive form $N(u,v)=23253u^2-43278uv+27023v^2$ is multiplied by $\ell$ under $G,H$, and by $\Delta=861259477219969$ under $J$. This last integer is coprime with $\ell$.
+
+The four matrices are $G^4J,G^5J,H^4J,H^5J$. Each is the third-intersection map on the plane cubic for one smooth rational center. Indeed the collinearity rule for parameters $x,y,s$ is
+$$
+a xys+b(xy+xs+ys)+c(x+y+s)+d=0,
+$$
+with $(a,b,c,d)=(298595113305,-129661802868,-105682373987,347377657950)$. The reflection at $s$ thus has matrix $sM_1+M_0$ with rows $(-bs-c,-cs-d),(as+b,bs+c)$. The verifier checks proportionality with each of the four stated matrices. In the displayed order the center parameters are
+$$
+\frac{1795422839479908018}{334159626312192385},\quad
+\frac{29819363818831874873629}{34517752973030457931154},\quad
+\frac{1793932535587794362}{332434943343238057},\quad
+\frac{29837310596155547979369}{34521085945961997222220}.
+$$
+The only singular point of the plane cubic has conjugate nonreal parameter preimages since $N$ is definite. Every rational parameter above represents a smooth point.
+
+## Real and arithmetic conditions retained by each step
+
+Call a real parameter good when it lies outside the slope interval $(3,4)$ in the real projective line. Write $M=\max(|u|,|v|)$. The verifier checks
+$$
+1000 M^2\le N(w)\le100000M^2,\qquad |F(w)|\le2000000M^3,
+$$
+and $|F(w)|\ge1000M^3$ at every good parameter. The last bound follows by checking polynomial coefficients on slope intervals $(-\infty,0],[0,1],[1,3],[4,\infty)$ after the standard nonnegative substitutions. The matrix $G$ sends the entire closed slope interval $[3,4]$ into $(0,1)$. Thus at least one of two consecutive projective iterates of $G$ lies in the good set. The same holds for $H$, which acts as $G^{-1}$ projectively.
+
+Fix $T=5k$ and consider initial parameter vectors $v_0=G^T w$ which are primitive. From a state projectively given by $B^n J^i w$, with $B=G$ for even $i$ and $B=H$ for odd $i$, choose a chord $B^jJ$ with $j=4$ or 5 so that the result is good. The choice exists by the preceding paragraph. If $B'$ is the other matrix, the raw identity reads
+$$
+B^jJ B^n J^i w = \ell^j (B')^{n-j} J^{i+1}w .
+$$
+The raw state before applying the next chord is primitive at $\ell$: it equals $J^iG^n w$, and $G^T w$ is primitive. If $G^n w$ vanished modulo $\ell$ then so would $G^T w$; $J$ is invertible modulo $\ell$. Thus the global content being removed from the state is coprime with $\ell$. Both coordinates produced from the primitive state are divisible by $\ell^j$. After reduction the new $N$-norm is at most $\Delta N_{\rm old}/\ell^j$. The new state has depth $n-j$, enough for $k$ such steps. [Lean power and norm identities](../FourCenterDynamics.lean)
+
+If the current state is good and the next state is normalized, the exact denominator ratio is at most
+$$
+2000 C\,1000\,(\Delta/\ell^j)^{3/2}<\tfrac14.
+$$
+The inequality already holds for $j=4$; the verifier squares it and checks it in integers. The successive denominators strictly decrease. The finitely many initial parameters that hit a fixed center, a tangent coincidence or another exceptional direction in a particular run of length $k$ may be excluded, since every matrix is nonsingular and there are finitely many words.
+
+## Prime starts and quantitative height
+
+For fixed $T$, apply Heath-Brown–Moroz to the cubic $F(G^T w)$. Irreducibility is invariant under the rational invertible substitution. At all primes other than $\ell$ the substitution is invertible modulo the prime. At $\ell$ the image of $G^T$ is the same nonzero line as the image of $G$, since $\operatorname{tr}G=2$ is a unit. The node form $N$ vanishes on that line, while the resultant of $F$ and $N$ is a unit at $\ell$, as is their pair of leading coefficients where needed. Thus $F(G^T w)$ has no fixed prime divisor. Use a fixed real cone for $w$ on which $G^T w$ is good and where the cubic has positive sign, applying a unimodular change as in the prime-removal construction. The published shrinking-box theorem supplies infinitely many primes there. A prime value forces the original parameter $G^T w$ to be primitive by homogeneity; its exact denominator is the prime as soon as it exceeds $C$. For fixed $k$, all terminal denominators also tend to infinity: there are only finitely many projective word matrices, all nonsingular, and final directions are good. [Heath-Brown and Moroz, Theorem 2.1](https://ora.ox.ac.uk/objects/uuid%3Ae1fc87e1-42f5-4827-9b1e-acbc13c8bc99/files/m55653d0698350e03b318cdbb5ef1eccc)
+
+Since $N(G^T w)=\ell^T N(w)$ and the initial direction is good, this particular prime-producing lattice requires $p\gg\ell^{15k/2}$. The published theorem states its estimates with constants depending on the cubic coefficients and does not supply a uniform upper bound for the least prime as $k$ varies. This lower bound is about this sufficient lattice condition, not all possible prime-start trajectories.
+
+For almost-prime starts there is an upper bound close to the same scale. Given $\eta>0$ and $T=5k$, let $t$ vary in an interval of length $X\asymp\ell^{\eta k/3}$. One of the fixed primitive directions $(1,0)$ and $G(1,0)$, after applying $G^T$, stays a fixed positive angular distance from $(3,4)$: the closed interval $[3,4]$ and its image are disjoint, so this follows by compactness. Complete that direction to one of two fixed unimodular matrices $L$, then use $G^T L(t,1)$. The transformations $G^T$ are similarities for $N$, so the real estimate is uniform. The cubic in $t$ is primitive and its fixed divisor divides $3!$. Using the elementary univariate sieve in the [almost-prime chain argument](almost_prime_chains.md), its remaining prime factors exceed $X^{1/71}$. The value has size comparable with $\ell^{(15/2+\eta)k}$, so its number of prime factors is bounded in terms of $\eta$ alone. For sufficiently large $k$ the raw cubic is a unit at $\ell$, ensuring primitive parameter coordinates there; all other primes retain primitivity under $G$. This gives $k$ strict reductions from an initial denominator with $\Omega$ bounded independently of $k$ and with the stated exponential height. Neither prime density nor distribution in a varying progression is assumed here.
+
+## The last move to denominator two
+
+Write $P_2=(55956937,-14232281,-55648340)/2$. Every smooth point $U$ on the P29 tangent cubic has residual point $P$ on the line $PU$, by tangency at $P$. The center of this operation is $P$ itself and the output has denominator 29. The finite rational center $\tau_P(P_2)$ then takes $P$ to $P_2$ by an ordinary chord. Thus every length-$k$ family above can continue with two fixed centers to denominator 2, choosing $p$ sufficiently large to keep the new drops strict. The step onto the node is a tangency collapse: its residual point coincides with its center and it is not an invertible chord step there.
+
+There is an exact example in which **all nine steps are ordinary**, including the last change of curve. Take the smooth terminal parameter $(-7:9)$ of denominator 740568061. Starting there and applying the word $H^4J,G^4J,H^4J,G^4J,H^4J,G^4J,H^5J,G^5J$ gives a reduced 428-digit prime denominator. Reverse the word, using the involution property, and then use the finite center $\tau_{U}(P_2)$ to reach denominator 2. Each center is distinct from the two endpoints of its own step. The successive denominator lengths in decimal are $428,377,305,265,206,167,108,68,9,1$. The verifier recomputes every pair of endpoints, their exact reduced denominators, the line's third point, and the PARI ECPP certificate of the initial prime. Lean independently confirms all fifteen primitive finite points (ten endpoints and five centers), all their surface identities, the nine nonzero secants, all projective output equalities and all nine strict quarter bounds. The size of the initial denominator is explicit in Lean, while PARI verifies its primality by ECPP. No part of this construction produces an integral point on $X$. [Lean trajectory check](../NineChordExample.lean)
+
+## All nonzero admissible targets and prime progressions
+
+For each nonzero $n\not\equiv4,5\pmod9$ and reduced residue class $r\bmod M$, there exist four fixed ordinary rational chord centers on one tangent cubic of $x^3+y^3+z^3=nd^3$ with the same arbitrarily long strict quarter-reduction property, starting from infinitely many primes $p\equiv r\pmod M$ for each length. The centers may depend on $n,M,r$, but not on the length. This extension uses the existing all-target tangent construction and the published translated prime-values theorem; the matrix argument here is a mathematical proof and has not been kernel-checked in this generality. [All-target tangent and prime-valued family](../prime_progressions_uniform.md) · [Heath-Brown and Moroz, Theorems 1–2](https://ora.ox.ac.uk/objects/uuid%3Af9bbed32-c170-427e-b683-8fd72a426827/files/m98f5c889f0f41496bdbd5f3cfca2b711)
+
+Here are details covering both split and nonsplit tangent cones. The established construction supplies a finite rational center $P$ with all coordinates nonzero and the three numerator squares pairwise distinct. Its tangent plane section $C$ is a geometrically irreducible plane cubic having an ordinary node at $P$. Indeed the diagonal second polar on four homogeneous coordinates is nondegenerate. The tangent hyperplane is the orthogonal complement of the isotropic vector $P$, and the induced quadratic form on its quotient by $P$ is nondegenerate. A geometric line through a finite rational point of the diagonal surface would force two of its first three numerator squares equal. Hence no line passes through $P$, and the nodal tangent section is irreducible. Its normalization has three distinct boundary parameters given by the separable irreducible binary cubic $F$. Neither of its node preimages maps to infinity since $P$ is finite.
+
+Let the two parameters above the node be defined by a squarefree quadratic $N=r_0u^2+s_0uv+t_0v^2$. The matrix
+$$
+A=\begin{pmatrix}-s_0&-2t_0\\2r_0&s_0\end{pmatrix}
+$$
+has these as its projective eigenlines and satisfies $A^2=\delta I$ with nonzero integer $\delta$. Every chord reflection in a smooth point of $C$ interchanges the two preimages. This follows either from the nodal secant rule or by taking the limit of the line joining the smooth point to either preimage of the node. Therefore every such reflection anticommutes with $A$ in homogeneous coordinates. Conversely the determinant collinearity rule divided by the Vandermonde product is a symmetric multiaffine form, giving a rational linear pencil of reflection matrices, as in the displayed example. For completeness, in the determinant of three cubic coordinate vectors each pair of equal projective parameters contributes their bracket as a factor. Removing the three brackets leaves multidegree $(1,1,1)$. Its pencil has two independent matrices since varying the center changes the residual point for a general input. The pencil therefore spans the two-dimensional rational space of all matrices anticommuting with $A$ (these are the off-diagonal matrices in its eigenbasis). Every invertible rational matrix in that space represents one ordinary chord center. If a parameter represents a branch at the node its pencil matrix is singular, so it cannot occur here.
+
+Choose one such integral reflection matrix $J$ with nonzero determinant. Choose an integer $m>0$ large with $h=m^2-\delta>1$ coprime to $2m\delta\det J\operatorname{Res}(F,N)$ and to every prime in the old normalized prime-value progression, including its modulus and fixed divisor. This is possible by the Chinese remainder theorem. Choose $m$ opposite in parity to $\delta$, a unit at every odd prime dividing $\delta$, and at other finitely many odd primes omit at most two roots of $m^2\equiv\delta$. Increase $m$ further to ensure that $G=mI+A$ maps none of the real poles of $F$ to any other real pole of $F$, including itself. For each pair of different poles this equation excludes at most one $m$. Equality at the same pole would make it an eigenline of $A$, already excluded. Put $H=mI-A$. The relations $GH=hI$, $JG=HJ$, $JH=GJ$ suffice without primeness of $h$.
+
+For each $q\mid h$, both $G,H$ have rank one and unit trace modulo $q$. Their respective image lines are eigenlines of $A$ and are disjoint from the zero set of $F$. Thus $G^T$ has rank one with unchanged image for every positive $T$. When $G^T w$ is primitive at all $q\mid h$, the proof above gives the common divisor $h^j$ at each stage; it also applies to a parameter vector after its global content is removed provided that this content is coprime with $h$. More explicitly $B^nJ^iw=J^iG^n w$ remains nonzero modulo $q$ because $J$ is invertible and $G^T w$ is nonzero there.
+
+At the real place choose sufficiently small neighborhoods $U$ of all the real poles with $G(U)\cap U=\varnothing$. The cubic is bounded away from zero on unit representatives in the complement of $U$. At primitive inputs the common content of the normalized cubic chart is bounded independently of the input by homogeneous Bézout, and $|F|$ controls the third power of the parameter norm off $U$. Choose $m$ so large that $(m+\|A\|)/h<1$ for the Euclidean operator norm. For either choice $B=G,H$, the primitive output after $B^jJ$ has Euclidean norm at most $\|J\|((m+\|A\|)/h)^j$ times the input norm. Choose $j_0$ large enough to enforce the desired quarter reduction, and at every step choose $j=j_0$ or $j_0+1$ to stay outside $U$. The four fixed reflections are $G^{j_0}J,G^{j_0+1}J,H^{j_0}J,H^{j_0+1}J$. Each is invertible and anticommutes with $A$.
+
+Finally the original prime-producing translated cubic has the form $f(x)=F(a+Lx)/g$ on a two-coordinate integer grid, with no fixed prime divisor and with large prime values giving exact prescribed prime denominators. Equivalently one may retain the underlying vector of four homogeneous integral cubics divided by the same fixed local content. For $T=(j_0+1)k$ choose $b$ such that $G^Tb\equiv a\bmod L$, possible since $\gcd(h,L)=1$. Write $w=b+Lx$. Then $F(G^Tw)/g=f((G^Tb-a)/L+G^Tx)$. This is an integral cubic without any fixed prime divisor: at primes outside $h$ the argument of $f$ ranges over both coordinate residues, while at $q\mid h$ the modulus $L$ and divisor $g$ are units and $F$ is a unit on the nonzero image line. Apply the translated prime theorem on a real sector starting outside $U$; a unimodular coordinate substitution preserves its prime-divisor conditions. At a generated prime greater than all divisors of $hg$, the raw parameter $G^Tw$ is primitive at every $q\mid h$, since otherwise $q$ would divide $g p$. Removing its possible common factor at other primes preserves each local cancellation argument. The original progression restrictions give exactly the required prime denominator and residue for the initial point. Subsequent fixed chord steps stay on the same cubic. No assertion about an integral endpoint for general $n$ follows from this construction.
