@@ -1,4 +1,4 @@
-import RamifiedSinglePrimeDirection
+import PrimeQuadraticContent
 import CubeDescentFamily
 import Mathlib
 
@@ -13,19 +13,9 @@ theorem content_prime (n a b c u l h g q S : ℤ)
     (gm : g∣middle a b c u l h) (gc : g∣constant a b c u l h)
     (square : S^2=(middle a b c u l h)^2-4*leading u l h*constant a b c u l h) :
     IsSumOfThreeCubes n := by
-  obtain ⟨m,em⟩ := gm
-  obtain ⟨c₁,ec⟩ := gc
-  rw [em,ec,level] at square
-  have factor : S^2=g^2*(m^2-4*q*c₁) := by linear_combination square
-  obtain ⟨s,eq⟩ := (Int.pow_dvd_pow_iff two_ne_zero).mp (show g^2∣S^2 from ⟨_,factor⟩)
-  have norm : s^2=m^2-4*q*c₁ := by
-    apply mul_left_cancel₀ (pow_ne_zero 2 gn)
-    rw [eq] at factor
-    linear_combination factor
-  obtain ⟨t,root⟩ := RamifiedSinglePrimeDirection.integer_root q c₁ m s qp norm
-  apply RamifiedPrimeDirectionSquare.represents n a b c u l h t source unit
-  rw [level,em,ec]
-  linear_combination g*root
+  rw [level] at square
+  obtain ⟨t,root⟩ := PrimeQuadraticContent.integer_root g q _ _ S gn qp gm gc square
+  exact RamifiedPrimeDirectionSquare.represents n a b c u l h t source unit (level ▸ root)
 
 theorem even_coefficients (a b c u l h : ℤ)
     (one : (a:ZMod 2)=(-a+9*b:ℤ)) (two : (a:ZMod 2)=(3*c:ℤ))

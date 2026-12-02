@@ -1,0 +1,13 @@
+# How much content can a direction at a fixed point have?
+
+Write $P=(a,b,c)$ for a primitive integer triple and $V$ for a primitive integer direction. Put $F(V)=\sum V_i^3$ and $A(P,V)=\sum P_i^2V_i$. Every positive common divisor of $F(V),A(V,P),A(P,V)$ divides
+$$
+ R(P)=F(P)^2(a^3+b^3)(a^3+c^3)(b^3+c^3).
+$$
+This controls prime powers too. At a nonzero noncube target $F(P)=nd^3$, no pair of the old cubes cancels, since cancellation would make $n$ a rational cube and hence an integer cube. Thus $R(P)\ne0$. For an input $P=c_0P_0$ with primitive $P_0$, the same argument bounds the raw content by $c_0^2|R(P_0)|$. Any prime power remaining after two valuations of $c_0$ are subtracted divides the three polars at $P_0$. [Prime-power bound and its integer version](FixedSourcePolarContent.lean)
+
+Take a pivot where $a$ is a unit modulo $p^e$. Eliminate the first coordinate of $V$ by the linear polar, leaving a binary quadratic and a binary cubic. Their Sylvester determinant is $a^9R(P)$. A Bézout identity annihilates a unit power of either remaining coordinate, after taking the direction in a primitive affine chart. All of these identities work over rings with zero divisors. [Determinant and minor identities](FixedSourcePolarResultant.lean)
+
+At a prime where $abcF(P)$ is a unit modulo $p$, there is a precise description. Choose a nonzero entry of $V$ as pivot, permute, and rescale to $V=(a,y,z)$ over $\mathbb Z/p^e\mathbb Z$. Subtracting the three equations gives $z(z-c)(bz-cy)=0$. Over the residue field the only possibilities are $(a,b,0)$ with $a^3+b^3=0$ and $(a,0,c)$ with $a^3+c^3=0$. In the first class both $z-c$ and $bz-cy$ are units modulo every higher power, so $z=0$ in the full quotient. Subtraction then gives $y^2(y-b)=0$, whence $y=b$ there. Exchanging the last two coordinates gives the second class. In particular, the highest possible exponent of a common factor at such a prime is the maximum of the three pair-sum valuations. Each exponent is attained by the corresponding projective pair direction. [Residue classification and unique lifts](FixedSourcePolarLifts.lean)
+
+For $p\ge5$ one can realize the maximal exponent while keeping the normalized discriminant locally split. If $a^3+b^3=kS$, $k=p^e$ and $e\ge1$, put $V=(a+ku,b+kv,kw)$ and $h=a^2u+b^2v$. Modulo $p$, the three divided forms $F(V)/k,A(V,P)/k,A(P,V)/k$ are $S+3h,S+2h,S+h+c^2w$. Choose $h$ outside the two forbidden residues and $w$ to kill the last form. The normalized $9(A(V,P)/k)^2-12(A(P,V)/k)(F(V)/k)$ is then a nonzero square modulo $p$ and is a square over $\mathbb Q_p$ by Hensel. CRT combines any prescribed finite number of these local choices. [Exact polynomial expansions](FixedSourcePolarLifts.lean)
