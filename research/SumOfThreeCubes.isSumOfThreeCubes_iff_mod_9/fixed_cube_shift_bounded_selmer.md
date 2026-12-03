@@ -1,0 +1,27 @@
+# A bounded 3-descent problem at each fixed admissible level
+
+For each fixed admissible noncube integer \(n\), and each finite set of primes \(S\), there are \(\gg_{n,S}Y/\log Y\) distinct integer coordinates \(z\) with \(|z|\le Y\) for which \(D=|n-z^3|>1\) has the following properties.
+
+* \(D\) is squarefree, prime to every prime in \(S\), and has at most **four** prime factors.
+* \(x^3+y^3=n-z^3\) has an integral point over every \(\mathbb Z_p\). Its elliptic curve \(E_D\) has root number \(-1\).
+* Its \(3^\infty\)-Selmer corank is one of \(1,3,5,7\). More precisely, its finite \(3\)-Selmer dimension is at most \(2\omega(D)-r+t-1\), where \(r\) counts primes \(p\mid D\) inert in \(\mathbb Q(\sqrt{-3})\), and \(t=1\) when \(D\equiv8\pmod9\), \(t=0\) when \(D\equiv7\pmod9\).
+
+In particular one can choose infinitely many such fibers with pairwise coprime \(D\). Failure of the integer-coordinate conclusion for this particular \(n\) would force the \(3\)-primary part of the Tate–Shafarevich group on **each** of these curves to contain a copy of \(\mathbb Q_3/\mathbb Z_3\). The curves are pairwise nonisogenous over \(\mathbb Q\). This statement at each fixed \(n\) is complementary to the [density-one rank-one theorem](cube_shift_rank_density.md). The sieve and the Selmer inputs in this note are classical paper results.
+
+## Sieve on the integer coordinate
+
+The [uniform Fermat-slice construction](uniform_fermat_slices.md) already gives the four-prime sieve, local points, and odd corank. The new estimate here is the absolute upper bound for that corank and the finite \(3\)-Selmer dimension on the same slices. The prescribed finite support gives the pairwise nonisogenous consequence.
+
+Use the sign \(s=\pm1\) and a progression \(u=b+Lt\) supplied by the [fixed-coordinate local argument](fixed_coordinate_rank.md). Put \(F(t)=sn+(b+Lt)^3\), so \(z=-su\) yields \(n-z^3=sF(t)\). Take \(L\) divisible by 126 and all primes in \(S\). At \(2,3,7\) require \(F\) odd, \(F\bmod9\in\{7,8\}\), and \(F\bmod7\in\{1,2,5,6\}\). At each further prime dividing \(L\), choose an input class where the monic cubic \(sn+u^3\) is nonzero. Such a class exists as the prime exceeds three. Then \(F\) is irreducible over \(\mathbb Q\) because \(n\) is a noncube. There is no fixed prime divisor, since primes not dividing \(L\) see all residues \(u\) and have size at least five. Booker–Browning, Theorem 1.1 and Table 1 at \(h=3,\kappa=1\), give the stated count with \(F(t)>1\) squarefree and \(\Omega(F(t))\le4\). Changing variables from \(t\) to \(z\) changes the constant only. The local points and the sign follow from the [local argument](fixed_coordinate_rank.md). Reapply the construction with prior supports included in \(S\) to obtain the pairwise coprime sequence. [Booker–Browning](https://arxiv.org/pdf/1511.00601#page=2) · [Kezuka, Proposition 4.1](https://arxiv.org/pdf/2110.05521#page=13)
+
+## Size of the two isogeny Selmer groups
+
+Use the isogeny \(\phi:E_D\to E'_D\) from the Fermat cubic to \(E'_D:Y(Y+D)=X^3\). It sends \((x,y)\) to \((-xy,-x^3)\). Its kernel is \(\mu_3\); the dual has rational kernel of order three. Write \(a=\dim\mathrm{Sel}_\phi(E_D)\) and \(b=\dim\mathrm{Sel}_{\hat\phi}(E'_D)\). The Kummer map to \(\mathbb Q_p^*/\mathbb Q_p^{*3}\) on \(E'_D\) is represented by \(Y\), up to inversion, away from its zero and pole. Indeed \(Y\) has divisor \(3(0,0)-3O\) and on \(E_D\) pulls back to a cube. At \(p\nmid D\), for \(Y\ne0,-D\), if \(v_p(Y)>0\) one has \(v_p(Y+D)=0\), and if \(v_p(Y)<0\) one has \(v_p(Y+D)=v_p(Y)\). In either case \(3\mid v_p(Y)\). The exceptional points have the same zero valuation modulo three by local continuity. Thus every global class in the first Selmer group is represented by a product of powers of primes dividing \(D\), even at the prime 3. The sign contributes no generator, so \(a\le\omega(D)\). [Isogeny on the Fermat cubic](https://people.math.harvard.edu/~elkies/euler_14t.pdf#page=7)
+
+The Cassels–Satgé isogeny ratio is \(a-b=r-t\). The paired isogeny exact sequence gives \(\dim\mathrm{Sel}_3(E_D)\le a+b-1\), where one dimension is removed for the rational dual kernel. The source has trivial rational three-torsion for these squarefree \(D>1\). Consequently
+\[
+ \dim\mathrm{Sel}_3(E_D)\le 2\omega(D)-r+t-1.
+\]
+For \(D\equiv7\bmod9\) this is at most seven. For \(D\equiv8\bmod9\) one has \(r\ge1\) since \(D\equiv2\bmod3\), so again it is at most seven. The proven 3-parity theorem and the sign give odd \(3^\infty\)-Selmer corank, bounded above by the displayed finite dimension. If there is no rational affine pair, the Mordell–Weil rank is zero. The Kummer sequence then identifies the \(3^\infty\)-Selmer group with the \(3\)-primary Tate–Shafarevich group, and its positive corank yields a copy of \(\mathbb Q_3/\mathbb Z_3\). Finally each \(D\) has bad reduction at its own prime divisors \(p\ge5\) (the short model has discriminant of valuation four), where every other curve in the pairwise coprime sequence has good reduction. Good reduction is preserved under isogeny. [Kezuka, proof of Theorem 3.1, including the ratio, exact sequence, torsion, and parity references](https://arxiv.org/pdf/2110.05521#page=12)
+
+The corank bound alone supplies no rational affine point. Finiteness of the \(3\)-primary Tate–Shafarevich group for even one of these fibers at a prescribed \(n\) would imply a rational triple at that level with integer \(z\). The two companions would still have unrestricted denominators.

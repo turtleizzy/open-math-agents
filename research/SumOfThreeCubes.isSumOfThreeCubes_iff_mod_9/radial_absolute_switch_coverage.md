@@ -1,0 +1,22 @@
+# Local terminal switches at all admissible integer levels
+
+A fixed finite list of eight rational plane switches supplies a terminal denominator removal locally at every nonzero admissible integer \(n\). For each \(n\), one switch works simultaneously at every place. The new triple is locally integral at every finite place. The old triple is integral away from a specified fixed integer \(b\), with exact pole order one at every prime dividing \(b\). Seven rows have prime \(b\). The remaining row has \(b=1111=11\cdot101\). For the given \(n\), the same switch works globally at \(nk\) for \(\gg_{n,M}X^{2/3}/(\log X)^3\) distinct positive rough squarefree \(k\le X\) in any prescribed principal progression \(k\equiv1\bmod M\), prime to \(6bnM\). The value \(k=1\) still requires a global point on the plane. [First four rows and the sieve](radial_quadratic_plane_switch.md) · [Lean certificates for the additional rows](RadialSwitchResidueCoverage.lean)
+
+The four existing rows cover every level outside \(n\equiv\pm3,\pm12\bmod27\) and \(n\equiv\pm2\bmod7\) simultaneously. For the four outstanding combinations use the following rows. The new plane in each case has slope \(\lambda\), meaning \(z=\lambda(x+y)\).
+
+| Condition on \(n\) | Cleared \(b\) | New slope \(\lambda\) | Identity parameters |
+|---|---:|---:|---|
+| even, \(\pm3\bmod27\) | 1111 | 873707 | \(I=581687\) |
+| even, \(\pm12\bmod27\) | 17659 | 10385579 | \(I=-196437391\) |
+| odd, \(\pm3\bmod27\) | 43 | \(1891/2\) | \(a=1,i=-1805,j=1891\) |
+| odd, \(\pm12\bmod27\) | 359 | \(-147665/512\) | \(a=16,i=-195755,j=-147665\) |
+
+In the even rows \(b^6+4I^3=1+4\lambda^3\) with \((b,I)=1\). For rational new pair sum \(s\), difference \(w\), the old triple has sum \(b^2s\), difference \(w/b\), and last coordinate \(Is\). The dyadic equation is smooth for **even** \(n\). Set \(x\) odd and \(y\) even modulo 2. Then the derivative in \(y\) is a unit since \(\lambda\) is odd. At an odd \(p\mid b\), requiring \(w\) to be a unit gives exact local denominator \(p\). Both small prime divisors of 1111 are \(2\bmod3\). For \(p=11,101\) and unit \(n\), set \(s=1\) and choose a unit \(w\) with \(1+4\lambda^3+3w^2\ne0\bmod p\), excluding at most two units. Unit scaling realizes every nonzero residue since cubing is bijective, with smoothness by Euler's identity. For \(p\mid n\) use \(w=1\) and lift from \(s=0\). At 17659 the standard Hasse bound allows deletion of the infinity and equal-coordinate points.
+
+In the odd rows \(2b^6+i^3=2a^6+j^3\) with \(i,j\) odd. The actual old and new triples in rational parameters \(h,T\) are respectively
+\[
+ (b^2h+aT/b,b^2h-aT/b,ih),\qquad (a^2h+T,a^2h-T,jh).
+\]
+Their common level is the integer binary form \((2a^6+j^3)h^3+6a^2 hT^2\). At two set \(T=0\). Any odd target divided by \(2a^6+j^3\) is a dyadic unit cube, giving an integral \(h\). At odd primes the change \((h,T)\mapsto(s,w)=(2a^2h,2T)\) is invertible over the local integers. At the sole old prime require \(T\) a unit. This can be done by the Hasse bound at 43 and 359, or by lifting \(s=0,w=1\) when the level is divisible by that prime. In the row \(a=16\) the old-to-new change also involves division by 16. The terminal implication therefore retains a fixed 2-adic congruence on an old mark, supplied by the local construction.
+
+At three the values on the repeated-coordinate ray in the four rows are respectively \(3,12,3,12\bmod27\). At an odd row use \(h=1,T=0\). At an even row use \(x=y=1\). Their unit multiples by cubes and their negatives give all indicated 3-adic levels. At seven the four slopes reduce respectively to \(2,1,4,0\). For the first three the slope has cube one, so \((x,y,z)=(1,0,\lambda)\) gives level 2. In the last row \((1,1,0)\) works. Negation and nonsingular lifting realize the levels congruent to \(\pm2\). Every other odd prime satisfies the preceding local calculation for an integral prime-adic slope, with the same treatment of \(p\mid1+4\lambda^3\). The real forms take either sign. Apply the binary cubic sieve from the first four rows, using \(h,T\) as the integral lattice in the new dyadic rows. Its linear factor \(h\) and distinct quadratic factor give the same root bound and the same determinant estimate for large prime squares. In the even rows use the lattice \((x,y)\), so \(x+y\) is the linear factor. The required old prime orders and the dyadic conditions are finite congruences on these parameters.
