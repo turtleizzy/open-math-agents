@@ -4,7 +4,7 @@ For every integer $n\not\equiv\pm4\pmod9$ there is an effectively specified resi
 $$
  x+y+z=S,\qquad x^3+y^3+z^3=n
 $$
-have a solution over $\mathbb Z_p$. The modulus $1890=2\cdot5\cdot7\cdot27$ is independent of $n$. A real solution always exists, since on the line $x=y$ the remaining cubic has odd degree. For $9\mid n$, one may replace $27$ by $3$ in the modulus. The congruence $3\mid S$ is then both necessary and sufficient for solubility at 3.
+have a solution over $\mathbb Z_p$. The modulus $1890=2\cdot5\cdot7\cdot27$ is independent of $n$. A real solution always exists, since on the line $x=y$ the remaining cubic has odd degree. For $9\mid n$, one may replace $27$ by $3$ in the modulus. The congruence $3\mid S$ is then both necessary and sufficient for solubility at 3. The full progression assertions for all primes are [theorems in the pinned Lean kernel](TotalSumLocalProgression.lean).
 
 ## Every prime at least eleven
 
@@ -16,13 +16,13 @@ $$
 $$
 Conversely $A=1/X$ and $B,C=(2S-A\pm AY)/2$. These changes are inverse morphisms on the affine open $X\ne0$ (equivalently $ABC\ne0$). A smooth point there lifts.
 
-If $f$ is squarefree, its smooth projective completion has one point at infinity and the two points $(0,\pm1)$. Hasse's bound gives more than three points for $p\ge11$. There is also an elementary proof requiring no bound for elliptic curves. If no $X\ne0$ works, then all $f(X)$ there are nonzero nonsquares, and with $m=(p-1)/2$,
+The following elementary argument finds a point with $X\ne0$ for *any* cubic $f$ over $\mathbb F_p$. If no such $X$ works, all $f(X)$ for nonzero $X$ are nonsquares and nonzero. With $m=(p-1)/2$, Euler's criterion then gives
 $$
  f^m=(X^{p-1}-1)Q-1,\qquad \deg Q=m.
 $$
-Differentiate and multiply by $f$. Comparing terms of degree below $p-2$ gives $fQ'=mf'(Q+1)$, since both sides of this last identity have degrees at most $m+2<p-2$. At each simple root of $f$ the order $j$ of $Q+1$ must satisfy $j\equiv m\pmod p$, by comparing the lowest coefficients in the derivative identity, including the case $j=0$. Thus $j=m$, since $\deg Q<p$. Three different roots would give degree at least $3m$. The case $Q+1=0$ is impossible from the original equation at $X=0$.
+Differentiate and multiply by $f$. Comparing terms of degree below $p-2$ gives $fQ'=mf'(Q+1)$, since both sides of this last identity have degree at most $m+2<p-2$. The coefficient of degree $m+2$ on the left is $m\,\operatorname{lc}(f)\operatorname{lc}(Q)$. On the right it is $3m\,\operatorname{lc}(f)\operatorname{lc}(Q)$. This would force $2m=0\bmod p$, whereas $2m=p-1$. [Lean proof for every cubic](TotalSumFiniteCubic.lean)
 
-If $f$ is singular, it cannot be a cube of a linear polynomial: comparing the $X,X^2$ coefficients with $(1-aX)^3$ would force $S=a=0$ and then $K=0$. Therefore $f=h(X-e)^2(X-r)$ with $h\ne0$, $e,r\in\mathbb F_p$ distinct. The parametrization $X=r+v^2/h$, $Y=v(X-e)$ excludes at most four $v$ from $X=0,e$. This yields a smooth affine point. The argument covers all residues of $n$ and $S$, including $p\mid n$. The exceptional characteristic-zero plane $S^3=n$ already gives $(S,0,0)$, and $S^3=9n$ gives $(S/3,S/3,S/3)$ because $3\mid S$.
+A reconstructed point on the plane is smooth unless $x^2=y^2=z^2$. In that exception, taking all sign patterns gives $S^3=n$ or $S^3=9n$. For $S^3=n$ choose $(S,0,0)$ when $S\ne0$, or $(1,-1,0)$ otherwise. For the remaining singular fibers put $t=S/3\ne0$. The point $(4t,4t,-5t)$ has the required cube sum and has a nonzero partial derivative. Thus every residue pair $(S,n)$ at every $p\ge11$ gives a smooth affine point. The finite-field reconstruction and Hensel lift are [kernel-checked](TotalSumGoodPlaces.lean).
 
 ## The four small primes
 

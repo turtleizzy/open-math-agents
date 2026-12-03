@@ -1,0 +1,49 @@
+# Six radial multiplications at one inert prime
+
+Let \(n\ne0\) be a noncube integer. Fix a rational point \(P\) on \(X_n:x^3+y^3+z^3=n\) with nonzero coordinate sum and an unequal pair of coordinates. For every sufficiently large prime \(p\equiv2\pmod3\) with \(p\nmid n\), every point of
+\[
+   \{(x,y,z)\in X_n(\mathbb Z_p):x+y+z\in\mathbb Z_p^\times\}
+\]
+can be approximated to arbitrary \(p\)-adic precision by a rational point reached from \(P\) by at most six radial elliptic multiplications. The threshold for \(p\) is absolute. Multiplications may select any of the three distinguished coordinates at successive steps. The same statement holds with five moves outside a bounded number of residue classes. The argument treats a single prime. It supplies no bound on denominator primes away from \(p\).
+
+At \(p\) divide coordinates by the unique unit cube root of \(n\). This identifies the pointed local fibers with those of \(X_1\). Order the original unequal pair first. By three multiplications the closure of the rational orbit then contains the whole local line \((u,-u,1)\). The subsequent multiplications below can start at points in this closure. Given an affine output of a fixed multiplication on a smooth fiber, the operation is continuous in the marking point and in the fiber near that input. Successive choices of local limits can therefore be realized to any prescribed precision by ordinary rational multiplications, working backwards from the last desired open ball. [Three-move approximation](flex_switch_approximation.md)
+
+## Two simultaneous generators on intersecting fibers
+
+Write \(t=x/(y+z)\) for the fourth fiber slope. The marked point on the cancellation line is \(H_t=(t/(1+t),-t/(1+t),1)\). In the short coordinates on the fiber \(E_{x,t}\) its image is
+\[
+ (12(1+t),-36(1+2t))\ \in\ \{Y^2=X^3-432(1+4t^3)\}.
+\]
+Over the finite field all good short curves \(Y^2=X^3+c\) are cyclic of order \(N=p+1\). Each ordinate determines one abscissa. The smaller invariant factor divides both \(p-1\) and \(p+1\) by the Weil pairing, and the unique nonzero point of order two excludes a factor of two in that invariant. [Finite-field group calculation](radial_mixed_order_descent.md) · [Checked section, twist and good-coordinate identities](FlexInertOrbit.lean)
+
+The smooth projective normalization \(C\) of \(w^6=1+4t^3\) has genus four. The three finite branch points of its map to the \(t\)-line have index six, and infinity has index two. Map \(C\) to \(E:Y^2=X^3-432\) by
+\[
+   \psi(t,w)=\bigl(12(1+t)/w^2,-36(1+2t)/w^3\bigr).
+\]
+The abscissa has a double pole at each of the three finite branch points and is regular over infinity. It follows that \(\deg\psi=3\). It cannot factor through a nontrivial unramified isogeny over the algebraic closure. Such an isogeny would have degree three, and the remaining map of degree one would equate genera four and one. In particular the pullback of every connected cyclic isogeny cover of \(E\) is geometrically connected. If it were disconnected, the stabilizer of a component would give a nontrivial intermediate isogeny through which \(\psi\) factors.
+
+For the fifth fiber take \(F=E_{y,\eta}\), where \(\eta=y/(x+z)\) is fixed. Exclude the singular and infinite slopes and \(\eta=-1\). Projecting from the affine origin onto projective directions in this plane exhibits \(F\to\mathbb P^1_t\) as a cyclic cubic cover geometrically. Indeed \(t\) is a projective coordinate on the line of directions, since the base point \([0:1:-1]\) of the \(x\)-pencil belongs to this line only for \(\eta=-1\). Scaling a direction to level one takes a cube root. The branch points are the three distinct boundary directions. Discard the \(\eta\) for which any of these directions lies over a branch point of \(C\). There are absolutely boundedly many. For each of the four exceptional \(t\)-values its line cuts the boundary Fermat cubic in at most three points. Each determines a unique \(\eta\) unless it is the base point \([1:0:-1]\) of the \(y\)-pencil, whose \(t=-1\) is unbranched for \(p>3\). Call all remaining residues of \(\eta\) generic.
+
+For generic \(\eta\), the normalized fiber product \(Z=F\times_{\mathbb P^1_t} C\) is geometrically connected. It has degree 18 over the line and genus 28. The ramification contributions at the branch points of \(C\) are \(45+9\), and those at the branch points of \(F\) contribute 36. For two characters of \(F(\mathbb F_p)\) and \(E(\mathbb F_p)\), take their cyclic covers from \(1-\mathrm{Frob}\). Pull the second back to \(C\) by \(\psi\). The two resulting connected covers of the \(t\)-line ramify only over their respective disjoint branch sets. Their geometric Galois closures are linearly disjoint, since any common subcover would be unramified everywhere over the projective line. Their fiber product is therefore connected, and over \(Z\) it has the product of the two character groups' image orders as its degree. Thus for a character pair other than the trivial pair its product pullback to \(Z\) is a geometrically nontrivial unramified character. Its point sum has absolute value at most \(54\sqrt p\). [Farashahi, Fouque, Shparlinski, Tibouchi and Voloch, §4, Lemma 1](https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf#page=8)
+
+In a cyclic group of order \(N\), a generator has indicator
+\[
+ \frac{\varphi(N)}{N}\sum_{d\mid N}\frac{\mu(d)}{\varphi(d)}
+            \sum_{\mathrm{ord}\,\chi=d}\chi .
+\]
+This follows from Möbius inversion on the index of the cyclic subgroup. Using the indicator twice and the Hasse–Weil estimate for the trivial pair, the number of points of \(Z(\mathbb F_p)\) whose two projections generate \(F(\mathbb F_p)\) and \(E(\mathbb F_p)\) is
+\[
+  \left(\frac{\varphi(N)}N\right)^2
+      \left(p+O(4^{\omega(N)}\sqrt p)\right).
+\]
+The constant is independent of \(\eta,p\), and the count tends to infinity since \(4^{\omega(N)}=N^{o(1)}\) and \(\varphi(N)/N=N^{-o(1)}\). Remove the bounded number of points at which the affine formulas fail, \(t=-1\), either relevant fiber is bad, or \(F\to\mathbb P^1_t\), \(C\to\mathbb P^1_t\) or \(\psi\) ramifies. At a surviving point the \(F\)-projection \(G\) generates its fifth fiber and \(H_t\) generates its fourth fiber, since the sixth root \(w\) gives an isomorphism to \(E\) over \(\mathbb F_p\).
+
+## Lifting and the sixth move
+
+Now fix the exact \(p\)-adic generic slope of the target's fifth fiber. Lift \(G\) on this curve. Its residue disk has \(p\) possibilities modulo \(p^2\). Since \(N=p+1\) is a unit, exactly one choice makes \([N]G\) have formal depth at least two. Locally \(t\) is an étale parameter and the chosen \(w\) lifts analytically as a sixth root. The map \(G\mapsto (t,w)\mapsto\psi(t,w)\) is also étale at the chosen residue, so at most one of the same \(p\) lifts makes \([N]H_t\) have depth at least two on the identified fixed curve \(E\). Choose a lift outside these two classes. Each selected point is then a topological generator of its full local group. Its multiples surject onto the residue group, while its \(N\)-fold multiple generates the formal kernel by the formal logarithm at \(p>3\). Fourth multiples of \(H_t\) can therefore approximate \(G\) and fifth multiples of \(G\) can approximate the target.
+
+The argument works for each choice of fifth coordinate. Choose the fourth coordinate from \(x,y\) and distinct from the fifth, since both vary along the cancellation line. For fourth coordinate \(y\) one reparametrizes the same line by \(-u\). Each ordered pair has an absolutely bounded exceptional slope set by the preceding branch argument. On the integral locus with unit total \(s=x+y+z\), write the projective shares \(a=x/s,b=y/s,c=z/s\). The slope of a coordinate is \(a/(1-a)\), interpreted projectively. Two exceptional shares determine the third, so only \(O(1)\) directions can have all three fifth-coordinate slopes exceptional. Since cubing on \(\mathbb F_p\) is bijective, each direction gives at most one level-one point.
+
+At each remaining exceptional target some coordinate specifies a good finite fiber. Otherwise every share is \(1\) or \(k=\lambda/(1+\lambda)\), where \(1+4\lambda^3=0\) has a unique root and \(\lambda\ne-1\). If \(h\) shares equal 1 then \(h+(3-h)k=1\). For \(h=0,1,2\) this gives \(k=1/3,0,-1\), respectively. None satisfies \((1-k)^3+4k^3=0\) in characteristic \(p>3\). For \(h=3\) the sum cannot equal one. The selected good slope is different from \(-1\). Its affine points all have nonzero total, since zero total would force its distinguished coordinate and the other pair sum to vanish, contrary to level one. The good fiber has \(\varphi(N)\to\infty\) generators in the residue group. Choose an affine generator outside the bounded exceptional set on the whole surface, then lift it to a topological generator on the exact fiber of the target by avoiding the one depth-two lift class. This lift is in the five-move closure. One final multiplication approximates the original target.
+
+There is a separate invariant on the complementary integral locus. If an integral output has \(k=v_p(x+y+z)>0\), then all its coordinates and pair sums are units since modulo \(p\) its cubic sum is \(3xyz\ne0\). Its slope on any of the three fibers is congruent to \(-1\), hence is good. A predecessor on that fiber with a denominator at \(p\) would reduce into the boundary subgroup, whose multiples still reduce there. Every predecessor is thus integral and, by the fixed slope, has the same \(k\). Indeed the total equals \((1+\lambda)\) times the complementary pair sum, a unit also at the predecessor because its total vanishes modulo \(p\). For exact sum zero the entire fixed plane has sum zero. This explains the unit-total hypothesis and the distinction between the local result and the general integral-points problem.
