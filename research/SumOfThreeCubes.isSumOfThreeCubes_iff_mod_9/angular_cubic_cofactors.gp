@@ -1,0 +1,20 @@
+\\ PARI/GP 2.15.4. Variables x and t denote the fiber and critical value.
+check(v,msg) = if(!v,print("Failed: ",msg);quit(1));
+exception(k,u) = 16*u^3 + (-512*k^9-2640*k^6-528*k^3+8)*u^2 + (4096*k^18-13056*k^15+15072*k^12-6140*k^9+996*k^6-240*k^3+1)*u -1728*k^21+6480*k^18-9396*k^15+6615*k^12-2349*k^9+405*k^6-27*k^3;
+F = (12*k^3-3)*(x^3-n)^2-36*k^2*a*x*(x^3-n)+36*k*a^2*x^2-12*a^3;
+E = 176319369216*a^6*(4*k^3-1)*n^6*exception(k,a^3/n^2);
+check(poldisc(F,x)==E,"general discriminant");
+V = 64*k^9-48*k^6-96*k^3-1;
+W = 128*k^9-129*k^6+54*k^3+1;
+check(poldisc(exception(k,u),u)==6912*k^6*V^2*W^3,"critical cofactor discriminant");
+check(nfroots(,V)==[] && nfroots(,W)==[],"rational exceptional directions");
+check(!sum(i=0,4,lift(subst(V,k,Mod(i,5)))==0),"mod 5 direction");
+check(!sum(i=0,6,lift(subst(W,k,Mod(i,7)))==0),"mod 7 direction");
+A2 = vector(5,i,lift(exception(Mod(2,5),i-1)));
+A3 = vector(5,i,lift(exception(Mod(3,5),i-1)));
+check(A2==[2,1,1,3,3] && A3==[3,4,3,1,4],"normalized mod 5 classes");
+f=321*(x^3-1)^2-324*x*(x^3-1)+108*x^2;
+R=Mod(1,5)*polresultant(f-t,deriv(f,x),x);
+check(R==Mod(1,5)*(-t^5+2*t^4-2*t^3+t^2+t+2),"five critical values");
+check(poldegree(gcd(R,deriv(R,t)),t)==0,"critical-value collision");
+print("General sextic discriminant checked. Values modulo 5: ",A2," and ",A3,". Five distinct critical values at a=n=1.");
