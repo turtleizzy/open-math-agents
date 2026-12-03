@@ -1,0 +1,30 @@
+# The open image after a fourth radial multiplication
+
+Use the hypotheses of [the three-move approximation theorem](flex_switch_approximation.md). Thus $n$ is nonzero and noncubic, the starting rational triple has nonzero coordinate sum and an unequal first pair after a fixed permutation; the finite primes in $S$ exceed three, do not divide $n$, and admit a cube root $\gamma_p$ of $n$. Choose also $\gamma_\infty=\sqrt[3]n$. For each $p\in S$ there is an open neighborhood $U_p$ of $(2\gamma_p,-2\gamma_p,\gamma_p)$ in $X_n(\mathbb Q_p)$ such that the closure of the four-move orbit contains
+\[
+             X_n(\mathbb R)\times\prod_{p\in S} U_p .
+\]
+Here $X_n$ denotes the affine surface. The fourth move uses the planes with distinguished coordinate $x$. The finite-place neighborhoods are centered at integral points and may be taken inside the integral locus.
+
+Normalize the surface at each place by dividing all three coordinates by $\gamma_v$. The three-move result puts the entire product of lines with independent parameters $H(t_v)=(t_v,-t_v,1)$ in the closure. For the fourth operation the slope is $\mu=t/(1-t)$, with nonzero derivative near $t=2$. On the normalized surface $H(2)$ is a rational nontorsion mark on the smooth rational fiber $\mu=-2$. Indeed, an affine rational two-torsion mark requires the two undistinguished coordinates to be equal; affine three-torsion requires distinguished slope zero, and rational boundary three-torsion requires slope $-1$. The rational torsion exponent divides six. These tests show $H(t)$ is nontorsion for every rational $t\notin\{-1,0,1\}$. [Rational torsion classification](radial_rational_torsion.md)
+
+At each $p$ take a common positive integer $N$ such that $[N]H(2)$ is in a sufficiently deep formal neighborhood at every selected prime. It is nonzero, even at a prime of bad reduction of this particular fiber, since it comes from a nontorsion rational point. For $t$ in a neighborhood of 2 the curve stays smooth over $\mathbb Q_p$, and $[N]H(t)$ stays inside an analytic formal group disk. Shrink the neighborhoods so the formal logarithm and exponential are defined with analytic dependence on $t$ and $L(t)=\log([N]H(t))$ is nonzero throughout. One may use a short Weierstrass equation after one fixed scaling on this neighborhood; its coefficients are bounded and one sufficiently deep formal disk works throughout. The map
+\[
+      (t,b)\longmapsto H(t)+\exp(bL(t)),\qquad b\in\mathbb Z_p,
+\]
+has rank two at $(2,0)$. In fact its slope is $\mu(t)$ independent of $b$, with $\mu'(2)\ne0$, and the derivative in the fiber direction is nonzero since $L(2)\ne0$. The local inverse function theorem gives $U_p$. At integer $b$ the map is multiplication by $1+Nb$ on the current fiber.
+
+At the finite places independent $b_p$ can be approximated by one integer $b$ via CRT. On the real normalized line choose any rational $t_\infty$ outside the three exceptions; the remaining progression of $1+Nb$-multiples of $H(t_\infty)$ is dense in its connected real elliptic group. The curve is connected since its short cubic $X^3+c$ has one real root. For each fixed chosen multiplier the group operation varies continuously over the smooth part of the pencil. Thus it may be applied to the product closure already supplied by the first three moves, retaining affine images by working in a neighborhood of the desired output. The slopes of the eligible rational $t_\infty$ are dense in the real base. Their smooth fibers are dense in the affine real surface, by the implicit function theorem off the proper critical locus of the slope map. The complement of this locus is dense in the smooth real surface; alternatively its local real dimension is two and the exceptional algebraic curves have real dimension at most one. Taking closure gives the stated real factor.
+
+## Number of reached residues at a single prime
+
+At each $p>3$ with $p\nmid n$ where $n$ is a cube, let $S=\{p\}$. For $p\equiv2\pmod3$ the four-move closure meets $\gg p^2/\tau(p+1)$ distinct integral residue classes of the original affine surface. For general $p$ it meets $\gg_\epsilon p^{3/2-\epsilon}$ classes for every $\epsilon>0$ and sufficiently large $p$. These count residue classes realized by actual rational outputs: an integral residue class is open in the local topology.
+
+Normalize to $n=1$. Remove $O(1)$ parameters $t\in\mathbb F_p$ for which $t=1$ or $1+4\mu^3=0$. On the remaining fibers the short coordinates of $H(t)$ are
+\[
+   X_0=12/(1-t),\qquad Y_0=-36(t+1)/(1-t),\qquad
+   Y_0^2/X_0^3=\tfrac34(t+1)^2(1-t).
+\]
+Among all marked fibers there are at most six classes of good Mordell twists over $\mathbb F_p$: the short constant is classified modulo sixth powers. Identify each fiber with a fixed representative by scaling the coordinates by a square and a cube of the same scalar. The invariant $Y_0^2/X_0^3$ is preserved. Each point of each representative group is the image of at most three of our marks after making these identifications, because the displayed polynomial in $t$ has degree three, with nonzero leading coefficient.
+
+For $p\equiv2\pmod3$ each group is cyclic of order $N=p+1$. At most $R\tau(N)$ of its elements have order at most $R$, by summing over the divisors $d\le R$ of $N$. Thus at most $18 R\tau(p+1)$ parameters have such order. Taking $R$ a sufficiently small constant times $p/\tau(p+1)$ leaves $\gg p$ parameters. On each good fiber the multiples of its marked reduction give more than $R$ distinct residues; at most three are boundary. All the affine residues occur in the closure: start at a lift of $t$ on the local cancellation line by the first three moves and apply the indicated fixed fourth multiplier. Distinct parameters specify distinct slopes, hence disjoint affine points except possibly where $y+z=x=0$, which would give $n=0$. For arbitrary $p$ the finite group has at most two generators and $N\asymp p$. It has at most $R^2\tau(N)$ elements of order at most $R$; use $R=p^{1/2-\epsilon}$ and $\tau(N)=p^{o(1)}$ on the at most six groups. [Finite-field group structure and boundary count](radial_mixed_order_descent.md)
