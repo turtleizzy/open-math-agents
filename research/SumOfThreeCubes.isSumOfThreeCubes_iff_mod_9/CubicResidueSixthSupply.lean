@@ -70,14 +70,20 @@ private theorem odd_division (a h r v : ℤ) (hr : h=2*r+1)
   let u := 2*r^3+3*r^2+2*r+6*h^2*v^3+48*h*v^6+128*v^9
   exact ⟨2*u+1,⟨u,by ring⟩,by dsimp only [u]; rw [ha,hr]; ring⟩
 
-theorem exists_avoiding (h : ℤ) (M : ℕ) (hM : 0<M) :
-    ∃ d : ℕ, 0<d ∧ M.Coprime d ∧ IsSumOfThreeCubes ((d:ℤ)^6*(72*h)) ∧
+/-- Halving the three coordinates once more reaches 9h whenever h=a³+2j. -/
+theorem nine_twist (a j : ℤ) : IsSumOfThreeCubes ((a*j)^6*(9*(a^3+2*j))) := by
+  refine ⟨j^3+6*a^3*j^2+9*a^6*j+3*a^9,-6*a^3*j^2-9*a^6*j-3*a^9,
+    -j^3-6*a^3*j^2-3*a^6*j,?_⟩
+  ring
+
+theorem exists_at_parity (h : ℤ) (M : ℕ) (hM : 0<M) :
+    ∃ d : ℕ, 0<d ∧ M.Coprime d ∧ IsSumOfThreeCubes ((d:ℤ)^6*(if 2∣h then 72*h else 9*h)) ∧
       ∀ p : ℕ, p.Prime → p∣d → ∃ x:ℤ, (p:ℤ)∣h-x^3 := by
   let b := sel h M
   let a := -h-b^3
   have finish (d:ℤ) (ho:Odd d) (hd:d ∣ prod h b)
-      (hw:IsSumOfThreeCubes (d^6*(72*h))) :
-      ∃ D:ℕ, 0<D ∧ M.Coprime D ∧ IsSumOfThreeCubes ((D:ℤ)^6*(72*h)) ∧
+      (hw:IsSumOfThreeCubes (d^6*(if 2∣h then 72*h else 9*h))) :
+      ∃ D:ℕ, 0<D ∧ M.Coprime D ∧ IsSumOfThreeCubes ((D:ℤ)^6*(if 2∣h then 72*h else 9*h)) ∧
         ∀ p:ℕ, p.Prime → p∣D → ∃ x:ℤ,(p:ℤ)∣h-x^3 := by
     have hd0 : d≠0 := by rintro rfl; simp at ho
     refine ⟨d.natAbs,Int.natAbs_pos.mpr hd0,?_,?_,residue h b d hd⟩
@@ -100,7 +106,8 @@ theorem exists_avoiding (h : ℤ) (M : ℕ) (hM : 0<M) :
     have hk : Odd (h-a^3) := by
       obtain ⟨i,hi⟩ := ha
       exact ⟨r-4*i^3-6*i^2-3*i-1,by rw [hr,hi]; ring⟩
-    exact finish _ (ha.mul hk) (dvd_refl _) (SquareAvoidAt72.twist h a)
+    exact finish _ (ha.mul hk) (dvd_refl _) (by
+      simpa only [if_pos (show (2:ℤ)∣h from ⟨r,hr⟩)] using SquareAvoidAt72.twist h a)
   · let r := h/2
     have hr : h=2*r+1 := by dsimp [r]; omega
     let v := r+t+1
@@ -111,7 +118,18 @@ theorem exists_avoiding (h : ℤ) (M : ℕ) (hM : 0<M) :
     refine finish (a*k) (hao.mul hko) ?_ ?_
     · change a*k ∣ a*(h-a^3)
       exact ⟨2, by linear_combination a*hnk⟩
-    · simpa only [←hnk] using SquareAvoidAt72.halved a k
+    · simpa [he,←hnk] using nine_twist a k
+
+theorem exists_avoiding (h : ℤ) (M : ℕ) (hM : 0<M) :
+    ∃ d : ℕ, 0<d ∧ M.Coprime d ∧ IsSumOfThreeCubes ((d:ℤ)^6*(72*h)) ∧
+      ∀ p : ℕ, p.Prime → p∣d → ∃ x:ℤ,(p:ℤ)∣h-x^3 := by
+  obtain ⟨d,hd,hc,hy,roots⟩ := exists_at_parity h M hM
+  refine ⟨d,hd,hc,?_,roots⟩
+  by_cases he : 2∣h
+  · simpa [he] using hy
+  · simp only [if_neg he] at hy
+    obtain ⟨x,y,z,eq⟩ := hy
+    exact ⟨2*x,2*y,2*z,by linear_combination 8*eq⟩
 
 #print axioms exists_avoiding
 end ThreeCubesResearch.CubicResidueSixthSupply

@@ -38,3 +38,7 @@ For the global counting criterion suppose, to the contrary, that \(E_m(T)=o(T^{1
                  =o_m(X/(\log X)^2).
 \]
 This contradicts the lower count. The sieve application and the asymptotic arguments are written proofs. Lean checks the representation at cube cofactors, the deductions from a supplied finite set of factors, and the bound on the size of a cover by four residue classes per modulus.
+
+## Odd multiples of nine
+
+The same counting equivalence and window estimate hold for every odd \(m=9h\), using the same definition of \(E_m\). If \(h=b^3\) then \(9h=(2b)^3+b^3+0^3\). Otherwise take \(a\equiv-h\bmod4\) and \(j=(h-a^3)/2\), both odd. The identity \(I(9h(aj)^6)\) makes \(D=|a(h-a^3)/2|\) a usable multiplier directly at \(9h\). At the odd primes dividing \(9h\) choose the same unit classes as above. The quartic on the resulting progression has the same two irreducible factors, no fixed prime divisor, and the same \(O_h(X^3)\) bound for every individual prime factor. The proof from Booker and Browning's lower count through the residue-class covering bound therefore applies in full. This counting theorem uses its own progression of multipliers. [Lean identity at \(9h\)](CubicResidueSixthSupply.lean) · [Fixed scaling for arbitrary targets](ParitySixthTransfer.lean)

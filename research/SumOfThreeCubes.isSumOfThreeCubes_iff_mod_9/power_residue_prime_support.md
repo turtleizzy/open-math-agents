@@ -13,6 +13,24 @@ Use the identity \(I(72h[a(h-a^3)]^6)\) with \(a=-h-b^3\), and write \(k=h-a^3\)
 
 At two, require \(b\) odd for even \(h\), giving \(a,k\) odd. For odd \(h\), require \(b\) even. Then \(a\equiv-h\bmod4\) and \(k\equiv2\bmod4\). The halved identity gives \(I(72h[ak/2]^6)\) with \(ak/2\) odd. In the cancellation argument take \(M\) divisible by all primes below the cutoff and by all prime divisors of the level. At the intermediate level \(72q^6h\), a root \(h\equiv x^3\bmod p\) gives \(q^6h\equiv(q^2x)^3\bmod p\). [Integral identities](SquareAvoidAt72.lean) · [Prime-factor descent](RoughSixthPowerTransfer.lean)
 
+## Removing the fixed factor of two at odd targets
+
+The three numerators in the halved identity are all even. For odd \(h=a^3+2j\) this gives \(I(9h(aj)^6)\). The coordinates are
+\[
+ j^3+6a^3j^2+9a^6j+3a^9,\qquad
+ -6a^3j^2-9a^6j-3a^9,\qquad -j^3-6a^3j^2-3a^6j.
+\]
+The same local choices make \(aj\) coprime to \(M\) and \(h\) a cube modulo each of its primes. Combining odd \(h\) with the earlier construction for \(8\mid h\) gives the supply at \(9h\) whenever \(h\) is odd or divisible by eight. In the latter case write \(h=8u\) and double a cube root of \(u\) modulo each prime. This condition on \(h\) persists under multiplication by a sixth power.
+
+Define \(s(n)\) to contain a factor of two exactly if \(2\mid n\) and \(8\nmid n\), and a factor of three exactly if \(9\nmid n\). Thus \(s(n)\in\{1,2,3,6\}\). The original conjecture is equivalent to the conjunction of the following claims.
+
+1. For each admissible \(n\), \(I(s(n)^3 n)\) implies \(I(n)\).
+2. At levels \(9h\) with \(h\) odd or divisible by eight, cancel \(p^{6e}\) for every sufficiently large good prime \(p\) at which \(h\) is a cube.
+
+Indeed \(s(n)^3 n=9h\) with \(h\) in the stated classes. At every odd admissible target the fixed multiplier in the first claim is \(27\) if \(9\nmid n\), and \(1\) otherwise. Both the construction at odd levels and this equivalence have Lean proofs. [Parity-sensitive reduction](ParitySixthTransfer.lean)
+
+At a remaining prime \(p>3\) coprime to \(9h\), a cube root of \(h\bmod p\) lifts by Hensel's lemma to \(t\in\mathbb Z_p^\times\). The explicit point \((2t,t,0)\) then lies on \(x^3+y^3+z^3=9h\). The corresponding line has a rational point on this affine surface exactly when \(h\) is a rational cube, since its intersection equation is \(t^3=h\). Prime cancellation still requires a global integral point for the noncube levels.
+
 ## Powers of any prescribed order divisible by three
 
 Let \(N\ge1\), \(r=3N\), and \(c_r=(1-2^r)\bigl(1-(1-2^r)^r\bigr)\), a nonzero integer. Whenever \(c_r\mid H\), one can obtain \(I(72H d^6)\) with \(d>0\) coprime to any prescribed positive modulus and with \(H\) an \(r\)-th power modulo every \(p\mid d\). Set \(b=H-t^r\), \(a=b^N\), \(k=H-b^r\). Each factor of \(ak\) gives the required residue. At \(p\mid H\), take \(t=1\). For \(H\ne0\bmod p\), take \(t=0\) unless \(H^r=H\bmod p\). In that case \(t=2H\) gives
