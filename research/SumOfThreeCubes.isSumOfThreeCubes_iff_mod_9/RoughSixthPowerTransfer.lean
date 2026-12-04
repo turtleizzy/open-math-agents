@@ -124,12 +124,11 @@ def GoodSixthTransfer : Prop := ∃ B : ℕ, ∀ (p e : ℕ) (m : ℤ),
   p.Prime → B<p → 72 ∣ m → ¬(p:ℤ) ∣ m →
     IsSumOfThreeCubes ((p:ℤ)^(6*e)*m) → IsSumOfThreeCubes m
 
-private theorem clear {B : ℕ}
-    (cancel : ∀ (p e : ℕ) (m : ℤ), p.Prime → B<p → 72 ∣ m → ¬(p:ℤ) ∣ m →
-      IsSumOfThreeCubes ((p:ℤ)^(6*e)*m) → IsSumOfThreeCubes m)
-    (m : ℤ) (hm : 72 ∣ m) (d : ℕ) (hd : 0<d)
-    (hg : ∀ p : ℕ, p.Prime → p∣d → B<p ∧ ¬(p:ℤ) ∣ m)
-    (hr : IsSumOfThreeCubes ((d:ℤ)^6*m)) : IsSumOfThreeCubes m := by
+/-- To reach m it suffices to cancel along the divisor lattice of one represented twist. -/
+theorem clear_power_twists (k : ℕ) (m : ℤ) (d : ℕ) (hd : 0<d)
+    (cancel : ∀ p e q : ℕ, p.Prime → p∣d → q∣d → ¬p∣q →
+      IsSumOfThreeCubes ((p:ℤ)^(k*e)*((q:ℤ)^k*m)) → IsSumOfThreeCubes ((q:ℤ)^k*m))
+    (hr : IsSumOfThreeCubes ((d:ℤ)^k*m)) : IsSumOfThreeCubes m := by
   induction d using Nat.strong_induction_on with
   | h d ih =>
     by_cases h1 : d=1
@@ -137,7 +136,6 @@ private theorem clear {B : ℕ}
     let p := d.minFac
     have hp := Nat.minFac_prime h1
     have hpd : p∣d := Nat.minFac_dvd d
-    obtain ⟨hb,hn⟩ := hg p hp hpd
     obtain ⟨e,q,hpq,de⟩ := Nat.exists_eq_pow_mul_and_not_dvd hd.ne' p hp.ne_one
     have he : 0<e := by
       by_contra! eh
@@ -150,18 +148,44 @@ private theorem clear {B : ℕ}
       rw [eq,mul_zero] at de
       omega
     have hlt : q<d := de ▸ lt_mul_of_one_lt_left hq (one_lt_pow₀ hp.one_lt he.ne')
-    have hcop : ¬(p:ℤ)∣(q:ℤ)^6*m := by
-      have hpz := Nat.prime_iff_prime_int.mp hp
-      intro h
-      rcases hpz.dvd_mul.mp h with hq6 | hm0
-      · have hqz := hpz.dvd_of_dvd_pow hq6
-        exact hpq (by exact_mod_cast hqz)
-      · exact hn hm0
-    have hstep : IsSumOfThreeCubes ((p:ℤ)^(6*e)*((q:ℤ)^6*m)) := by
+    have hqd : q∣d := de ▸ dvd_mul_left _ _
+    have hstep : IsSumOfThreeCubes ((p:ℤ)^(k*e)*((q:ℤ)^k*m)) := by
       convert hr using 1
-      rw [de]; push_cast; rw [mul_pow,←pow_mul,mul_comm e 6]; ring
-    exact ih q hlt hq (fun l hl hdq => hg l hl (hdq.trans (de ▸ dvd_mul_left _ _)))
-      (cancel p e _ hp hb (dvd_mul_of_dvd_right hm _) hcop hstep)
+      rw [de]; push_cast; rw [mul_pow,←pow_mul,mul_comm e k]; ring
+    exact ih q hlt hq (fun l e r hl hld hrd => cancel l e r hl (hld.trans hqd) (hrd.trans hqd))
+      (cancel p e q hp hpd hqd hpq hstep)
+
+theorem coprime_power (k : ℕ) {p q : ℕ} {m : ℤ} (hp : p.Prime) (hpq : ¬p∣q) (hn : ¬(p:ℤ)∣m) :
+    ¬(p:ℤ)∣(q:ℤ)^k*m := by
+  have hpz := Nat.prime_iff_prime_int.mp hp
+  intro h
+  rcases hpz.dvd_mul.mp h with hqk | hm0
+  · have hqz := hpz.dvd_of_dvd_pow hqk
+    exact hpq (by exact_mod_cast hqz)
+  · exact hn hm0
+
+private theorem clear {B : ℕ}
+    (cancel : ∀ (p e : ℕ) (m : ℤ), p.Prime → B<p → 72 ∣ m → ¬(p:ℤ) ∣ m →
+      IsSumOfThreeCubes ((p:ℤ)^(6*e)*m) → IsSumOfThreeCubes m)
+    (m : ℤ) (hm : 72 ∣ m) (d : ℕ) (hd : 0<d)
+    (hg : ∀ p : ℕ, p.Prime → p∣d → B<p ∧ ¬(p:ℤ) ∣ m)
+    (hr : IsSumOfThreeCubes ((d:ℤ)^6*m)) : IsSumOfThreeCubes m := by
+  apply clear_power_twists 6 m d hd _ hr
+  intro p e q hp hpd _ hpq
+  obtain ⟨hb,hn⟩ := hg p hp hpd
+  exact cancel p e _ hp hb (dvd_mul_of_dvd_right hm _) (coprime_power 6 hp hpq hn)
+
+theorem prime_above_cutoff {B d p : ℕ} {m : ℤ} (hc : (B.factorial*m.natAbs).Coprime d)
+    (hp : p.Prime) (hpd : p∣d) : B<p ∧ ¬(p:ℤ)∣m := by
+  have hpm : ¬p∣B.factorial*m.natAbs := by
+    intro he
+    exact hp.not_dvd_one (hc.gcd_eq_one ▸ Nat.dvd_gcd he hpd)
+  constructor
+  · by_contra! hle
+    exact hpm (dvd_mul_of_dvd_left (Nat.dvd_factorial hp.pos hle) _)
+  · intro h
+    have hm' : p ∣ m.natAbs := by simpa using (Int.natAbs_dvd_natAbs.mpr h)
+    exact hpm (dvd_mul_of_dvd_right hm' _)
 
 theorem fixed_multiple (hg : GoodSixthTransfer) (n : ℤ) :
     IsSumOfThreeCubes (72*n) := by
@@ -172,17 +196,7 @@ theorem fixed_multiple (hg : GoodSixthTransfer) (n : ℤ) :
   have hm : m≠0 := mul_ne_zero (by norm_num) nz
   let M := B.factorial*m.natAbs
   obtain ⟨d,hd,hc,hr⟩ := SquareAvoidAt72.exists_avoiding n M (Nat.mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.mpr hm))
-  apply clear cancel m (dvd_mul_right _ _) d hd _ hr
-  intro p hp hpd
-  have hpm : ¬p∣M := by
-    intro he
-    exact hp.not_dvd_one (hc.gcd_eq_one ▸ Nat.dvd_gcd he hpd)
-  constructor
-  · by_contra! hle
-    exact hpm (dvd_mul_of_dvd_left (Nat.dvd_factorial hp.pos hle) _)
-  · intro h
-    have hm' : p ∣ m.natAbs := by simpa using (Int.natAbs_dvd_natAbs.mpr h)
-    exact hpm (dvd_mul_of_dvd_right hm' _)
+  exact clear cancel m (dvd_mul_right _ _) d hd (fun _ hp hpd => prime_above_cutoff hc hp hpd) hr
 
 theorem good_iff_all_fixed_multiples :
     GoodSixthTransfer ↔ ∀ n : ℤ, IsSumOfThreeCubes (72*n) := by

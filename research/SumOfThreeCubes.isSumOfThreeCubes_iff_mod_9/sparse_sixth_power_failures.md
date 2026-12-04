@@ -30,7 +30,7 @@ Booker and Browning's Theorem 1.1 and Table 1, together with the roughness condi
 
 For each successful \(u\), take the least divisor \(d\mid D(u)\) with \(I(md^6)\). Since \(I(m)\) fails, \(d>1\). Every proper divisor of \(d\) gives an unrepresented multiple of \(m\). Take the largest prime \(p\mid d\) and put \(q=d/p\). Squarefreeness gives \(p\nmid q\), and \(q\) has at most nine prime factors, all strictly between \(X^\delta\) and \(p\). Thus \(p\in E_m\). In fact every prime of the same minimal \(d\) witnesses a simultaneous failed cancellation, with the order requirement on \(q\) applying to the largest one. [Lean proofs of minimality, the smaller-factor bound and the finite residue count](MinimalSixthTwists.lean)
 
-Since \(p\mid G(u)\), the same \(p\) can account for at most \(4(1+X/p)\) indices. Taking \(Y=X^\delta\), this is \(O(X/Y)\) per prime, giving the asserted lower count in the window. For arbitrary large \(Y\) one may take real \(X=Y^{1/\delta}\); replacing \(C_h X^3\) by \(Y^{4/\delta}\) absorbs its fixed coefficient.
+Since \(p\mid G(u)\), the same \(p\) can account for at most \(4(1+X/p)\) indices. Taking \(Y=X^\delta\), this is \(O(X/Y)\) per prime, giving the asserted lower count in the window. For arbitrary large \(Y\) one may take real \(X=Y^{1/\delta}\). Replacing \(C_h X^3\) by \(Y^{4/\delta}\) absorbs its fixed coefficient.
 
 For the global counting criterion suppose, to the contrary, that \(E_m(T)=o(T^{1/3}/(\log T)^2)\). In particular \(E_m(t)=O_m(t^{1/3})\), so dyadic summation gives \(\sum_{p\in E_m,\,p>Y}1/p=O_m(Y^{-2/3})\). Summing \(4(1+X/p)\) over all possible witnessing primes now bounds the number of successful indices by
 \[

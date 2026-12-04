@@ -43,7 +43,7 @@ private theorem odd_prime_row (n : ℤ) (M p : ℕ) (hp : p.Prime) (hp2 : p≠2)
       rw [he]; ring
     simpa [hs,v] using hv
 
-private theorem twist (n a : ℤ) :
+theorem twist (n a : ℤ) :
     IsSumOfThreeCubes ((a*(n-a^3))^6*(72*n)) := by
   let k:=n-a^3
   refine ⟨k^3+12*a^3*k^2+36*a^6*k+24*a^9,
@@ -51,7 +51,7 @@ private theorem twist (n a : ℤ) :
   dsimp [k]; ring
 
 /-- If n−a³=2j, divide all three numerators of the unrestricted identity by four. -/
-private theorem halved (a j : ℤ) :
+theorem halved (a j : ℤ) :
     IsSumOfThreeCubes ((a*j)^6*(72*(a^3+2*j))) := by
   refine ⟨2*j^3+12*a^3*j^2+18*a^6*j+6*a^9,
     -12*a^3*j^2-18*a^6*j-6*a^9,-2*j^3-12*a^3*j^2-6*a^6*j,?_⟩
