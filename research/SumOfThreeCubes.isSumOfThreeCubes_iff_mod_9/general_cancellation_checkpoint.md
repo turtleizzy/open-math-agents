@@ -490,3 +490,15 @@ The two results were checked in Lean. The latest cumulative replay includes 1,60
 [Controlling odd inert prime divisors](Dec26Primitive.md) and the [sextic construction](Dec26Sextic.md) give the following written result. For each noncube \(n\not\equiv4,5\bmod9\) and each positive modulus \(M\), infinitely many multipliers \(m\) admit polynomial families of integers solving \(Z^3+m(X^2-XY+Y^2)=n,\ X+Y\equiv m\bmod M\). The degrees of \(X,Y,Z\) are \(9,9,6\), with \(\deg(X+Y)\le6\). Thus the sum grows at most as the two-thirds power of the height. The multiplier and family can depend on the modulus.
 
 Lean checks the prime avoidance step given an initial integral solution, the family identities and the equivalence to a scalar cube equality at integral specializations. The local choices and global existence proof are on paper. Two scripts check the small primes and five polynomial examples. The cumulative source replay reached 1,619 modules and 24,252 audited proof declarations, including additional work in progress. Forcing the scalar equality on every admissible level remains open.
+
+## 2026-12-26, the exact image of the free sextic family
+
+The [image theorem](Dec26SexticImage.md) recovers the parameters from a point on an auxiliary cubic. For \(s=-(x+y)\ne0\) and \(r=x-y\), the extra condition is
+\[
+ U^3-(z/s)UV^2+(r/(3s))V^3=-n,\qquad U,V\in\mathbb Q.
+\]
+The theorem applies for a noncube level and \(2s^3+9n\ne0\). The exceptional integer levels have direct solutions. The same condition, with the negative of the multiplier in place of \(s\), holds on all the [sextic approximations](Dec26Sextic.md) even before the exact equality is imposed.
+
+The [integer test](Dec26SexticTest.lean) requires just one final congruence after the two cube conditions. It uses a specialization of the [binary cubic covariants](Dec26GUCovariant.md). It reaches infinitely many levels of exact valuation two at three, beyond the [split construction](Dec26GUSplit.md). The [valuation test](Dec26SexticValuation.lean) excludes all orderings of the particular triple \((3,2,-1)\) at level 34. Finding a suitable point at every admissible level remains open.
+
+The cumulative clean Lean replay checked 24,483 proof declarations in 1,641 modules with only the three standard axioms allowed. The count includes other ongoing research.
