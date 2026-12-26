@@ -438,3 +438,11 @@ Two short lifts give an [equivalent system](Dec26RSQuadratics.md) of fifteen sca
 For the original surface at a rational noncube, [Lean proves](Dec26RankLine.lean) that a cubic pencil meeting the flex at infinity exists exactly when \(2a^3+b^3=n\) has a rational solution. A [singular matrix direction](Dec26RankLine.md) with nonconstant output would give such a pencil. Even \(21=16^3-14^3-11^3\) admits none. Obtaining scale one for the general case remains open.
 
 The independent source replay and axiom audit now cover 22,703 proof declarations in 1,476 research modules.
+
+## 2026-12-26, integral triples fixed by one automorphism
+
+For every integer \(n\) and every automorphism \(\sigma\) of an algebraically closed field of characteristic zero, there are three algebraic integers fixed by \(\sigma\) whose cubes sum to \(n\). The [proof](Dec26FixedPoint.md) in [Lean](Dec26FixedPoint.lean) combines a [unit-cube identity](Dec26UnitSpan.md), a cubic character, two explicit liftings and a quadratic composition. The [bounded list and polynomial interpolation](Dec26GCIntersect.md) are additional paper results. They give an integral polynomial curve meeting the surface locally at every admissible level while missing it at every integer parameter.
+
+The order of the quantifiers matters. Even \(4\) works for one automorphism at a time. On the algebraic closure of the rationals, a single triple working for all automorphisms would give an integer solution. Establishing this for every admissible level remains open.
+
+The independent replay and axiom audit passed 22,825 proof declarations in 1,491 research modules.
