@@ -446,3 +446,9 @@ For every integer \(n\) and every automorphism \(\sigma\) of an algebraically cl
 The order of the quantifiers matters. Even \(4\) works for one automorphism at a time. On the algebraic closure of the rationals, a single triple working for all automorphisms would give an integer solution. Establishing this for every admissible level remains open.
 
 The independent replay and axiom audit passed 22,825 proof declarations in 1,491 research modules.
+
+## 2026-12-26, variable levels and fixed cofactors
+
+At the variable level \(3(1+T)\), the [odd-product theorem](Dec26QuadProduct.md) excludes a polynomial construction by a common discriminant square test. At **every nonzero integer level** the [fixed-cofactor theorem](Dec26PellReturn.md) excludes all exact rational families with \(h=x+s(y+z)\) nonconstant, \(h^3-n=e(y+z)\), and \(s,e\) fixed rational numbers with \(e\ne0\). The latter proof allows arbitrary characteristic-zero constant fields, any pole locations and any degrees. It also characterizes necessary conditions on a constant normalized error. The proofs include an elementary rational descent for \(y^2=t^3+1\) and a degree bound on squarefree double covers.
+
+The independent source replay and axiom audit passed for 23,106 declarations in 1,519 research modules, including both theorems. Neither obstruction applies to isolated integral triples. General existence at admissible levels remains open.
