@@ -452,3 +452,11 @@ The independent replay and axiom audit passed 22,825 proof declarations in 1,491
 At the variable level \(3(1+T)\), the [odd-product theorem](Dec26QuadProduct.md) excludes a polynomial construction by a common discriminant square test. At **every nonzero integer level** the [fixed-cofactor theorem](Dec26PellReturn.md) excludes all exact rational families with \(h=x+s(y+z)\) nonconstant, \(h^3-n=e(y+z)\), and \(s,e\) fixed rational numbers with \(e\ne0\). The latter proof allows arbitrary characteristic-zero constant fields, any pole locations and any degrees. It also characterizes necessary conditions on a constant normalized error. The proofs include an elementary rational descent for \(y^2=t^3+1\) and a degree bound on squarefree double covers.
 
 The independent source replay and axiom audit passed for 23,106 declarations in 1,519 research modules, including both theorems. Neither obstruction applies to isolated integral triples. General existence at admissible levels remains open.
+
+## 2026-12-26, Effective lifting for the two quadrics
+
+[Proof and statements](Dec26LiftStrong.md) · [Application to all admissible levels](Dec26LiftApplications.md)
+
+Lean proves that for nonzero \(n,m\), solving both nonconstant coefficients of \(B\bar B=\theta-z\), with \(\theta^3=n\), modulo \((24nm)^2\) suffices to solve them integrally while preserving all six coefficients of \(B\) modulo \(m\). The new determinant can always be made nonzero. The projected theorem preserves the required congruence on \(X+Y\) and gives \(z^3+P(X^2-XY+Y^2)=n\) exactly. A cumulative clean Lean 4.33.1 replay and dependency audit through these nine modules covered 23,285 proofs in 1,540 modules with only propext, Classical.choice and Quot.sound.
+
+The further written argument handles each admissible nonzero \(n\) up to sign with \(P=1\) and an infinite family of products of primes. For any fixed \(M>0\), it gives unbounded solutions with \(X+Y\equiv P\bmod M\) and \(|X+Y|=O_{n,P,M}(\max(|X|,|Y|)^{7/9})\). The development still requires a way to make the linear condition exact for some choice of \(P\).
