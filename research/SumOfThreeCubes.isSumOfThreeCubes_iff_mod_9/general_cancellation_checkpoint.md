@@ -379,3 +379,7 @@ At any fixed nonzero target and any fixed run length, the parity of the rational
 ## 2026-12-26, when the denominator two is forced
 
 For an odd residual $D\equiv\pm2\pmod9$ which is a rational norm from $\mathbb Q(\sqrt[3]2)$, every rational pair on $x^3+y^3=D$ has both reduced denominators even. The [Lean proof and examples](Dec26DyadicObstruction.md) include unbounded residuals with integral local pairs at every prime and minimum rational denominator two. The fixed-coordinate examples at $114$ and $627$ do not exclude other coordinates. On an unbounded Pell family in the hard residue $6$, the obstructed coordinate admits an integral replacement exactly twelve below it. The change of coordinate has yet to be forced at a prescribed level.
+
+## 2026-12-26, cubic reciprocity for a list of primes
+
+If $D$ is odd and congruent to $\pm2\bmod9$, a rational pair of odd denominator $t$ forces $2\prod_i q_i$ to be a noncube at some split prime dividing $D$ for **every** list of inert primes $q_i$ taken from $t$ and the cubefree part of $D$. This [Lean-checked product criterion](Dec26InertRelations.md) uses two applications of Frobenius at each inert prime. When $D$ has just one split prime, all of the indicated inert primes must be cubes modulo that prime. Examples $D=5(400+27k^6)$ for $k\equiv1\bmod490$ show the criterion forces denominators even on unbounded locally soluble residuals outside the previous norm obstruction. The minimum rational denominator is two.
