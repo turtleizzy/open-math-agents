@@ -383,3 +383,9 @@ For an odd residual $D\equiv\pm2\pmod9$ which is a rational norm from $\mathbb Q
 ## 2026-12-26, cubic reciprocity for a list of primes
 
 If $D$ is odd and congruent to $\pm2\bmod9$, a rational pair of odd denominator $t$ forces $2\prod_i q_i$ to be a noncube at some split prime dividing $D$ for **every** list of inert primes $q_i$ taken from $t$ and the cubefree part of $D$. This [Lean-checked product criterion](Dec26InertRelations.md) uses two applications of Frobenius at each inert prime. When $D$ has just one split prime, all of the indicated inert primes must be cubes modulo that prime. Examples $D=5(400+27k^6)$ for $k\equiv1\bmod490$ show the criterion forces denominators even on unbounded locally soluble residuals outside the previous norm obstruction. The minimum rational denominator is two.
+
+## 2026-12-26, rational reciprocity and least denominators
+
+For $a^3+b^3+z^3=nt^3$ with $n\equiv\pm3\bmod9$, $3\nmid t$ and $\gcd(n,a^2-ab+b^2)=1$, the [cubic symbol product](Dec26RationalReciprocity.md) over the primes of $|n|$ equals one. The Lean proof includes all primes, repeated prime factors and nonprimitive pairs. It recovers Cassels's congruence for rational triples integral at three and the equivalence $a\equiv b\bmod9\iff2\mid z$ at level six with at least one odd numerator.
+
+For a prime residual $p\equiv7\bmod9$ with a rational pair, its least denominator is even exactly when $2$ is a cube modulo $p$. A second theorem concerns $\ell p$ with $\ell\equiv5\bmod9$ prime and a noncube modulo $p$. The least denominator is then prime to three. The [arithmetic and frequency argument](Dec26Image63Frequency.md) describes further simultaneous restrictions on small denominator primes for almost every admissible level. Lean checks the arithmetic implications. The frequency estimates use written proofs, including an external finiteness theorem in the two-prime case. No uniform elimination of the remaining denominator follows.
