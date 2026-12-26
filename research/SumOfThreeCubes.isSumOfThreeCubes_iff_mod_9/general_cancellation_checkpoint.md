@@ -468,3 +468,11 @@ The further written argument handles each admissible nonzero \(n\) up to sign wi
 For each admissible signed integer \(n\), Lean proves that there are a sign \(s\) and an integer \(p>1\) such that for every \(j,k\ge0\), setting \(P=sp^j\), there exist integers \(x,y,z\) with \(z^3+P(x^2-xy+y^2)=n\) and \(3^k\mid x+y-P\). The base can be composite. For nonzero levels it is coprime to \(24n\). Conversely these conclusions force admissibility. The proof includes a separate construction of primitive Eisenstein factors with prescribed residues and a cube root of \(n\) modulo the norm. The cumulative Lean 4.33.1 replay through this group checked 23,465 proofs across 1,558 modules with only propext, Classical.choice and Quot.sound.
 
 The quantifiers still allow different witnesses at every precision. The desired equality \(x+y=P\) for some pair sum has not been proved.
+
+## 2026-12-26, Plane identities and the integral conic parameters
+
+Two [families of norm identities](Dec26Hesse.md) come with extra linear equations. In the pure cubic case a stationary zero of the source gives an explicit tangent point on the target, with two possible signs resolved by a factorization.
+
+A separate [family of conics](Dec26Line.md) gives a sufficient criterion for the exact integer triple. All three rational parameters become integral. The unrotated choice misses every odd target and both other unit rotations miss the classes three and six modulo nine. These restrictions concern those constructions only. General existence remains open.
+
+Independent source replay and an axiom audit passed for 23,604 proof declarations in 1,570 research modules. Only the three permitted axioms occurred.
