@@ -502,3 +502,9 @@ The theorem applies for a noncube level and \(2s^3+9n\ne0\). The exceptional int
 The [integer test](Dec26SexticTest.lean) requires just one final congruence after the two cube conditions. It uses a specialization of the [binary cubic covariants](Dec26GUCovariant.md). It reaches infinitely many levels of exact valuation two at three, beyond the [split construction](Dec26GUSplit.md). The [valuation test](Dec26SexticValuation.lean) excludes all orderings of the particular triple \((3,2,-1)\) at level 34. Finding a suitable point at every admissible level remains open.
 
 The cumulative clean Lean replay checked 24,483 proof declarations in 1,641 modules with only the three standard axioms allowed. The count includes other ongoing research.
+
+## 2026-12-26, a 3-adic bound for polynomial formulas
+
+A [polynomial cover](polynomial_residue_certificate.md) must attain levels with 3-adic valuation one. For a nonconstant triple with cube sum of degree at most one, a single such integral specialization forces maximum degree at least 24. The [written proof](Dec26Wild.md) also applies to curves on fixed levels. It places no restriction on isolated integer points.
+
+Lean verifies the [critical face algebra](Dec26WildFace.lean) forcing a denominator divisible by nine and the [small shape, coefficient and weight calculations](Dec26WildSmall.lean) from their residue equations. The valuation and lifting arguments remain on paper. The cumulative clean replay checked 24,668 proof declarations in 1,653 modules, including work in progress, using only the allowed axioms.
