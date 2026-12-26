@@ -476,3 +476,11 @@ Two [families of norm identities](Dec26Hesse.md) come with extra linear equation
 A separate [family of conics](Dec26Line.md) gives a sufficient criterion for the exact integer triple. All three rational parameters become integral. The unrotated choice misses every odd target and both other unit rotations miss the classes three and six modulo nine. These restrictions concern those constructions only. General existence remains open.
 
 Independent source replay and an axiom audit passed for 23,604 proof declarations in 1,570 research modules. Only the three permitted axioms occurred.
+
+## 2026-12-26, linear factors and a quartic obstruction
+
+[One congruence for a linear multiple](Dec26Adj.md) determines exactly when a cubic algebra factor divides \(d\theta-z\). Once a multiple with \(d=1\) exists, the same residue controls every \(d\). This gives a divisibility test inside the nine-coordinate system.
+
+[The quartic obstruction](Dec26HQ.md) concerns \(n=Z^3+P(A^2-AB+B^2)\) with constant integer \(P\), quartic \(Z\), and pair sum of degree at most three over the rationals. At \(n\equiv3,6\bmod9\) every integral specialization at a rational parameter fails \(A+B\equiv P\bmod3\) and \(A^3+B^3+Z^3\equiv n\bmod9\). This rules out a proposed way of controlling the pair sum. General integral representations are still open.
+
+The two results were checked in Lean. The latest cumulative replay includes 1,603 research modules and 24,035 audited proof declarations, including further work in progress.
