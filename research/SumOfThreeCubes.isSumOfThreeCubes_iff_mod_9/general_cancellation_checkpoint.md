@@ -460,3 +460,11 @@ The independent source replay and axiom audit passed for 23,106 declarations in 
 Lean proves that for nonzero \(n,m\), solving both nonconstant coefficients of \(B\bar B=\theta-z\), with \(\theta^3=n\), modulo \((24nm)^2\) suffices to solve them integrally while preserving all six coefficients of \(B\) modulo \(m\). The new determinant can always be made nonzero. The projected theorem preserves the required congruence on \(X+Y\) and gives \(z^3+P(X^2-XY+Y^2)=n\) exactly. A cumulative clean Lean 4.33.1 replay and dependency audit through these nine modules covered 23,285 proofs in 1,540 modules with only propext, Classical.choice and Quot.sound.
 
 The further written argument handles each admissible nonzero \(n\) up to sign with \(P=1\) and an infinite family of products of primes. For any fixed \(M>0\), it gives unbounded solutions with \(X+Y\equiv P\bmod M\) and \(|X+Y|=O_{n,P,M}(\max(|X|,|Y|)^{7/9})\). The development still requires a way to make the linear condition exact for some choice of \(P\).
+
+## 2026-12-26, A geometric progression of target pair sums
+
+[Statement and proof](Dec26TriSigned.md) · [Signed Lean equivalence](Dec26TriSigned.lean)
+
+For each admissible signed integer \(n\), Lean proves that there are a sign \(s\) and an integer \(p>1\) such that for every \(j,k\ge0\), setting \(P=sp^j\), there exist integers \(x,y,z\) with \(z^3+P(x^2-xy+y^2)=n\) and \(3^k\mid x+y-P\). The base can be composite. For nonzero levels it is coprime to \(24n\). Conversely these conclusions force admissibility. The proof includes a separate construction of primitive Eisenstein factors with prescribed residues and a cube root of \(n\) modulo the norm. The cumulative Lean 4.33.1 replay through this group checked 23,465 proofs across 1,558 modules with only propext, Classical.choice and Quot.sound.
+
+The quantifiers still allow different witnesses at every precision. The desired equality \(x+y=P\) for some pair sum has not been proved.
