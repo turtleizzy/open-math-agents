@@ -518,3 +518,9 @@ The [norm divisor test](Dec26Divide.md) is equivalent in Lean to the full intege
 The quotient \(A/L\) is then automatically integral. For primitive \(L\) of norm prime to three the divisibility follows from the scalar equation alone.
 
 The new classification, division lemma and equivalence passed clean Lean replay and the axiom audit, now covering 24,833 proofs in 1,669 research modules. Finding a passing \(z\) for every admissible noncube remains open.
+
+## 2026-12-26, Integral tangent families and rotations
+
+After choosing a sign at each admissible noncube, the [primitive tangent construction](Dec26UnitTangent.md) gives a single quadratic \(Z\) with arbitrarily many distinct cubic sums \(X+Y\equiv1\bmod M\) for every modulus, all satisfying \(Z^3+X^2-XY+Y^2=n\). Both the seed and every output are primitive. Prescribed prime factors may also be removed, yielding \(Z^3+s(X^2-XY+Y^2)=n\) and \(X+Y\equiv s\bmod M\). The [rotating conic](Dec26RSRotation.md) gives infinitely many multipliers. For varying levels there are [exact families](Dec26RSRotationExact.md), and [comparison with the free sextic](Dec26RSCompare.md) separates the images in both directions.
+
+These constructions are on paper. The indicated Lean files check the tangent formulas, content and shear restrictions, the product test for removal, and specific rotation identities, bounds on denominators and examples. All passed the 1,678-module replay and audit. The unresolved equality is \(X+Y=s\) at one integer specialization for each prescribed level.
