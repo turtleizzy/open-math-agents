@@ -524,3 +524,11 @@ The new classification, division lemma and equivalence passed clean Lean replay 
 After choosing a sign at each admissible noncube, the [primitive tangent construction](Dec26UnitTangent.md) gives a single quadratic \(Z\) with arbitrarily many distinct cubic sums \(X+Y\equiv1\bmod M\) for every modulus, all satisfying \(Z^3+X^2-XY+Y^2=n\). Both the seed and every output are primitive. Prescribed prime factors may also be removed, yielding \(Z^3+s(X^2-XY+Y^2)=n\) and \(X+Y\equiv s\bmod M\). The [rotating conic](Dec26RSRotation.md) gives infinitely many multipliers. For varying levels there are [exact families](Dec26RSRotationExact.md), and [comparison with the free sextic](Dec26RSCompare.md) separates the images in both directions.
 
 These constructions are on paper. The indicated Lean files check the tangent formulas, content and shear restrictions, the product test for removal, and specific rotation identities, bounds on denominators and examples. All passed the 1,678-module replay and audit. The unresolved equality is \(X+Y=s\) at one integer specialization for each prescribed level.
+
+## 2026-12-26, Quartic roots and transfer from a split cubic
+
+The [two tests](Dec26Flex.md) are each equivalent in Lean to the full conjecture. At fixed nonzero pair sum a positive primitive root of a monic quartic and a congruence recover the integers. The same quartic gives a double intersection on a Mordell cubic. The cube class of its coefficient explains the restriction of the free sextic construction.
+
+A different cube class always works after choosing an ordering, or another elementary triple on the exceptional levels. Consequently it suffices, and is necessary, to find rational \(c,k,w\) and a nonzero integer \(s\) satisfying (6) of the note, including the one congruence on \(D_+\). The split cubic is \(n=c_0^3+ab(a+b)\), with \(a+b=s\). The conditions impose no integrality on \(c_0,a,b\). Existence for each admissible level is open.
+
+The ten Lean modules passed clean replay and the cumulative audit of 25,109 proofs in 1,696 modules.
