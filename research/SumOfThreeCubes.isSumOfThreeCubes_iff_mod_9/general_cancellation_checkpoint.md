@@ -430,3 +430,11 @@ The [integral norm equations](Dec26Grid.md) are equivalent to the signed integer
 For every admissible noncube a [single fixed q](Dec26GridFixed.lean) gives exact simultaneous solutions with scale \(d\) squarefree and arbitrarily large, \(d\equiv1\pmod M\) for any requested modulus, and all prime factors of \(d\) arbitrarily large. Only the linear coefficient in the product changes from \(q\bar q\) to \(dq\bar q\). The two homogeneous equations remain exact. At \(n\equiv\pm3\pmod9\), the [constant coefficient of q](Dec26GridThree.lean) in the Eisenstein basis must be divisible by three for any such scale prime to three. Reaching \(d=1\) is open.
 
 The full independent replay at this checkpoint passed 1,465 research modules with 22,637 proof declarations. The norm-equation results alone and their dependencies account for 1,913 proofs in 142 modules.
+
+## 2026-12-26, integral lines and a restriction on matrix directions
+
+Two short lifts give an [equivalent system](Dec26RSQuadratics.md) of fifteen scalar homogeneous quadratics in 21 coordinates with one cubic normalization and congruences. The [trace identities](Dec26RSTwists.md) describe its associated matrix algebra. For each admissible noncube, the [linear lift](Dec26RSLinear.md) realizes irreducible binary scale cubics in one fixed split algebra and integral lattices, with a leading value congruent to one modulo any prescribed modulus. These statements include paper proofs with partial Lean certificates.
+
+For the original surface at a rational noncube, [Lean proves](Dec26RankLine.lean) that a cubic pencil meeting the flex at infinity exists exactly when \(2a^3+b^3=n\) has a rational solution. A [singular matrix direction](Dec26RankLine.md) with nonconstant output would give such a pencil. Even \(21=16^3-14^3-11^3\) admits none. Obtaining scale one for the general case remains open.
+
+The independent source replay and axiom audit now cover 22,703 proof declarations in 1,476 research modules.
