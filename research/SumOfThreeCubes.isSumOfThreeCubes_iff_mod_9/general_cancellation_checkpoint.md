@@ -408,3 +408,11 @@ The [independent replay](Dec26ShaReplay.md) rebuilt the 4,946-module source clos
 * **Multiples of a level.** The [uniform estimate](Dec26Global63Uniform.md), [squarefree cofactors](Dec26Global63Rough.md) and [review](Dec26Global63Review.md) use the stated external height results. No estimate obtained here forces a cofactor of one.
 
 The review notes refer to line numbers before the textual corrections. In particular the Pell boundary has the factor 27, the sign in the split-norm condition concerns the absolute residual, and the strengthened Weyl estimate uses a pointwise divisor bound. The integer existence direction of the main problem remains open.
+
+## 2026-12-26, simultaneous integrality and a companion obstruction
+
+For any integer \(M\), a [companion point](Dec26NormTriple.md) with \(v^2-a^3=M e^6\), \(a\equiv2\bmod4\), and \(\gcd(v,6a)=1\) forces an even denominator on **every** rational pair of cubes summing to \(2M\). This includes both signs. The entire implication, its version on a prescribed third coordinate, and the example with \(2M=34\) are proved in Lean.
+
+At any fixed integer residual, rational pairs separately integral at two and at three give a [single pair integral at both](Dec26SRChord.lean). For cubefree \(D>0\) congruent to \(\pm2\bmod9\), other than 2, the [two ray groups](Dec26StrictReview.md) test whether both required bits can occur on one 2-Selmer class. A [sufficient condition](Dec26StrictThree.md) gives a rank-one curve with controlled generator denominator under the cited rank input. Only the stated local calculations and the rational chord argument have Lean proofs in this part. The two PARI files check the group and pair examples.
+
+The geometric notes cover [low-degree polynomial and two-pole curves](Dec26GeoSuffBoundary.md), [the pencil through a flex](Dec26GeoSuffPencil.md), and [irreducible boundary sections](Dec26GeoSuffIrreducible.md). The [monomial pair sum classification](Dec26UAMonomial.md) limits the noncube integer levels accessible by this construction to \(4r^3\) with \(108\mid r\). These are paper results with partial Lean certificates. All tests leave open the existence of an integral triple at every admissible level.
