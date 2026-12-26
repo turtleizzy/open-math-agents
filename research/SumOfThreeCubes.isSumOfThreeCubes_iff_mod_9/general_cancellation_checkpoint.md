@@ -393,3 +393,7 @@ For a prime residual $p\equiv7\bmod9$ with a rational pair, its least denominato
 ## 2026-12-26, a small positive multiplier at every nonzero integer
 
 For every $n\ne0$ there exist integers $t,x,y,z$ with $1\le t\le648\sqrt{|n|}$, $\max(|x|,|y|,|z|)\le6\sqrt{|n|}$ and $x^3+y^3+z^3=nt$. The [elementary construction](Dec26Global63Small.md) uses a short vector in the kernel of a map to a group of order $|n|$ after removing square divisors. The [Lean theorem](Dec26Global63Small.lean) uses only the three permitted axioms. This gives no control over the prime factors of the multiplier, and $t=1$ remains open for general admissible $n$.
+
+## 2026-12-26, all levels and a missed residue class
+
+The [complete reciprocity test](Dec26AllLevels.md) is now proved in Lean for every integer level, every nonzero denominator and every ordered pair from a solution. It includes the correction when a prime divides both the level and the norm. At every admissible noncube $n$ there are fixed residues of two coordinates modulo $9|n|$ that admit solutions modulo every positive integer, yet admit no rational solution with denominator coprime to $9|n|$. The obstruction concerns those residues only. The proof uses an injection of one cubic coset into itself to handle split primes. The joint audit checked 810 declarations in 66 modules with the three permitted axioms.
