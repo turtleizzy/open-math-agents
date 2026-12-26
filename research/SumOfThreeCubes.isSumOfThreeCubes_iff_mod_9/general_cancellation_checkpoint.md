@@ -508,3 +508,13 @@ The cumulative clean Lean replay checked 24,483 proof declarations in 1,641 modu
 A [polynomial cover](polynomial_residue_certificate.md) must attain levels with 3-adic valuation one. For a nonconstant triple with cube sum of degree at most one, a single such integral specialization forces maximum degree at least 24. The [written proof](Dec26Wild.md) also applies to curves on fixed levels. It places no restriction on isolated integer points.
 
 Lean verifies the [critical face algebra](Dec26WildFace.lean) forcing a denominator divisible by nine and the [small shape, coefficient and weight calculations](Dec26WildSmall.lean) from their residue equations. The valuation and lifting arguments remain on paper. The cumulative clean replay checked 24,668 proof declarations in 1,653 modules, including work in progress, using only the allowed axioms.
+
+## 2026-12-26, a unique signed multiplier after fixing the third cube
+
+The [norm divisor test](Dec26Divide.md) is equivalent in Lean to the full integer conjecture. For \(R=n-z^3\ne0\) there is a unique signed squarefree integer \(m\) supported on primes \(2\bmod3\) with \(R=mN(A)\) for an Eisenstein integer \(A\). All possible sums of the remaining two coordinates are \(m\) times a norm. Conversely one needs
+\[
+           N(L)\mid N(A),\qquad \ell(A\bar L)=mN(L)^2,\qquad L\ne0 .
+\]
+The quotient \(A/L\) is then automatically integral. For primitive \(L\) of norm prime to three the divisibility follows from the scalar equation alone.
+
+The new classification, division lemma and equivalence passed clean Lean replay and the axiom audit, now covering 24,833 proofs in 1,669 research modules. Finding a passing \(z\) for every admissible noncube remains open.
