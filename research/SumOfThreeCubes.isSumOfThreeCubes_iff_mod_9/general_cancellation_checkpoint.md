@@ -484,3 +484,9 @@ Independent source replay and an axiom audit passed for 23,604 proof declaration
 [The quartic obstruction](Dec26HQ.md) concerns \(n=Z^3+P(A^2-AB+B^2)\) with constant integer \(P\), quartic \(Z\), and pair sum of degree at most three over the rationals. At \(n\equiv3,6\bmod9\) every integral specialization at a rational parameter fails \(A+B\equiv P\bmod3\) and \(A^3+B^3+Z^3\equiv n\bmod9\). This rules out a proposed way of controlling the pair sum. General integral representations are still open.
 
 The two results were checked in Lean. The latest cumulative replay includes 1,603 research modules and 24,035 audited proof declarations, including further work in progress.
+
+## 2026-12-26, sextic families at every admissible noncube level
+
+[Controlling odd inert prime divisors](Dec26Primitive.md) and the [sextic construction](Dec26Sextic.md) give the following written result. For each noncube \(n\not\equiv4,5\bmod9\) and each positive modulus \(M\), infinitely many multipliers \(m\) admit polynomial families of integers solving \(Z^3+m(X^2-XY+Y^2)=n,\ X+Y\equiv m\bmod M\). The degrees of \(X,Y,Z\) are \(9,9,6\), with \(\deg(X+Y)\le6\). Thus the sum grows at most as the two-thirds power of the height. The multiplier and family can depend on the modulus.
+
+Lean checks the prime avoidance step given an initial integral solution, the family identities and the equivalence to a scalar cube equality at integral specializations. The local choices and global existence proof are on paper. Two scripts check the small primes and five polynomial examples. The cumulative source replay reached 1,619 modules and 24,252 audited proof declarations, including additional work in progress. Forcing the scalar equality on every admissible level remains open.
