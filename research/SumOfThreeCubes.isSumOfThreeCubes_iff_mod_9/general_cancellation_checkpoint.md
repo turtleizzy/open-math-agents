@@ -602,3 +602,7 @@ At a fixed nonzero frame parameter \(k\), use \(T=w^3-(n+3k)y^3-3(n+2k)wy-(n^2+3
 ## 2026-12-27, One frame through every modulus
 
 For $k(n+3k)\ne0$ the two simultaneous congruences $F\equiv n$ and $K=-(x+y)(x^2-xz+z^2)\equiv k$ at every modulus are equivalent to integral matrix approximations with exact determinant $n$, exact frame determinant $-k$, prescribed reduction to the triple space and arbitrarily divisible residual trace. For every nonzero admissible $n$ there are arbitrarily large such frames with **no** exact triple of that frame. The proof works through a Taylor correction at nonunit factors and an explicit nonsquare estimate for sextics over prime fields. Choosing a frame carrying an exact triple remains open. [Proof and Lean links](Dec27MxFixed.md)
+
+## 2026-12-27, Enlarging the split part
+
+For every nonzero admissible signed $n$ one can fix $b\ne0$, choose a signed inert prime $p$ arbitrarily large, and then choose arbitrarily large positive primitive norms $R$ supported on primes $1\bmod 3$, with $n$ a cube modulo $R$ and $3p^2<16|bR|$. The frame $k=bRp$ passes every simultaneous congruence and the exact matrix approximation theorem. This removes the previous size obstruction. Exactness still requires a global return. [Construction and Lean links](Dec27MxBalanced.md)
