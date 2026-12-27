@@ -743,3 +743,19 @@ The [final Lean file](Dec27Transfer.lean) proves that an absolute bound
 |X+Z-d| < M suffices. Such a bound is missing. This does not settle the
 original theorem. An independent rebuild and axiom audit covered 34,576
 proof declarations in 2,654 research modules.
+
+## 2026-12-27, simultaneous primitive and relative approximation
+
+[Primitive approximation](Dec27TransferApproximation.md) proves that at
+every nonzero admissible level, one cofactor d chosen before all tolerances
+and heights can be used to achieve
+
+    T^2 * (X+Z-d)^2 <= X^2-X*Z+Z^2
+
+for arbitrarily large T, keeping the exact divisor, prescribed congruence
+and split prime conditions. The coordinates are coprime and the two
+divisors are coprime. The proof uses exact prime multiplicities, a finite
+set of pairwise coprime representatives, and an elementary angular argument.
+It leaves open the passage from a relative bound to an absolute error
+below the modulus. The latest independent build and audit passed for
+34,814 proof declarations in 2,682 research modules.
