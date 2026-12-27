@@ -598,3 +598,7 @@ For every nonzero signed \(n\), admissibility is equivalent to the following con
 ## 2026-12-27, Exact recovery on the frame cubic
 
 At a fixed nonzero frame parameter \(k\), use \(T=w^3-(n+3k)y^3-3(n+2k)wy-(n^2+3nk+3k^2)\) and \(d=w+y^2\). Integer points of \(T=0\) with \(d>0\) give triples of exact common denominator \(d/\gcd(d,k)=d/\gcd(d,n-y^3)\). Only primes \(1\bmod3\) divide this denominator. The product \(n=y^3+N(L)\ell(LC^3)\) over Eisenstein integers describes the whole intermediate locus, with \(N(C)\mid\ell(LC^3)\) sufficient for integrality. Here \(\ell\) adds the two coefficients. The condition still has to be met for every admissible \(n\). [Argument and sample](Dec27MxHesse.md) · [Equivalent statement](Dec27MxExact.lean) · [Factorization](Dec27MxProduct.lean) · [Examples](Dec27MxExamples.lean)
+
+## 2026-12-27, One frame through every modulus
+
+For $k(n+3k)\ne0$ the two simultaneous congruences $F\equiv n$ and $K=-(x+y)(x^2-xz+z^2)\equiv k$ at every modulus are equivalent to integral matrix approximations with exact determinant $n$, exact frame determinant $-k$, prescribed reduction to the triple space and arbitrarily divisible residual trace. For every nonzero admissible $n$ there are arbitrarily large such frames with **no** exact triple of that frame. The proof works through a Taylor correction at nonunit factors and an explicit nonsquare estimate for sextics over prime fields. Choosing a frame carrying an exact triple remains open. [Proof and Lean links](Dec27MxFixed.md)
