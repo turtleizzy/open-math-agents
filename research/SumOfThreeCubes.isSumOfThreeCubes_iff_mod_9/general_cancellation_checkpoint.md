@@ -606,3 +606,9 @@ For $k(n+3k)\ne0$ the two simultaneous congruences $F\equiv n$ and $K=-(x+y)(x^2
 ## 2026-12-27, Enlarging the split part
 
 For every nonzero admissible signed $n$ one can fix $b\ne0$, choose a signed inert prime $p$ arbitrarily large, and then choose arbitrarily large positive primitive norms $R$ supported on primes $1\bmod 3$, with $n$ a cube modulo $R$ and $3p^2<16|bR|$. The frame $k=bRp$ passes every simultaneous congruence and the exact matrix approximation theorem. This removes the previous size obstruction. Exactness still requires a global return. [Construction and Lean links](Dec27MxBalanced.md)
+
+## 2026-12-27, Three sextic factors with controlled sum
+
+For every nonzero admissible signed $n$ and $m\ne0$, [three-factor approximation](Dec27Dickson.md) gives $3xyz=S^3-n$ exactly and $x+y+z\equiv2S\bmod m$, with arbitrarily large $|S|$, integral solutions over every $\mathbb Z_p$ at that total, and $(x,y,z)/S$ in any open set meeting $3XYZ=1$. Lean checks that the normalized error can enter any open interval and relates the absolute error test to the original predicate. The clean replay and axiom audit passed for 29,918 proofs in 2,171 modules including ongoing work.
+
+For fixed $m$, on paper we get $\gg H^{1/12}/\log H$ distinct totals at each sufficiently large dyadic height with error $O(H^{1-5/108+\epsilon})$, on either side and in any fixed open set meeting the real target directions. A proof of an error smaller than $|m|$ is still needed.
