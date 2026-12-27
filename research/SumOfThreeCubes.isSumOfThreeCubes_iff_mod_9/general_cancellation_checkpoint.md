@@ -712,3 +712,18 @@ For every signed level, [one integral similarity class](Dec27Eq.md) has all thre
 At $n=3m$ with $m>0$ prime to three, [arbitrarily large even coordinates](Dec27CRSplit.md) satisfy $W^3-3m=mA$ with all primes of $A$ congruent to one modulo three and above any prescribed bound. One can reserve eligible split prime powers with specified residues before imposing this condition on the remaining cofactor. The required exact two-cube representation of the residual remains open.
 
 The clean Lean replay reached 2,578 modules and the axiom audit covered 33,747 proof declarations. The general sufficiency implication remains open.
+
+## 2026-12-27, wholly split residuals and exact tests
+
+[Wholly split residuals](Dec27CRWhole.md) gives arbitrarily large signed
+cube differences supported on split primes above any bound, also allowing
+prescribed factors. Since this holds even at excluded levels, the new
+task is to choose a norm factor whose coefficient sum equals its cofactor.
+
+[Equal-test factorization](Dec27EqFactor.md) gives a cubic identity and
+obstructions to a linear construction. [Absolute norm](Dec27IDWeightNorm.md)
+reduces the weighted determinant condition to a scalar test.
+[Unit shifts](Dec27IDShift.md) supplies arbitrarily many independent
+Pell directions on a larger norm equation. The single-step height bound
+there uses an external theorem and is separate from the Lean results.
+None of these results establishes sufficiency in the original conjecture.
