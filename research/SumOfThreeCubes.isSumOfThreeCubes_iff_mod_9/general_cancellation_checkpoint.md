@@ -632,3 +632,9 @@ Lean verifies the local solutions, the integer lift, the derivative bound, the r
 The [linked norm equations](Dec27Linked.md) give three cubics in six coefficients for each fixed slope. A paper argument gives a single slope working at every modulus for each admissible nonzero level. It can be prime for even levels and twice a prime for odd levels.
 
 Lean checks the implication to the original predicate, the field calculations for the split product and the zero slope, the necessary parity and the exact restriction when the two nonconstant parts are proportional. This last case requires the level to be a sum of two rational cubes. A general integral construction remains open. The local argument at all primes has not been formalized in full. Clean replay and axiom checking passed for 30,304 proofs in 2,204 research modules including ongoing work.
+
+## 2026-12-27, An exact criterion with three quadratic equations and one cubic
+
+The [Hermitian criterion](Dec27Hermitian.md) replaces the two norm factors by one triple of Eisenstein integers. It preserves every integral solution at a noncube and the original finite bound on the twist. A single divisibility test suffices, and the equations alone suffice if three times the proposed pair sum is squarefree.
+
+Lean proves both directions, including the equivalence to the stated universal conjecture, and supplies squarefree dilations arbitrarily close to one at every finite set of places with one twist. Existence at scale one for general admissible noncubes is still required. The clean replay and axiom audit passed for 30,375 proofs in 2,210 research modules including ongoing work.
