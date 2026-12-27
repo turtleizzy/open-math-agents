@@ -656,3 +656,9 @@ The new equivalences and implications passed Lean. The independent replay now co
 The [variable criterion](Dec27Binary.md) uses two equations linear in a pair sum \(U\) and the last coordinate \(z\), one rational square and \(U\mid n-z^3\). A change of the two rows reduces the degrees in the extra parameter to three and one. Lean verifies the polynomial identity and the implication to the exact signed integer predicate.
 
 For \(p\ge5\) dividing \(n\), a regular congruence modulo \(p\) suffices for the two equations and all their unit and square tests modulo every power of \(p\). This recovers all three choices of last coordinate in the example excluded by the [fixed frame at 59](Dec27NormSquare.md). These lifts leave open how to meet the global criterion over the rationals with integral \(U,z\). A clean replay and axiom audit passed for 31,066 proof declarations in 2,260 research modules.
+
+## 2026-12-27, a quartic and a binary quadratic at every signed level
+
+For any signed integer \(n\), Lean proves that a sum of three cubes exists exactly when there is one of height at most \(64n^2\) or the [quartic square test](Dec27Pencil.md) succeeds at \(n\) or \(-n\). The square can equivalently be replaced by a nontrivial rational zero of a binary quadratic. Matching the leading terms by the four elementary parabolas only recovers triples with two equal entries. Producing a witness for each admissible integer remains open.
+
+The [divisor test](Dec27IDDivisor.md) gives another exact equivalence on a specified row. For a noncube the associated [lattice bound](Dec27Factor.md) forces \(s^4\le244|n|(|a|+|b|)^3\) on every nonzero vector in the stated range. A clean replay and axiom audit passed for 31,248 proof declarations in 2,279 research modules.
