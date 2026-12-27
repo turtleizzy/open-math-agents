@@ -644,3 +644,9 @@ Lean proves both directions, including the equivalence to the stated universal c
 For $n\not\equiv\pm4\bmod9$ and $m>0$, the [sextic section](Dec27IDTwist.md) gives a representation of $nd^3$ with $0<d\le9(|n|+1)^4(108m)^{15}$ and $\gcd(d,6m)=1$. The [Lean proof](Dec27IDAvoid.lean) includes bounds on the three coordinates and the construction at the small primes. Existence at $d=1$ remains open.
 
 Two low-degree restrictions help distinguish the useful families. A [section with at most cubic numerators](Dec27IDSection.md) misses the classes $\pm2,\pm3\bmod9$ at integral outputs. At a [fixed level with $v_3(n)=1$](Dec27CurveDegree.md), suppose the total, the third coordinate and the reciprocal pair sum are polynomials. If the last has degree one through three, no integral specialization is possible. These two restrictions include paper arguments. Lean checks the auxiliary cubic obstruction for the first and the global polynomial degree and divisibility bounds for the second. The clean replay and axiom audit passed for 30,602 proofs in 2,223 research modules, including ongoing work.
+
+## 2026-12-27, two cubic norms with a bounded parameter denominator
+
+For every signed noncube, [the two-norm criterion](Dec27TwoNorm.md) replaces integral representation by equality of two cubic forms in four integer arguments and two divisibilities. The common parameter denominator \(e\) divides \(n\) and \(e^3\le |n|\). One can even require infinitely many different numerators for a single \(e\). The necessity proof uses [the inverse twist progression](Dec27IDMenu.md), and sufficiency uses a monic cubic to recover the total. A [second test](Dec27CurveTest.md) frees the denominator of the earlier sextic section.
+
+The new equivalences and implications passed Lean. The independent replay now covers 30,788 proof declarations across 2,239 research modules. Constructing a matching pair with the divisibilities for every admissible noncube remains open.
