@@ -532,3 +532,13 @@ The [two tests](Dec26Flex.md) are each equivalent in Lean to the full conjecture
 A different cube class always works after choosing an ordering, or another elementary triple on the exceptional levels. Consequently it suffices, and is necessary, to find rational \(c,k,w\) and a nonzero integer \(s\) satisfying (6) of the note, including the one congruence on \(D_+\). The split cubic is \(n=c_0^3+ab(a+b)\), with \(a+b=s\). The conditions impose no integrality on \(c_0,a,b\). Existence for each admissible level is open.
 
 The ten Lean modules passed clean replay and the cumulative audit of 25,109 proofs in 1,696 modules.
+
+## 2026-12-27, A lift at the cusp and complete local tests
+
+For fixed \(s=x+y\), the [integral lift](Dec26Cusp.md) gives a divisor \(F\) of \(T=s^3-4n\) with \(T/F\mid4F^2\). It yields a norm equation with a prescribed first coordinate, plus a congruence. Lean proves the resulting criterion equivalent to the full theorem, even when a prime larger than any given bound must occur to odd exponent in the discriminant.
+
+For \(F=T\) there is also a primitive equation \(Q=-1\). Lean proves necessary and sufficient conditions for it to be soluble over all \(\mathbb Z_p\) with one parameter fixed. At every nonzero admissible level, a positive density of signed prime choices pass this test and have squarefree \(T\), so the primitive condition on a representation at such a sum is automatic. The density argument uses Helfgott's theorem on paper. Integral existence remains open.
+
+The [branch test](Dec26Branch.md) provides a separate sufficient criterion via a quadratic. Its linear variant is restricted to finitely many rational cube classes by a genus-two argument. Lean verifies the algebra and the implication from finiteness of the rational points on that curve. The geometric input is on paper.
+
+The cumulative clean replay checked 25,688 proofs in 1,754 research modules, including ongoing work, with only the three allowed axioms.
