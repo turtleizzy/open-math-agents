@@ -692,3 +692,9 @@ Clean replay and transitive axiom audit passed for 32,447 proof declarations in 
 [Three coordinate tripling](Dec27Trip.md) now has explicit finite input bounds when the input pair sum becomes integral after multiplication by the denominator of the third coordinate, or when that coordinate cubed is less than $-n$ at a positive level. In particular the first range includes every pair difference with denominator supported on primes other than $1\bmod 3$. For all nondegenerate moving inputs $a=A/h$ with $a^3\ne-n$ the integral third output $Z$ must satisfy $(nh^3-A^3)^2\le12n^5|hZ-A|^3$. The bounds concern a single rational construction. Existence in general is open.
 
 Clean source replay and transitive axiom audit passed for 32,858 proof declarations in 2,471 research modules, including other ongoing work.
+
+## 2026-12-27, a determinant and two choices of the total
+
+[One determinant](Dec27Cy.md) gives an exact criterion at every noncube and a second expression in terms of an order-three matrix. When three divides the level exactly once, a nonconstant integral line through a solution cannot make the first determinant affine. At every nonzero admissible level, the matrix cube can be a rational scalar as close to one as desired. Changing the total and the third factor while keeping the first two factors fixed lets us cancel both candidate denominators to every prescribed power. Doing this while retaining the required real bound remains open.
+
+Clean source replay and transitive axiom audit passed for 33,114 proof declarations in 2,508 research modules, including other ongoing work.
