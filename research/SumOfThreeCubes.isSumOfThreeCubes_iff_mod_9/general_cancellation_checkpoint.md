@@ -620,3 +620,9 @@ For every signed $n$, the [split cubic transfer](Dec27IDSplit.md) gives arbitrar
 [Two-prime cubic roots](Dec27ID.md) show how to control the real interval for a cube root divided by its modulus. The [ruled quadric](Dec27CRRuled.md) gives levels of both signs in every admissible class modulo any fixed modulus, of size at most a constant times the two-thirds power of the coordinate height. See also the [earlier arbitrary coordinate classes](Dec26GUNear.md).
 
 The [common scaling](Dec27Cusp.md) gives a constant error before scaling and a finite-search restriction on integral returns. The [generic denominator at three](Dec27CRGauss.md) and [directions at infinity](Dec27CRNewton.md) restrict other families. None excludes solutions outside the respective family. The clean replay and axiom audit passed for 30,005 proofs in 2,180 research modules including ongoing work.
+
+## 2026-12-27, An approximation with a growing divisor at a fixed level
+
+The [quartic construction](Dec27Marked.md) gives a square displacement divisible by every successive power \(M^k\) in one fixed polynomial family for each allowed \(n,M\). Either sign may be chosen. The displacement has size \(H^{4/9}\), while \(M^k\) has size \(H^{1/9}\). Here \(H\) is the absolute pair difference. Every admissible \(n\) works when \(3\nmid M\). For \(3\mid M\) the proof covers admissible levels with \(9\nmid n\). The lift keeps the requested level in the exact row equation. In this sequence the error eventually places the row strictly between squares. The full three-cubes conjecture remains open.
+
+Lean verifies the local solutions, the integer lift, the derivative bound, the roots at every precision and the leading terms. Clean replay and axiom checking passed for 30,159 proofs in 2,194 research modules including work in progress.
