@@ -564,3 +564,9 @@ The global and function-field proofs are on paper. Lean verifies the stated alge
 For every fixed \(z\), the [cubic table calculation](Dec27Order.md) gives an exact test for a rational trace pair to be integral, and a table with \(L=3\) or \(9\) recovers every integral pair. Lean verifies the test, the constructions for both cases, and the equivalence with the full conjecture. The argument includes \(n=z^3\). Finding a suitable table as \(z\) varies is open.
 
 On paper the image at a nonzero residual consists exactly of the rational pairs with \(3(x^2-xy+y^2)\) integral. The least possible \(L\) is explicit in terms of the denominator and the sum at three. The cumulative clean replay and axiom audit accepted 26,519 proofs in 1,836 research modules, including ongoing work.
+
+## 2026-12-27, Four chords and locally soluble plane sections
+
+[Four chords](Dec27FourChords.md) give a level formula and an integrality test from three power sums. [Cayley planes](Dec27Cayley.md) give a polynomial family, its inverse and square divisors of all three opposite sums. Lean verifies these identities and implications.
+
+For every admissible noncube and arbitrary finite local data, the [sieve argument on paper](Dec27CayleyPlanes.md) yields \(\gg B^3/((\log B)^3\log\log B)\) different everywhere locally soluble planes of primitive height \(\asymp B^7\) on which every integral solution must have \(|X+Y+Z|\gg B^6/(\log B)^2\). The boundary splitting fields can avoid a prescribed finite Galois extension. The remaining issue is to force a global integral solution on some plane. The cumulative clean replay and axiom audit accepted 26,925 proofs in 1,866 research modules, including ongoing work.
