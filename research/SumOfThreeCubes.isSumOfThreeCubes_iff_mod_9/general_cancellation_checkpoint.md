@@ -698,3 +698,9 @@ Clean source replay and transitive axiom audit passed for 32,858 proof declarati
 [One determinant](Dec27Cy.md) gives an exact criterion at every noncube and a second expression in terms of an order-three matrix. When three divides the level exactly once, a nonconstant integral line through a solution cannot make the first determinant affine. At every nonzero admissible level, the matrix cube can be a rational scalar as close to one as desired. Changing the total and the third factor while keeping the first two factors fixed lets us cancel both candidate denominators to every prescribed power. Doing this while retaining the required real bound remains open.
 
 Clean source replay and transitive axiom audit passed for 33,114 proof declarations in 2,508 research modules, including other ongoing work.
+
+## 2026-12-27, primitive directions with unbounded leading coefficient
+
+For every signed nonzero admissible $n$ there are primitive integer directions $R$ with $D=F(R)$ arbitrarily large for which the following holds. For every positive modulus $M$ one can choose an integral base $H$ so that $(F(H+qR)-n)/D$ is a monic integral cubic in $q$ with constant coefficient divisible by $M$. A rational root suffices for an integral triple. The base depends on $M$ and an exact root remains open. The same monicity forces $D\mid3n$ for primitive directions in geometric progression. Two rotated ninth-root norms also give a test for removing all denominators of a rational point. [Results and proofs](Dec27Ninth.md)
+
+The local source replay and transitive axiom check covered 33,333 declarations in 2,542 research modules. The [audit generator](corpus_audit.py) now constructs the module list at run time to avoid the elaboration depth limit on large array literals.

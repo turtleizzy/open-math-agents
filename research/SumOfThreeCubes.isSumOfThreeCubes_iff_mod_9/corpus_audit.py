@@ -1,5 +1,6 @@
 """Generate the local import order and a Lean audit of the compiled declarations."""
 import argparse
+import json
 from pathlib import Path
 import re
 
@@ -29,7 +30,8 @@ def import_order(roots):
 
 def audit(order):
     imports = "\n".join(f"import {name}" for name in order)
-    names = ",\n    ".join("`" + name for name in order)
+    # Parse names at run time to keep Lean's expression depth independent of corpus size.
+    names = json.dumps(" ".join(order), ensure_ascii=False)
     return imports + """
 import Lean.Util.CollectAxioms
 
@@ -39,8 +41,7 @@ open Lean Elab Command
 
 run_cmd do
   let env ← getEnv
-  let targets := #[
-    """ + names + """]
+  let targets := (""" + names + """.splitOn " ").toArray.map String.toName
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let mut modules : Nat := 0
   let mut checked : Nat := 0
