@@ -650,3 +650,9 @@ Two low-degree restrictions help distinguish the useful families. A [section wit
 For every signed noncube, [the two-norm criterion](Dec27TwoNorm.md) replaces integral representation by equality of two cubic forms in four integer arguments and two divisibilities. The common parameter denominator \(e\) divides \(n\) and \(e^3\le |n|\). One can even require infinitely many different numerators for a single \(e\). The necessity proof uses [the inverse twist progression](Dec27IDMenu.md), and sufficiency uses a monic cubic to recover the total. A [second test](Dec27CurveTest.md) frees the denominator of the earlier sextic section.
 
 The new equivalences and implications passed Lean. The independent replay now covers 30,788 proof declarations across 2,239 research modules. Constructing a matching pair with the divisibilities for every admissible noncube remains open.
+
+## 2026-12-27, binary cubic equations and lifts through prime powers
+
+The [variable criterion](Dec27Binary.md) uses two equations linear in a pair sum \(U\) and the last coordinate \(z\), one rational square and \(U\mid n-z^3\). A change of the two rows reduces the degrees in the extra parameter to three and one. Lean verifies the polynomial identity and the implication to the exact signed integer predicate.
+
+For \(p\ge5\) dividing \(n\), a regular congruence modulo \(p\) suffices for the two equations and all their unit and square tests modulo every power of \(p\). This recovers all three choices of last coordinate in the example excluded by the [fixed frame at 59](Dec27NormSquare.md). These lifts leave open how to meet the global criterion over the rationals with integral \(U,z\). A clean replay and axiom audit passed for 31,066 proof declarations in 2,260 research modules.
