@@ -638,3 +638,9 @@ Lean checks the implication to the original predicate, the field calculations fo
 The [Hermitian criterion](Dec27Hermitian.md) replaces the two norm factors by one triple of Eisenstein integers. It preserves every integral solution at a noncube and the original finite bound on the twist. A single divisibility test suffices, and the equations alone suffice if three times the proposed pair sum is squarefree.
 
 Lean proves both directions, including the equivalence to the stated universal conjecture, and supplies squarefree dilations arbitrarily close to one at every finite set of places with one twist. Existence at scale one for general admissible noncubes is still required. The clean replay and axiom audit passed for 30,375 proofs in 2,210 research modules including ongoing work.
+
+## 2026-12-27, A quantitative theorem for every admissible level
+
+For $n\not\equiv\pm4\bmod9$ and $m>0$, the [sextic section](Dec27IDTwist.md) gives a representation of $nd^3$ with $0<d\le9(|n|+1)^4(108m)^{15}$ and $\gcd(d,6m)=1$. The [Lean proof](Dec27IDAvoid.lean) includes bounds on the three coordinates and the construction at the small primes. Existence at $d=1$ remains open.
+
+Two low-degree restrictions help distinguish the useful families. A [section with at most cubic numerators](Dec27IDSection.md) misses the classes $\pm2,\pm3\bmod9$ at integral outputs. At a [fixed level with $v_3(n)=1$](Dec27CurveDegree.md), suppose the total, the third coordinate and the reciprocal pair sum are polynomials. If the last has degree one through three, no integral specialization is possible. These two restrictions include paper arguments. Lean checks the auxiliary cubic obstruction for the first and the global polynomial degree and divisibility bounds for the second. The clean replay and axiom audit passed for 30,602 proofs in 2,223 research modules, including ongoing work.
