@@ -759,3 +759,22 @@ set of pairwise coprime representatives, and an elementary angular argument.
 It leaves open the passage from a relative bound to an absolute error
 below the modulus. The latest independent build and audit passed for
 34,814 proof declarations in 2,682 research modules.
+
+## 2026-12-27, prescribing the sum at a norm divisor
+
+[Simultaneous sums](Dec27TransferSimultaneous.md) lets us fix one
+positive cofactor d before prescribing an eligible divisor m of the
+norm and any precision. One residual supports primitive representations
+in every unit sum class modulo a prescribed power of m and near every
+prescribed direction. The [theorem](Dec27TransferSimultaneous.lean)
+works at every admissible nonzero signed level.
+
+[Three classes](Dec27TransferThreeClasses.lean) already force a lower
+bound on the common norm. If p is a prime above three dividing the
+norm and G is a positive power of p, the classes 1, 1+G, 1+2G modulo
+pG with sum bounded by the square root of the norm divided by T
+force the norm to be at least $36T^4G^2$. This limits the approach
+using a common norm. The single exact sum remains open.
+
+The independent source build and axiom audit passed for 35,001 proof
+declarations in 2,712 modules.
