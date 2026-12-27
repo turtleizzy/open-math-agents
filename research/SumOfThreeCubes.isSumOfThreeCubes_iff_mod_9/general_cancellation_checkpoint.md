@@ -570,3 +570,9 @@ On paper the image at a nonzero residual consists exactly of the rational pairs 
 [Four chords](Dec27FourChords.md) give a level formula and an integrality test from three power sums. [Cayley planes](Dec27Cayley.md) give a polynomial family, its inverse and square divisors of all three opposite sums. Lean verifies these identities and implications.
 
 For every admissible noncube and arbitrary finite local data, the [sieve argument on paper](Dec27CayleyPlanes.md) yields \(\gg B^3/((\log B)^3\log\log B)\) different everywhere locally soluble planes of primitive height \(\asymp B^7\) on which every integral solution must have \(|X+Y+Z|\gg B^6/(\log B)^2\). The boundary splitting fields can avoid a prescribed finite Galois extension. The remaining issue is to force a global integral solution on some plane. The cumulative clean replay and axiom audit accepted 26,925 proofs in 1,866 research modules, including ongoing work.
+
+## 2026-12-27, Primitive global binary solutions and exact matching
+
+For every $n=z^3+d$ with $d$ a noncube and any nonzero $m$, the [primitive binary theorem](Dec27Reciprocal.md) gives $u^3+dv^3=n(da^3-c^3)$ with $nm\mid a$, $ac\ne0$, and both pairs primitive. Lean proves the cubic unit theorem used here and the finite divisor test for every nondegenerate order element. A successful match produces three integers of the required level.
+
+For every admissible integer noncube, the [supply argument](Dec27ReciprocalSupply.md) gives many $d$ with both reciprocal twists of positive rank at most five. Their slopes can approximate primitive global solution slopes to arbitrary simultaneous precision at any finite set of places. This argument uses the stated external rank input on paper. Lean verifies the all-prime binary equation under the indicated congruences. Forcing a successful integral match at every prescribed level remains open. The cumulative replay and audit passed for 27,318 proofs in 1,912 modules.
