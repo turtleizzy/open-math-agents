@@ -542,3 +542,11 @@ For \(F=T\) there is also a primitive equation \(Q=-1\). Lean proves necessary a
 The [branch test](Dec26Branch.md) provides a separate sufficient criterion via a quadratic. Its linear variant is restricted to finitely many rational cube classes by a genus-two argument. Lean verifies the algebra and the implication from finiteness of the rational points on that curve. The geometric input is on paper.
 
 The cumulative clean replay checked 25,688 proofs in 1,754 research modules, including ongoing work, with only the three allowed axioms.
+
+## 2026-12-27, Sharp denominators and a quartic for every multiple of three
+
+The [interpolation theorem](Dec26Rem.md) concerns \(s=x+y,\ d=x-y,\ F=T^3-4n\). Interpolate \(d,z\) at \(s\) by \(D,Z\) of degrees at most three and two with \(F\mid3TD^2+4Z^3\). When \(3\mid n,\ 9\nmid n\), every admissible interpolant through an actual triple has a cubic coefficient in \(D\) with denominator divisible by three. Under \(\gcd(F(s),2z)=1\) the minimal denominator is exactly three for these levels and one otherwise. The polynomial \(Z\) may always be integral under this hypothesis.
+
+For \(n=3N\) an [explicit quartic](Dec26RemQuartic.md) gives integer triples at every integer root. At fixed \(s\) these are exactly the triples with \(x+y=s,\ \gcd(F(s),z)=1\) and either odd \(s\) or three odd coordinates. The normalization \(3a+sb=1\) retains every such triple. The existence of a root for each \(N\) remains open.
+
+These results passed clean Lean replay and a transitive axiom audit, now covering 26,173 proofs in 1,803 research modules including ongoing work.
