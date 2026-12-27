@@ -662,3 +662,9 @@ For \(p\ge5\) dividing \(n\), a regular congruence modulo \(p\) suffices for the
 For any signed integer \(n\), Lean proves that a sum of three cubes exists exactly when there is one of height at most \(64n^2\) or the [quartic square test](Dec27Pencil.md) succeeds at \(n\) or \(-n\). The square can equivalently be replaced by a nontrivial rational zero of a binary quadratic. Matching the leading terms by the four elementary parabolas only recovers triples with two equal entries. Producing a witness for each admissible integer remains open.
 
 The [divisor test](Dec27IDDivisor.md) gives another exact equivalence on a specified row. For a noncube the associated [lattice bound](Dec27Factor.md) forces \(s^4\le244|n|(|a|+|b|)^3\) on every nonzero vector in the stated range. A clean replay and axiom audit passed for 31,248 proof declarations in 2,279 research modules.
+
+## 2026-12-27, degrees of polynomial factors and two integral specializations
+
+[Dec27Index](Dec27Index.md) proves a descent for a ternary cubic over any field presented as a weighted sum of cubes of linear forms. A prime polynomial of degree prime to three with a projective zero forces a zero over the ground field. Consequently, unless \(2a^3+b^3=n\) has a rational solution, every divisor of \(4(n-Z^3)-U^3\) in \(\mathbb Q[T]\) has degree divisible by three. This rules out the quadratic remainder in a proposed Pell equation for an infinite family of admissible levels. The lower bound for a nonconstant remainder is sharp. Two integral examples and a rational family reducing to a cubic square test are checked, including a level divisible by three exactly once. The necessary sextic condition for this particular family leaves the general conjecture open.
+
+A fresh source replay and transitive axiom audit covered 31,395 proof declarations in 2,296 research modules at this checkpoint.
