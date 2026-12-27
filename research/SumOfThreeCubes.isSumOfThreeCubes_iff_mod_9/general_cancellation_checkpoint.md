@@ -704,3 +704,11 @@ Clean source replay and transitive axiom audit passed for 33,114 proof declarati
 For every signed nonzero admissible $n$ there are primitive integer directions $R$ with $D=F(R)$ arbitrarily large for which the following holds. For every positive modulus $M$ one can choose an integral base $H$ so that $(F(H+qR)-n)/D$ is a monic integral cubic in $q$ with constant coefficient divisible by $M$. A rational root suffices for an integral triple. The base depends on $M$ and an exact root remains open. The same monicity forces $D\mid3n$ for primitive directions in geometric progression. Two rotated ninth-root norms also give a test for removing all denominators of a rational point. [Results and proofs](Dec27Ninth.md)
 
 The local source replay and transitive axiom check covered 33,333 declarations in 2,542 research modules. The [audit generator](corpus_audit.py) now constructs the module list at run time to avoid the elaboration depth limit on large array literals.
+
+## 2026-12-27, matrix orbits and split cofactors
+
+For every signed level, [one integral similarity class](Dec27Eq.md) has all three trace tests equal to one and a quadratic family of common tests with an exact classification of dividing moduli. These tests stay positive. For every admissible level one can instead [annul the three tests](Dec27GETransverse.md) with half the trace of the square equal to $1,3$ or $9$. The two results use different matrices.
+
+At $n=3m$ with $m>0$ prime to three, [arbitrarily large even coordinates](Dec27CRSplit.md) satisfy $W^3-3m=mA$ with all primes of $A$ congruent to one modulo three and above any prescribed bound. One can reserve eligible split prime powers with specified residues before imposing this condition on the remaining cofactor. The required exact two-cube representation of the residual remains open.
+
+The clean Lean replay reached 2,578 modules and the axiom audit covered 33,747 proof declarations. The general sufficiency implication remains open.
