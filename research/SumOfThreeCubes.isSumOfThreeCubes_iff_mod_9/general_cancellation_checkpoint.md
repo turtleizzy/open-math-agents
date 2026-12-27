@@ -582,3 +582,7 @@ For every admissible integer noncube, the [supply argument](Dec27ReciprocalSuppl
 For every nonzero admissible target, the [local matching theorem](Dec27TurnLocal.md) yields arbitrarily large shifts. Each gives infinitely many primitive slopes with a global binary solution and full matching points at every place. Lean verifies this using an elementary simultaneous cubic-residue bound at all primes above 3,000,012.
 
 The [separation theorem](Dec27TurnSeparation.md) proves that even with infinitely many rational points on both twists, those hypotheses alone do not force an integral match. For every $z$, a family of order elements with $d=187$ and $n=z^3+187$ rules out every divisor by a descent and a parity obstruction. This is a counterexample to a proposed implication within the method. The original existence problem remains open. The independent replay and axiom audit passed 27,715 proof declarations in 1,959 research modules, including ongoing work.
+
+## 2026-12-27, Exact local test for a family of diagonal sections
+
+The [seven-direction calculation](Dec27Sixth.md) forces $n$ to be a cube at every prime of $u(v^6-u^6)$ for an explicit family of coprime $u,v$. For each fixed parameter there are integral local solutions at all primes away from $6n$. Lean proves an exact criterion for solubility at all places on cube-free levels. The family misses even $7$ at the prime $7$, so it cannot handle all targets. The cumulative clean replay and transitive axiom audit passed 27,889 proofs in 1,979 research modules.
