@@ -586,3 +586,7 @@ The [separation theorem](Dec27TurnSeparation.md) proves that even with infinitel
 ## 2026-12-27, Exact local test for a family of diagonal sections
 
 The [seven-direction calculation](Dec27Sixth.md) forces $n$ to be a cube at every prime of $u(v^6-u^6)$ for an explicit family of coprime $u,v$. For each fixed parameter there are integral local solutions at all primes away from $6n$. Lean proves an exact criterion for solubility at all places on cube-free levels. The family misses even $7$ at the prime $7$, so it cannot handle all targets. The cumulative clean replay and transitive axiom audit passed 27,889 proofs in 1,979 research modules.
+
+## 2026-12-27, A common binary equation at every prime
+
+For every integer \(n\equiv\pm1,\pm2\bmod9\), there are primitive pairs \(u,v\) with \(|u|\) arbitrarily large, \(3v=1+u\), for which the binary form \(l^3+uvk((mk+3l)^2+3l^2)\), \(m=3u^2-2uv+3v^2\), represents \(n\) in every \(\mathbb Z_p\). One pair works simultaneously at all primes. An integral solution would give three cubes. All these planes satisfy \((x+y+2z)^2+8(x-y)^2=w^2\), and for any integer triple with this extra property, a cube sum divisible by nine is divisible by 27. Hence these planes cannot cover every admissible target. [Argument](Dec27FourDirections.md) · [Unbounded supply](Dec27FourSupply.lean) · [Whole cone obstruction](Dec27FourSquare.lean)
