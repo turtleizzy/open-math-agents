@@ -680,3 +680,9 @@ Clean replay and transitive axiom audit passed for 31,608 proof declarations in 
 [Unscaled integral norm approximation](Dec27Unscaled.md) gives $ABC=S-\theta$ and $3m\mid E=3NA+3NB+NC-6S$ in the pure cubic order for every admissible signed $n\ne0$ and every $m\ne0$. Both $NA,NB$ are units modulo $3m$. The triple of norms divided by $S$ can approach any real point of $XYZ=1$ at unbounded $|S|$. An adjusted parameter at 3 and two independent exchanges of primitive divisors remove the two bounded multipliers from the approximation. Lean verifies the equivalence of the relative-error statement to admissibility, as well as the strict absolute test and the relation to the original signed statement. The exact-zero step remains open. [Chord identities](Dec27TriChord.md) track the product and norm factors under projective secants.
 
 Clean replay and transitive axiom audit passed for 32,093 proof declarations in 2,369 modules, including other ongoing work.
+
+## 2026-12-27, short points on auxiliary conics
+
+[The conic bound and the local tests](Dec27Ray.md) give an equivalence for all signed levels via a finite alternative and a short integral vector in a ternary form. For a family of square pair sums $s=q^2$ in a smaller range, a modified conic always has two points with $d=q$. The minimum positive $d$ is exactly 1 or $q$. For every admissible noncube up to sign, arbitrarily large rows in this family pass any prescribed modulus and every power of the same pair sum. One can also force an obstruction at a different prime, leaving the minimum at $q$. Finding a row with the smaller minimum, or a short vector for a general pair sum, is open.
+
+Clean replay and transitive axiom audit passed for 32,447 proof declarations in 2,409 modules, including other ongoing work.
