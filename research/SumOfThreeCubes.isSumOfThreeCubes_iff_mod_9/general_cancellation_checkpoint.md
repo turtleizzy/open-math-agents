@@ -686,3 +686,9 @@ Clean replay and transitive axiom audit passed for 32,093 proof declarations in 
 [The conic bound and the local tests](Dec27Ray.md) give an equivalence for all signed levels via a finite alternative and a short integral vector in a ternary form. For a family of square pair sums $s=q^2$ in a smaller range, a modified conic always has two points with $d=q$. The minimum positive $d$ is exactly 1 or $q$. For every admissible noncube up to sign, arbitrarily large rows in this family pass any prescribed modulus and every power of the same pair sum. One can also force an obstruction at a different prime, leaving the minimum at $q$. Finding a row with the smaller minimum, or a short vector for a general pair sum, is open.
 
 Clean replay and transitive axiom audit passed for 32,447 proof declarations in 2,409 modules, including other ongoing work.
+
+## 2026-12-27, bounds on rational inputs for tripling
+
+[Three coordinate tripling](Dec27Trip.md) now has explicit finite input bounds when the input pair sum becomes integral after multiplication by the denominator of the third coordinate, or when that coordinate cubed is less than $-n$ at a positive level. In particular the first range includes every pair difference with denominator supported on primes other than $1\bmod 3$. For all nondegenerate moving inputs $a=A/h$ with $a^3\ne-n$ the integral third output $Z$ must satisfy $(nh^3-A^3)^2\le12n^5|hZ-A|^3$. The bounds concern a single rational construction. Existence in general is open.
+
+Clean source replay and transitive axiom audit passed for 32,858 proof declarations in 2,471 research modules, including other ongoing work.
