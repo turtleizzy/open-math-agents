@@ -727,3 +727,19 @@ reduces the weighted determinant condition to a scalar test.
 Pell directions on a larger norm equation. The single-step height bound
 there uses an external theorem and is separate from the Lean results.
 None of these results establishes sufficiency in the original conjecture.
+
+## 2026-12-27, an exact divisor with a congruent coefficient sum
+
+The [transfer theorem](Dec27Transfer.md) is a Lean equivalence for a
+modified left side. At every admissible signed level one can fix a sign.
+For any positive modulus M and prime cutoff P, one fixed d > 0 then
+works for arbitrarily large Y, with
+
+    Y^3 - sign*n = d*(X^2 - X*Z + Z^2),   X+Z = d (mod M).
+
+All primes of the residual exceed P and split in the Eisenstein ring.
+The exact remaining error is the signed norm times X+Z-d.
+The [final Lean file](Dec27Transfer.lean) proves that an absolute bound
+|X+Z-d| < M suffices. Such a bound is missing. This does not settle the
+original theorem. An independent rebuild and axiom audit covered 34,576
+proof declarations in 2,654 research modules.
