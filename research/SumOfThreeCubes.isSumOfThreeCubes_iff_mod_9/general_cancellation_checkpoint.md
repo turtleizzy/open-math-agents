@@ -550,3 +550,11 @@ The [interpolation theorem](Dec26Rem.md) concerns \(s=x+y,\ d=x-y,\ F=T^3-4n\). 
 For \(n=3N\) an [explicit quartic](Dec26RemQuartic.md) gives integer triples at every integer root. At fixed \(s\) these are exactly the triples with \(x+y=s,\ \gcd(F(s),z)=1\) and either odd \(s\) or three odd coordinates. The normalization \(3a+sb=1\) retains every such triple. The existence of a root for each \(N\) remains open.
 
 These results passed clean Lean replay and a transitive axiom audit, now covering 26,173 proofs in 1,803 research modules including ongoing work.
+
+## 2026-12-27, Simultaneous norm representations and cubic-coordinate obstruction
+
+For each fixed admissible noncube \(n\), there are [simultaneous integral norm representations](Dec26RSBalanced.md) with \(Z^3+s_i(x_i^2-x_i y_i+y_i^2)=n\). For any fixed modulus the errors \(x_i+y_i-s_i\) can all vanish modulo it and have size \(O(|Z|^{1-1/(72r)+\epsilon})\) for \(r\) prescribed real directions. [Two Pell branches](Dec26RSCoupled.md) give a separate construction with two independent points on a companion curve. The [binary cubic](Dec26RSSyzygy.md) gives an exact test and lower bounds on the sizes needed for an exact transfer. Exact integral existence for an arbitrary target remains open.
+
+For a rational noncube, [quadratic polynomial coordinates](Dec26RSQuadraticCoordinate.md) with arbitrary rational-function companions are possible precisely at levels twice a rational cube. For \(v_3(n)=1\), [the cubic-coordinate proof](Dec26RSCubicCoordinate.md) together with [the new trace argument](Dec27Trace.md) excludes **every cubic polynomial coordinate** attaining a 3-integral value at a rational argument. In the trace argument the labels at three preimages sum to zero, which removes the extra prime assumption. The exclusion concerns identities in a parameter.
+
+The global and function-field proofs are on paper. Lean verifies the stated algebraic parts, including the genus-four step for quadratic coordinates, and the base-curve calculation and polynomial trace criterion for cubic coordinates. The cumulative clean replay and axiom audit accepted 26,389 proofs in 1,825 research modules including ongoing work, using only the three permitted axioms.
