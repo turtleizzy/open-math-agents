@@ -612,3 +612,11 @@ For every nonzero admissible signed $n$ one can fix $b\ne0$, choose a signed ine
 For every nonzero admissible signed $n$ and $m\ne0$, [three-factor approximation](Dec27Dickson.md) gives $3xyz=S^3-n$ exactly and $x+y+z\equiv2S\bmod m$, with arbitrarily large $|S|$, integral solutions over every $\mathbb Z_p$ at that total, and $(x,y,z)/S$ in any open set meeting $3XYZ=1$. Lean checks that the normalized error can enter any open interval and relates the absolute error test to the original predicate. The clean replay and axiom audit passed for 29,918 proofs in 2,171 modules including ongoing work.
 
 For fixed $m$, on paper we get $\gg H^{1/12}/\log H$ distinct totals at each sufficiently large dyadic height with error $O(H^{1-5/108+\epsilon})$, on either side and in any fixed open set meeting the real target directions. A proof of an error smaller than $|m|$ is still needed.
+
+## 2026-12-27, Square gaps, congruences and exact returns
+
+For every signed $n$, the [split cubic transfer](Dec27IDSplit.md) gives arbitrarily large integral rows $3cK=4(n-x^3)-c^3$ with $K\equiv c^2\bmod 4$, $K+4j=A^2$ and an explicit nonzero $j$ of order $|A|^{4/9}$. Lean verifies the exact formulas and the deduction of a three-cube representation when $j=0$. [Comparable rows](Dec27GERows.md) have a smaller power saving with additional prescribed congruences. Their analytic estimates are on paper.
+
+[Two-prime cubic roots](Dec27ID.md) show how to control the real interval for a cube root divided by its modulus. The [ruled quadric](Dec27CRRuled.md) gives levels of both signs in every admissible class modulo any fixed modulus, of size at most a constant times the two-thirds power of the coordinate height. See also the [earlier arbitrary coordinate classes](Dec26GUNear.md).
+
+The [common scaling](Dec27Cusp.md) gives a constant error before scaling and a finite-search restriction on integral returns. The [generic denominator at three](Dec27CRGauss.md) and [directions at infinity](Dec27CRNewton.md) restrict other families. None excludes solutions outside the respective family. The clean replay and axiom audit passed for 30,005 proofs in 2,180 research modules including ongoing work.
