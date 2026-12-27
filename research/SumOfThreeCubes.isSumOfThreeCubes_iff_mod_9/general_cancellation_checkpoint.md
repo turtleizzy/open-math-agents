@@ -558,3 +558,9 @@ For each fixed admissible noncube \(n\), there are [simultaneous integral norm r
 For a rational noncube, [quadratic polynomial coordinates](Dec26RSQuadraticCoordinate.md) with arbitrary rational-function companions are possible precisely at levels twice a rational cube. For \(v_3(n)=1\), [the cubic-coordinate proof](Dec26RSCubicCoordinate.md) together with [the new trace argument](Dec27Trace.md) excludes **every cubic polynomial coordinate** attaining a 3-integral value at a rational argument. In the trace argument the labels at three preimages sum to zero, which removes the extra prime assumption. The exclusion concerns identities in a parameter.
 
 The global and function-field proofs are on paper. Lean verifies the stated algebraic parts, including the genus-four step for quadratic coordinates, and the base-curve calculation and polynomial trace criterion for cubic coordinates. The cumulative clean replay and axiom audit accepted 26,389 proofs in 1,825 research modules including ongoing work, using only the three permitted axioms.
+
+## 2026-12-27, Cubic multiplication tables at an arbitrary level
+
+For every fixed \(z\), the [cubic table calculation](Dec27Order.md) gives an exact test for a rational trace pair to be integral, and a table with \(L=3\) or \(9\) recovers every integral pair. Lean verifies the test, the constructions for both cases, and the equivalence with the full conjecture. The argument includes \(n=z^3\). Finding a suitable table as \(z\) varies is open.
+
+On paper the image at a nonzero residual consists exactly of the rational pairs with \(3(x^2-xy+y^2)\) integral. The least possible \(L\) is explicit in terms of the denominator and the sum at three. The cumulative clean replay and axiom audit accepted 26,519 proofs in 1,836 research modules, including ongoing work.
