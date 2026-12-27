@@ -626,3 +626,9 @@ The [common scaling](Dec27Cusp.md) gives a constant error before scaling and a f
 The [quartic construction](Dec27Marked.md) gives a square displacement divisible by every successive power \(M^k\) in one fixed polynomial family for each allowed \(n,M\). Either sign may be chosen. The displacement has size \(H^{4/9}\), while \(M^k\) has size \(H^{1/9}\). Here \(H\) is the absolute pair difference. Every admissible \(n\) works when \(3\nmid M\). For \(3\mid M\) the proof covers admissible levels with \(9\nmid n\). The lift keeps the requested level in the exact row equation. In this sequence the error eventually places the row strictly between squares. The full three-cubes conjecture remains open.
 
 Lean verifies the local solutions, the integer lift, the derivative bound, the roots at every precision and the leading terms. Clean replay and axiom checking passed for 30,159 proofs in 2,194 research modules including work in progress.
+
+## 2026-12-27, Six coefficients and one slope
+
+The [linked norm equations](Dec27Linked.md) give three cubics in six coefficients for each fixed slope. A paper argument gives a single slope working at every modulus for each admissible nonzero level. It can be prime for even levels and twice a prime for odd levels.
+
+Lean checks the implication to the original predicate, the field calculations for the split product and the zero slope, the necessary parity and the exact restriction when the two nonconstant parts are proportional. This last case requires the level to be a sum of two rational cubes. A general integral construction remains open. The local argument at all primes has not been formalized in full. Clean replay and axiom checking passed for 30,304 proofs in 2,204 research modules including ongoing work.
