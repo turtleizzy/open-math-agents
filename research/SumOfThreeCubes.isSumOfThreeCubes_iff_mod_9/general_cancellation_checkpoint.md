@@ -1081,3 +1081,22 @@ all admissible targets remains open.
 
 The independent replay and axiom audit now cover 42,201 proof
 declarations across 3,422 modules.
+
+## 2026-12-29, an optimal local scalar and restrictions on cancellation
+
+For a nonzero integral scalar the simultaneous norm equations imply
+the three-cube identity. [A uniform scalar](Dec28EBGrid.md) proves
+in Lean that 27 gives solutions at every modulus exactly for admissible
+targets, and likewise over all the $p$-adic integers. Testing levels
+3 and 108 alone forces 27 to divide every universal scalar. The integral
+existence question remains open.
+
+[Moving rational directions](Dec28GRMoving.md) bounds on paper how
+often triples at $n$ and $27n$ can share the same direction up to
+scaling other than three. [Level three](Dec28GRThree.md) and the
+[divisor test](Dec28GRDivisor.md) give exact Lean results.
+[The Pell gap](Dec28GRSparse.md) shows why the auxiliary solutions in
+one exact criterion can be very large.
+
+Independent replay and the transitive axiom audit passed for 42,525
+proof declarations across 3,454 modules.
