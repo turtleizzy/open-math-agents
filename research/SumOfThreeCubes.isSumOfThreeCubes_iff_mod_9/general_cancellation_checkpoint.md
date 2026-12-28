@@ -995,3 +995,9 @@ The independent replay and axiom audit covered 39,140 proof declarations in 3,20
 [The proof](Dec28SAProof.md) of the [large multiplier estimate](Dec28SkewReturn.md) now covers the full integral tuple with either choice of the normalized vector and no auxiliary sieve hypotheses. For every fixed integer $|n|>1$, there are only finitely many tuples subject to the explicit size, splitting and coprimality conditions on $k$, the indicated normalized chart, $A\mid r$, the row equations, and $d=\ell(MV)$. The proof allows unrestricted Eisenstein multipliers. It gives an existential bound, leaving the branch with $A\nmid r$ and the general integer question open.
 
 The independent replay and axiom audit covered 39,855 proof declarations in 3,221 modules.
+
+## 2026-12-28, moving families with two conjugate poles
+
+For $N$ indeterminate, a rational parametrization over $\mathbb Q(N)$ of a curve on $x^3+y^3+z^3=N$ with just two conjugate poles must have pole order at least 15 at each. [The argument](Dec28PoleSlope.md) studies the changes of the leading power as the parameter is scaled near $N=0$. Lean verifies the determinant identity, the integer multiplicity bounds and the impossibility of a slope chain under the derived conditions. The Laurent series and geometric steps are on paper. The conclusion concerns families with a varying level. It gives no such lower bound on isolated levels.
+
+An independent replay and axiom audit covered 39,905 proof declarations in 3,225 modules.
