@@ -1037,3 +1037,9 @@ Two other tests characterize exact representability. [One coupled divisibility b
 [The two-coordinate quartic contact](Dec28EBContact.md) misses all levels divisible by three and not nine, even allowing rational inputs. [A characteristic-three obstruction](Dec28GRWronskian.md) also constrains certain polynomial sections. These are limitations of specific approaches.
 
 An independent replay and axiom audit covered 41,240 proof declarations in 3,345 modules.
+
+## 2026-12-29, an exact lower bound for fractional multipliers
+
+[The nine-point interpolation argument](Dec28Sample.md) proves that every exact return on a fixed nonzero seed has $Y\ll b^4+4D^6m^3 b$, where $b$ and $m$ are the denominator and numerator norms. The proof and the determinant calculation are now in Lean. At bounded $m/b$, one needs $b\gg Y^{1/4}$. In particular using the preceding rounding schemes at $b,m\asymp Y^{1/12}$ cannot remove the error at large heights. Other parameters and other families remain open.
+
+An independent replay and axiom audit covered 41,369 proof declarations in 3,369 modules.
