@@ -1043,3 +1043,24 @@ An independent replay and axiom audit covered 41,240 proof declarations in 3,345
 [The nine-point interpolation argument](Dec28Sample.md) proves that every exact return on a fixed nonzero seed has $Y\ll b^4+4D^6m^3 b$, where $b$ and $m$ are the denominator and numerator norms. The proof and the determinant calculation are now in Lean. At bounded $m/b$, one needs $b\gg Y^{1/4}$. In particular using the preceding rounding schemes at $b,m\asymp Y^{1/12}$ cannot remove the error at large heights. Other parameters and other families remain open.
 
 An independent replay and axiom audit covered 41,369 proof declarations in 3,369 modules.
+
+## 2026-12-29, exact returns, common directions and finite rows
+
+[The numerator divisor](Dec29SampleDivisor.md) gives the stronger
+paper estimate $\gcd(b^2,m)^5Y^3\ll m^8b^3$ for noncube levels at a
+fixed seed. It uses the previous Lean interpolation result.
+[Polynomial correction](Dec28EBQuadratic.md) excludes a proposed
+identity with an affine cubic correction for all levels divisible
+by three just once. The Lean result allows arbitrary degree.
+[Common directions](Dec28GRRay.md) bounds the number of levels
+allowing certain transfers from $27n$ to $n$ on paper.
+[Total zero](Dec28GRZero.md) gives an exact family within this class.
+[The radius test](Dec28GRArtin.md) further restricts polynomial
+sections. [Finite tests](Dec28XSBinary.md) include a Lean criterion
+using a single unrestricted update. [A logarithmic allowance](Dec28XSFinite.md)
+is a separate paper argument. Existence of suitable rows for all
+admissible levels is still open.
+
+The independent Lean replay and axiom audit now cover 42,032 proof
+declarations in 3,410 research modules. No general cancellation or
+counterexample has been established.
