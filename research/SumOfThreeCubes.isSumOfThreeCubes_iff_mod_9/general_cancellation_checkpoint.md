@@ -989,3 +989,9 @@ declarations in 3,198 research modules.
 [The calculation](Dec28Cremona.md) gives a restriction on one possible descent for a rational polynomial identity $f^3+g^3+h^3=T$. After ordering so that $f,g$ have maximum degree $d$, the sum $f+g$ has degree $b\ge2$ and $d=3(d-\deg h)+b$. A birational plane map of degree $m>1$ preserving the Fermat cubic takes the image curve to a curve of degree at least $d+(m-1)(b-1)$. Lean proves the polynomial relation and the weighted inequality with the intersection hypotheses explicit. The interpretation by normalization and blowups is on paper. Existence of a polynomial section and the universal integer theorem remain open here.
 
 The independent replay and axiom audit covered 39,140 proof declarations in 3,200 modules.
+
+## 2026-12-28, a Lean finiteness theorem with either sign
+
+[The proof](Dec28SAProof.md) of the [large multiplier estimate](Dec28SkewReturn.md) now covers the full integral tuple with either choice of the normalized vector and no auxiliary sieve hypotheses. For every fixed integer $|n|>1$, there are only finitely many tuples subject to the explicit size, splitting and coprimality conditions on $k$, the indicated normalized chart, $A\mid r$, the row equations, and $d=\ell(MV)$. The proof allows unrestricted Eisenstein multipliers. It gives an existential bound, leaving the branch with $A\nmid r$ and the general integer question open.
+
+The independent replay and axiom audit covered 39,855 proof declarations in 3,221 modules.
