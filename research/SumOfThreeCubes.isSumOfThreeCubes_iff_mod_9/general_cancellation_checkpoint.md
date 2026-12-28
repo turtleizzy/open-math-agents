@@ -848,3 +848,17 @@ None of these results proves existence of the required global data
 for an arbitrary fixed level. Independent Lean replay and the axiom
 audit now pass for 36,771 proofs across 2,874 modules, including two
 preliminary files for the new sixth-power construction.
+
+## 2026-12-28, primitive congruences with the plane fixed
+
+[Dec28Six.md](Dec28Six.md) constructs integral planes depending on
+the signed target $n$ and an arbitrary integer $j$. The new coefficient
+and denominator introduce only primes at which $n$ is a unit cube.
+With $j$ fixed before the modulus, primitive congruence coverage is
+equivalent to admissibility, $4\nmid n$, $9\nmid n$ and two being
+a cube modulo each prime divisor of $n$ above three. Lean also proves
+necessity. These conditions are specific to the construction.
+Exact equality on such a plane remains a binary cubic equation.
+
+The independent replay and axiom audit passed for 36,846 proof
+declarations in 2,889 modules.
