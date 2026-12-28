@@ -812,3 +812,17 @@ The [binary construction](Dec28Binary.md) gives every admissible nonzero signed 
 For a prime $|q|\equiv2\bmod3$ away from $r$, [no integer shift](Dec27CRBinaryInert.lean) yields an integer cube. Even when all primes dividing $q$ are $1\bmod3$, the [height and cube gap argument](Dec28BinaryStop.lean) excludes every fitted shift when $r\equiv-1\bmod bq$, $|b|\ge4$ and $q>\max(64|b|,|n|)$. This rules out inferring an integer root from these local tests. It leaves general representations open.
 
 The independent source replay and axiom audit passed for 35,838 proof declarations across 2,793 research modules.
+
+## 2026-12-28, two ways to remove a fourth cube
+
+[Dec28Compress.md](Dec28Compress.md) gives a family of primitive
+triples reaching every admissible residue modulo every positive
+modulus with arbitrarily large parameters. Lean proves that the same
+family misses the represented level 21 and that nonzero parameter
+products miss levels with exactly one factor of three dividing
+$3p^k$ for prime $p$ away from three. A second family reaches an
+explicit level $3p$ beyond that obstruction, with a checked primality
+certificate. Neither family supplies arbitrary prescribed levels.
+
+The independent replay and axiom check passed for 35,962 proof
+declarations in 2,810 modules, including the 17 modules in this batch.
