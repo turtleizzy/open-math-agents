@@ -926,3 +926,15 @@ one special family of two-column directions at fixed twist.
 
 Independent replay and axiom audit passed for 37,391 proof declarations
 in 2,967 research modules.
+
+## 2026-12-28, a moving norm divisor of degree six
+
+[Balance](Dec28Balance.md) constructs arithmetic progressions in a
+parameter giving exact $Y^3-n=dQ(X,Z)$ at a choice of sign of every
+nonzero level. Now $Y,d,X,Z$ can grow together with explicit leading
+coefficients. A local lifting rule allows replacing the norm factor by
+a multiple under stated coprimality and root conditions. The outstanding
+condition is $X+Z=d$. The [split pencil](Dec27CRPencil.md) and
+[flexible denominator law](Dec27IDTotalAnyLaw.lean) supply separate
+tools. The independent rebuild and axiom audit covered 37,605
+declarations in 3,001 modules with this batch.
