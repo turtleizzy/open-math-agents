@@ -862,3 +862,16 @@ Exact equality on such a plane remains a binary cubic equation.
 
 The independent replay and axiom audit passed for 36,846 proof
 declarations in 2,889 modules.
+
+## 2026-12-28, two factors of the cubic difference
+
+[Dec28Cyclo.md](Dec28Cyclo.md) proves a size obstruction for one family
+of attempts to pass from a rational seed to an integer representation.
+With notation as in that note, compatible signs on the two factors imply
+$p^2\ll r^3$ for large $r$. In particular if $r^2\le b|p|$ and the two
+factors are prime powers times bounded integers, then $r$ is bounded.
+The application to integer triples includes the proof of the auxiliary
+congruence after scaling. This excludes a strategy for selecting roots
+and leaves arbitrary triples and both cancellation problems open.
+The separate source replay passed 36,966 proof declarations in 2,910
+research modules, including the 21 new ones.
