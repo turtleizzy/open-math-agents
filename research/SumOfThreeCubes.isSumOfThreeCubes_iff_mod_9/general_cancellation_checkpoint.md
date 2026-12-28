@@ -1015,3 +1015,9 @@ An independent replay and axiom audit covered 39,941 proof declarations in 3,230
 [Dyadic recovery](Dec28XSRecovery.md) holds for a coherent sequence with bounded digits whose surplus precision tends to infinity. [A finite window](Dec28XSWindow.md) proves exactness on centered odd triples at surplus $J+1$, and shows by construction that surplus $J-O(\sqrt J)$ can fail even on the entire tail. [A logarithmic derivative](Dec28GRAffine.md) also rules out one way to clear a denominator divisible by three via a shared quadratic cover. These results leave the original existence problem open.
 
 An independent replay and axiom audit covered 40,462 proof declarations in 3,263 modules.
+
+## 2026-12-28, independent local orders on integral rows
+
+[The local order theorem](Dec28SALocal.md) chooses arbitrarily large split primes $p$ for every nonzero level. Given any positive $e,m$, there are arbitrarily large $Y$ with $Y^3-n=dQ(X,Z)$, $v_p(Q)=e$ and $v_p(d-X-Z)=m$. One fixed progression also realizes every residue of the error at every precision. This works even at forbidden levels. The missing step for admissible levels is still exact equality over the integers.
+
+An independent replay and axiom audit covered 40,580 proof declarations in 3,279 modules.
