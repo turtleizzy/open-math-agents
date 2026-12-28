@@ -1027,3 +1027,13 @@ An independent replay and axiom audit covered 40,580 proof declarations in 3,279
 [An integral quotient](Dec28Fraction.md) allows the direction $(X/Y,Z/Y)$ to tend to any real pair with $\xi^3+\zeta^3=1$, for every nonzero admissible level at a suitable sign. One can prescribe any fixed modulus of the error $E=X+Z-d$, its sign and a rate $|E|\asymp Y^{1-\lambda}$ for $0<\lambda<1/72$ in every sufficiently large dyadic interval. Lean verifies the integral progression, including division in both coordinates, and the short interval sieve. The estimates and count are on paper. The gap to integer equality remains.
 
 An independent replay and axiom audit covered 40,634 proof declarations in 3,294 modules.
+
+## 2026-12-28, a second rounding step and exact criteria
+
+[Correcting one complex cube by another](Dec28Double.md) extends the preceding exponent range to $0<\lambda<5/216$. The integral part, including the correction bounds and the exceptional primes, is verified in Lean. The rate is proved on paper. These positive approximations still have a growing absolute error.
+
+Two other tests characterize exact representability. [One coupled divisibility between Pell equations](Dec28GRCriterion.md) can be decisive even for [a direction with solutions at all lower precisions](Dec28GRMiss.md). [Coherent dyadic triples](Dec28XSShell.md) permit bounded clusters of failures at each precision. Neither test supplies the required witnesses for general admissible integers.
+
+[The two-coordinate quartic contact](Dec28EBContact.md) misses all levels divisible by three and not nine, even allowing rational inputs. [A characteristic-three obstruction](Dec28GRWronskian.md) also constrains certain polynomial sections. These are limitations of specific approaches.
+
+An independent replay and axiom audit covered 41,240 proof declarations in 3,345 modules.
