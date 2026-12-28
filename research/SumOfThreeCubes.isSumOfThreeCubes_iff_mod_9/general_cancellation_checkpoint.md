@@ -949,3 +949,15 @@ with two dilations chosen in fixed prime residues and a resultant.
 The conclusion includes the inadmissible levels, so it cannot give
 equality on its own. Independent replay and axiom audit passed for
 37,779 proof declarations in 3,025 research modules.
+
+## 2026-12-28, cancellation and a height obstruction
+
+[Removing a power of the denominator](Dec28Single.md) gives integral
+rows at $A\mid r$. For the normalized seeds the
+[height bound](Dec27CREstimate.md) shows exact closure would force
+$0<|r|<A$ if $D^3|T|^2\le 2C^3$. This rules out the entire new
+progression in that range. Separately, the
+[split trace recurrence](Dec27IDTrace.md) realizes an auxiliary
+factorization for positive multiples of three. Its final scalar
+equation is open. Independent replay and axiom audit passed for
+39,012 proof declarations in 3,171 research modules.
