@@ -1007,3 +1007,11 @@ An independent replay and axiom audit covered 39,905 proof declarations in 3,225
 [The additional argument](Dec28PoleFifteen.md) rules out common pole order 15 as well. In a family over the variable level with two conjugate poles the degree is therefore at least 36. The Lean proofs include a differentiated divisibility identity, the order comparisons and a monomial version of the endpoint theorem. The use of these in series and the geometry of the family are on paper. Neither the estimate nor its proof applies to arbitrary individual integer triples.
 
 An independent replay and axiom audit covered 39,941 proof declarations in 3,230 modules.
+
+## 2026-12-28, arbitrary inner arguments and coherent dyadic approximations
+
+[The variable denominator theorem](Dec28SABranch.md) gives necessary and sufficient conditions for integral rows at arbitrary inner argument, and unbounded reduced denominators at every nonzero level. The [exact return test](Dec28SACriterion.lean) still requires an additional equality.
+
+[Dyadic recovery](Dec28XSRecovery.md) holds for a coherent sequence with bounded digits whose surplus precision tends to infinity. [A finite window](Dec28XSWindow.md) proves exactness on centered odd triples at surplus $J+1$, and shows by construction that surplus $J-O(\sqrt J)$ can fail even on the entire tail. [A logarithmic derivative](Dec28GRAffine.md) also rules out one way to clear a denominator divisible by three via a shared quadratic cover. These results leave the original existence problem open.
+
+An independent replay and axiom audit covered 40,462 proof declarations in 3,263 modules.
