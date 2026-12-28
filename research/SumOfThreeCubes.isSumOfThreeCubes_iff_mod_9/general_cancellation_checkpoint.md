@@ -983,3 +983,9 @@ the inner parameter. The paper uses two further cancellations and a
 rational approximation to finish. This concerns just one construction
 of triples. Independent replay and axiom audit passed for 39,128 proof
 declarations in 3,198 research modules.
+
+## 2026-12-28, degree growth for rational polynomial sections
+
+[The calculation](Dec28Cremona.md) gives a restriction on one possible descent for a rational polynomial identity $f^3+g^3+h^3=T$. After ordering so that $f,g$ have maximum degree $d$, the sum $f+g$ has degree $b\ge2$ and $d=3(d-\deg h)+b$. A birational plane map of degree $m>1$ preserving the Fermat cubic takes the image curve to a curve of degree at least $d+(m-1)(b-1)$. Lean proves the polynomial relation and the weighted inequality with the intersection hypotheses explicit. The interpretation by normalization and blowups is on paper. Existence of a polynomial section and the universal integer theorem remain open here.
+
+The independent replay and axiom audit covered 39,140 proof declarations in 3,200 modules.
