@@ -1001,3 +1001,9 @@ The independent replay and axiom audit covered 39,855 proof declarations in 3,22
 For $N$ indeterminate, a rational parametrization over $\mathbb Q(N)$ of a curve on $x^3+y^3+z^3=N$ with just two conjugate poles must have pole order at least 15 at each. [The argument](Dec28PoleSlope.md) studies the changes of the leading power as the parameter is scaled near $N=0$. Lean verifies the determinant identity, the integer multiplicity bounds and the impossibility of a slope chain under the derived conditions. The Laurent series and geometric steps are on paper. The conclusion concerns families with a varying level. It gives no such lower bound on isolated levels.
 
 An independent replay and axiom audit covered 39,905 proof declarations in 3,225 modules.
+
+## 2026-12-28, a second divisibility and a neighboring slope
+
+[The additional argument](Dec28PoleFifteen.md) rules out common pole order 15 as well. In a family over the variable level with two conjugate poles the degree is therefore at least 36. The Lean proofs include a differentiated divisibility identity, the order comparisons and a monomial version of the endpoint theorem. The use of these in series and the geometry of the family are on paper. Neither the estimate nor its proof applies to arbitrary individual integer triples.
+
+An independent replay and axiom audit covered 39,941 proof declarations in 3,230 modules.
