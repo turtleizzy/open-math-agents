@@ -971,3 +971,15 @@ $0<L|X+Z-d|<d$ and $M\mid X+Z-d$ simultaneously, for every prescribed
 $L,M>0$. In particular $L,M$ can both diverge with a strictly nonzero
 integer error. Independent replay and axiom audit passed for 39,101
 proof declarations in 3,192 research modules.
+
+## 2026-12-28, the remaining multiplier sizes
+
+[Large multipliers](Dec28SkewReturn.md) gives a paper argument for
+finiteness of exact rows at fixed $|n|>1$ on the normalized
+single-denominator progression, allowing arbitrary integral multipliers.
+Lean proves that three cannot divide their coordinate sum, the
+quantitative approach to the zero-sum line, and a lower bound on
+the inner parameter. The paper uses two further cancellations and a
+rational approximation to finish. This concerns just one construction
+of triples. Independent replay and axiom audit passed for 39,128 proof
+declarations in 3,198 research modules.
