@@ -782,3 +782,9 @@ declarations in 2,712 modules.
 ## 2026-12-28, a bounded integral lift in four Eisenstein variables
 
 [The matrix construction](Dec28Spin.md) gives an [exact Lean equivalence](Dec28SpinSystem.lean) to two integer quadratics and one Eisenstein cubic with a divisibility condition. For every solution on a signed noncube level, the auxiliary scale can be taken nonzero of absolute value at most $4|n|$. This follows from [a small cyclic index](Dec28SpinSmall.lean). The [middle coefficient](Dec28SpinTotal.lean) gives an integer total automatically by a monic equation. Simultaneous exact existence for every admissible noncube remains open.
+
+## 2026-12-28, two exact quadratics and an arbitrary cubic modulus
+
+For every nonzero admissible level, [Lean proves](Dec28SpinTower.md) simultaneous approximation at scale one with both quadratics exact. After choosing a modulus $m>0$, we can fix a prime $q$ as large as desired, and a signed determinant $k$ of magnitude $q$ or $2q$, before requiring the cubic modulo $mq^j$ for arbitrary $j$. [The converse](Dec28SpinApprox.lean) recovers exactly the two exclusions modulo nine. A [single pairing](Dec28SpinError.lean) vanishing would suffice to recover an integer solution. The argument controls divisibility of this pairing and leaves its vanishing open.
+
+The independent source replay and axiom audit passed for 35,210 proof declarations across 2,742 research modules, including work in progress.
