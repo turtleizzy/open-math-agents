@@ -788,3 +788,11 @@ declarations in 2,712 modules.
 For every nonzero admissible level, [Lean proves](Dec28SpinTower.md) simultaneous approximation at scale one with both quadratics exact. After choosing a modulus $m>0$, we can fix a prime $q$ as large as desired, and a signed determinant $k$ of magnitude $q$ or $2q$, before requiring the cubic modulo $mq^j$ for arbitrary $j$. [The converse](Dec28SpinApprox.lean) recovers exactly the two exclusions modulo nine. A [single pairing](Dec28SpinError.lean) vanishing would suffice to recover an integer solution. The argument controls divisibility of this pairing and leaves its vanishing open.
 
 The independent source replay and axiom audit passed for 35,210 proof declarations across 2,742 research modules, including work in progress.
+
+## 2026-12-28, large cube divisors and short congruences
+
+For every nonzero admissible signed $n$, the [polynomial construction](Dec28CubeFamily.md) gives $n=x^3+d^3r$ with $d$ arbitrarily large and coprime to $42n$, $nx<0$, $|x|^{57}\le C_nd^{119}$, and $r$ a sum of two cubes over every $\mathbb Z_p$. The [Lean proof](Dec28CubeFamily.lean) also shows the sufficient global condition. One such $r$ must be represented by two rational cubes with common denominator dividing $d$ for this route to succeed.
+
+The [fixed prime construction](Dec27CRGreedy.md) gives short solutions in translated boxes modulo $p^{19j}$ at radius $p^{9j}$ for $p\equiv2\bmod3$ away from the level and coefficients. With moving moduli, the [four-cube identity](Dec27CRTaxicab.md) gets down to scale $m$ modulo $m^3$, with all three coordinates of absolute value below $11m/12$ and compatible reductions along a nested sequence. Its quotient is exactly one at every stage. These estimates leave the zero quotient open.
+
+The independent source replay and axiom audit passed for 35,543 proof declarations across 2,761 modules. The supplementary pairwise gcd bound for the four-cube family is a paper argument.
