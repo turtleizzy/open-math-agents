@@ -961,3 +961,13 @@ progression in that range. Separately, the
 factorization for positive multiples of three. Its final scalar
 equation is open. Independent replay and axiom audit passed for
 39,012 proof declarations in 3,171 research modules.
+
+## 2026-12-28, simultaneous relative and congruence approximation
+
+[Explicit equivalence](Dec28Marked.md) at every integer $n$.
+Admissibility modulo nine holds exactly when a fixed sign $s$ permits
+$Y^3-sn=d(X^2-XZ+Z^2)$ with arbitrarily large $d$, $Y>Ld$,
+$0<L|X+Z-d|<d$ and $M\mid X+Z-d$ simultaneously, for every prescribed
+$L,M>0$. In particular $L,M$ can both diverge with a strictly nonzero
+integer error. Independent replay and axiom audit passed for 39,101
+proof declarations in 3,192 research modules.
