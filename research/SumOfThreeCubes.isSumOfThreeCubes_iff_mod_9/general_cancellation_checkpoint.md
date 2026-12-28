@@ -1064,3 +1064,20 @@ admissible levels is still open.
 The independent Lean replay and axiom audit now cover 42,032 proof
 declarations in 3,410 research modules. No general cancellation or
 counterexample has been established.
+
+## 2026-12-29, a fixed list of congruence depths
+
+[Finite recovery](Dec29Finite.md) gives a Lean equivalence for each signed
+level. Choose any integer $a\ge2$. The number of depths depends only on
+$a$. Use a common base $B\ge\max(10,|n|)$, with no upper bound, and
+coherent triples up to depth $L$. Each checked depth $j$ needs a cube
+sum correct modulo $B^{j+\lfloor j/a\rfloor}$. There are two extra
+size conditions. At a noncube target one of three explicitly specified
+triples in the row solves the integer equation. The proof uses the
+changes between successive triples to find a line or a plane. On
+the line one can recover a multiple root. On the plane three linear
+congruences recover the coordinate squares. Producing such rows for
+all admissible targets remains open.
+
+The independent replay and axiom audit now cover 42,201 proof
+declarations across 3,422 modules.
