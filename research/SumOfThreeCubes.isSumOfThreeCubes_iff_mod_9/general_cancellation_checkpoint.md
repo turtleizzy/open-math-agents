@@ -875,3 +875,32 @@ congruence after scaling. This excludes a strategy for selecting roots
 and leaves arbitrary triples and both cancellation problems open.
 The separate source replay passed 36,966 proof declarations in 2,910
 research modules, including the 21 new ones.
+
+## 2026-12-28, three norm divisors and a fixed monic plane
+
+[Three quadratic divisibilities](Dec28Tri.md) gives a Lean equivalence
+for the full conjecture. After extracting a cube factor and ordering
+a primitive triple, the three tests together with one power of two
+force equality. The power depends only on the ratio of the two
+largest absolute coordinates and can be 512 if that ratio is at
+most two. Producing all three divisibilities at once remains open.
+
+[Primitive congruences on a monic plane](Dec27CRMixed.md) removes the
+extra local restrictions of the earlier diagonal family. For every
+admissible nonzero level it gives a progression of irreducible monic
+binary cubics, each fixed before the modulus. Each has arbitrarily
+large coprime inputs giving the requested residue for every modulus.
+The [next diagonal plane](Dec27CRHesse.md) is a paper calculation
+of the saturated lattice and its prime conditions.
+
+[Mixed chords](Dec27CRChord.md) gives primitive triples on levels
+in every admissible progression together with two rational points
+on a line with large coprime denominators. The
+[Eisenstein switch](Dec27GEHesseSwitch.md) is a separate sufficient
+criterion for the exact level. The [Kummer transfer](Dec27GEKummerTransfer.lean)
+restricts one attempt to change a nonsquare discriminant by multiplying
+by a square in a cubic algebra. None supplies a solution for every
+admissible level.
+
+Independent replay and axiom audit passed for 37,227 proof declarations
+in 2,942 research modules.
