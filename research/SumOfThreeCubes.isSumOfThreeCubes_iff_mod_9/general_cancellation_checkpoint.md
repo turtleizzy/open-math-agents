@@ -938,3 +938,14 @@ condition is $X+Z=d$. The [split pencil](Dec27CRPencil.md) and
 [flexible denominator law](Dec27IDTotalAnyLaw.lean) supply separate
 tools. The independent rebuild and axiom audit covered 37,605
 declarations in 3,001 modules with this batch.
+
+## 2026-12-28, arbitrarily small relative sum error
+
+[Relative approximation](Dec28Relative.md) gives, at every nonzero $n$
+and for every $L>0$, arbitrarily large $d$ with
+$Y^3-n=d(X^2-XZ+Z^2)$, $Y>Ld$, $L|X+Z-d|<d$.
+The proof combines a [split quadratic progression](Dec27CRTarget.md)
+with two dilations chosen in fixed prime residues and a resultant.
+The conclusion includes the inadmissible levels, so it cannot give
+equality on its own. Independent replay and axiom audit passed for
+37,779 proof declarations in 3,025 research modules.
