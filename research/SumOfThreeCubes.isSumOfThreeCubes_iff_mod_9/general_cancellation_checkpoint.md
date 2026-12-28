@@ -1100,3 +1100,26 @@ one exact criterion can be very large.
 
 Independent replay and the transitive axiom audit passed for 42,525
 proof declarations across 3,454 modules.
+
+## 2026-12-29, integral operations and the precision of ternary rows
+
+[Secants and tangents](Dec28EBSecant.md) preserve integral lifts with
+an explicit scalar. [Dividing powers of three](Dec28EBRamified.md)
+bounds that scalar under iteration when $3\parallel n$. Compare the
+[linear tangent law](Dec27CRNormLinear.md) for the three pure cubic
+norms. This does not control the fourth coordinate of the point.
+
+[Balanced ternary](Dec28XSTernary.md) gives eventual exactness on
+one row with arbitrarily high eventual surplus. [Block construction](Dec28XSBlocks.md)
+gives a separate row for every fixed surplus at every admissible level.
+The distinction between these quantifiers remains. [Sparse failures](Dec28XSClusters.md)
+treats another variant on paper.
+
+[Outer radius](Dec28GROuter.md), [root multiplicities](Dec28GRMultiplicity.md)
+and the [degree bound](Dec28GRSixty.md) concern a different approach.
+They rule out a polynomial identity of degree below 66 giving values
+integral at three at even one level of valuation one. The valuation
+arguments are on paper, with several algebraic steps checked in Lean.
+
+Independent replay and the transitive axiom audit passed for 43,387
+proof declarations across 3,525 modules.
