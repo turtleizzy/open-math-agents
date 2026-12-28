@@ -904,3 +904,25 @@ admissible level.
 
 Independent replay and axiom audit passed for 37,227 proof declarations
 in 2,942 research modules.
+
+## 2026-12-28, both coordinates and one remaining quadratic divisor
+
+[Simultaneous pairs](Dec28Orient.md) prescribes both coordinates
+modulo powers of any eligible divisor and keeps the valuations at
+that divisor fixed before precision is chosen. For the same norm
+one can split the divisor between the sum and both coordinates.
+Applied to the three quadratic tests, this yields candidates at every
+admissible nonzero level. After choosing the test with smaller common
+factor, one more divisibility suffices, even allowing a bounded
+multiplier. Its full modulus depends on the output and the existence
+of a candidate passing it remains open.
+
+[Weighted chords](Dec27GEHessePell.md) give unbounded represented
+levels congruent to three modulo nine, including a recurrence checked
+in Lean. [Necessary conditions](Dec27GEHesseInverse.md) restrict
+the rational inputs of the earlier switch. The
+[grid calculation](Dec27IDGridCut.md) bounds the coefficients in
+one special family of two-column directions at fixed twist.
+
+Independent replay and axiom audit passed for 37,391 proof declarations
+in 2,967 research modules.
