@@ -1123,3 +1123,18 @@ arguments are on paper, with several algebraic steps checked in Lean.
 
 Independent replay and the transitive axiom audit passed for 43,387
 proof declarations across 3,525 modules.
+
+## 2026-12-29, simultaneous lifts at prime denominators
+
+For cube-free $n$ divisible by three exactly once, the
+[paired norm construction](Dec29Ryley.md) gives two systems of
+cubic norms with the same first factor at an arbitrarily large
+prime denominator. It builds on the [primitive pure lifts](Dec27CRNormPrimitive.md)
+and [prime argument](Dec27CRNormPrime.md). The existence proof is on
+paper and uses a theorem of Heath-Brown and Moroz. Lean verifies
+the starting family, the quadratic relation between the two rows,
+the seed residues and the split calculation at two. The denominator
+one problem remains open.
+
+Independent replay and the transitive axiom audit passed for 43,436
+proof declarations across 3,529 modules.
