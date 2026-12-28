@@ -778,3 +778,7 @@ using a common norm. The single exact sum remains open.
 
 The independent source build and axiom audit passed for 35,001 proof
 declarations in 2,712 modules.
+
+## 2026-12-28, a bounded integral lift in four Eisenstein variables
+
+[The matrix construction](Dec28Spin.md) gives an [exact Lean equivalence](Dec28SpinSystem.lean) to two integer quadratics and one Eisenstein cubic with a divisibility condition. For every solution on a signed noncube level, the auxiliary scale can be taken nonzero of absolute value at most $4|n|$. This follows from [a small cyclic index](Dec28SpinSmall.lean). The [middle coefficient](Dec28SpinTotal.lean) gives an integer total automatically by a monic equation. Simultaneous exact existence for every admissible noncube remains open.
