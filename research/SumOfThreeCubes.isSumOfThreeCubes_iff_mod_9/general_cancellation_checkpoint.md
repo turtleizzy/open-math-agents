@@ -1021,3 +1021,9 @@ An independent replay and axiom audit covered 40,462 proof declarations in 3,263
 [The local order theorem](Dec28SALocal.md) chooses arbitrarily large split primes $p$ for every nonzero level. Given any positive $e,m$, there are arbitrarily large $Y$ with $Y^3-n=dQ(X,Z)$, $v_p(Q)=e$ and $v_p(d-X-Z)=m$. One fixed progression also realizes every residue of the error at every precision. This works even at forbidden levels. The missing step for admissible levels is still exact equality over the integers.
 
 An independent replay and axiom audit covered 40,580 proof declarations in 3,279 modules.
+
+## 2026-12-28, marked rows in every real direction
+
+[An integral quotient](Dec28Fraction.md) allows the direction $(X/Y,Z/Y)$ to tend to any real pair with $\xi^3+\zeta^3=1$, for every nonzero admissible level at a suitable sign. One can prescribe any fixed modulus of the error $E=X+Z-d$, its sign and a rate $|E|\asymp Y^{1-\lambda}$ for $0<\lambda<1/72$ in every sufficiently large dyadic interval. Lean verifies the integral progression, including division in both coordinates, and the short interval sieve. The estimates and count are on paper. The gap to integer equality remains.
+
+An independent replay and axiom audit covered 40,634 proof declarations in 3,294 modules.
