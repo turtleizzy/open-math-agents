@@ -796,3 +796,11 @@ For every nonzero admissible signed $n$, the [polynomial construction](Dec28Cube
 The [fixed prime construction](Dec27CRGreedy.md) gives short solutions in translated boxes modulo $p^{19j}$ at radius $p^{9j}$ for $p\equiv2\bmod3$ away from the level and coefficients. With moving moduli, the [four-cube identity](Dec27CRTaxicab.md) gets down to scale $m$ modulo $m^3$, with all three coordinates of absolute value below $11m/12$ and compatible reductions along a nested sequence. Its quotient is exactly one at every stage. These estimates leave the zero quotient open.
 
 The independent source replay and axiom audit passed for 35,543 proof declarations across 2,761 modules. The supplementary pairwise gcd bound for the four-cube family is a paper argument.
+
+## 2026-12-28, two fixed coordinates and a restriction at three
+
+The [two-coordinate construction](Dec27IDGridThird.md) gives every nonzero signed $n$ as $x^3+y^3+L^3R$ with $L$ arbitrarily large and coprime to $42n$, $nx,ny<0$, and $\max(|x|,|y|)^{207}\le C_n L^{238}$. A further lift gives arbitrarily large moduli $M$ with a translated third coordinate at exponent $119/326$. With two translated coordinates, [the related construction](Dec27IDGrid.md) retains the everywhere local binary condition at admissible levels and gives exponent $357/823$.
+
+The [rational obstruction](Dec28PairJet.md) applies to every starting triple at $n\equiv\pm3\bmod9$. Affine changes in the first two coordinates with the indicated three equal coefficients and a common dilation in the third can be integral only when they leave the triple unchanged. The [Lean proof](Dec28PairJet.lean) uses descent on the common denominator and on two numerators. Other changes of variables remain possible.
+
+The independent source replay and axiom audit passed for 35,665 proof declarations across 2,773 modules.
