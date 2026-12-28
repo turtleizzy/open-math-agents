@@ -804,3 +804,11 @@ The [two-coordinate construction](Dec27IDGridThird.md) gives every nonzero signe
 The [rational obstruction](Dec28PairJet.md) applies to every starting triple at $n\equiv\pm3\bmod9$. Affine changes in the first two coordinates with the indicated three equal coefficients and a common dilation in the third can be integral only when they leave the triple unchanged. The [Lean proof](Dec28PairJet.lean) uses descent on the common denominator and on two numerators. Other changes of variables remain possible.
 
 The independent source replay and axiom audit passed for 35,665 proof declarations across 2,773 modules.
+
+## 2026-12-28, local roots and two obstructions to an integer cube
+
+The [binary construction](Dec28Binary.md) gives every admissible nonzero signed integer as $n=t^3+b^3(U+\ell r^3)^3+(br)^3R_\ell$. The [exact local equivalence](Dec28BinaryProgression.lean) permits an arbitrary positive modulus $M$ and makes $R_\ell$ a unit cube over every $\mathbb Z_p$ with $p\mid 3Mbqr$, throughout arithmetic progressions in both $t$ and $\ell$.
+
+For a prime $|q|\equiv2\bmod3$ away from $r$, [no integer shift](Dec27CRBinaryInert.lean) yields an integer cube. Even when all primes dividing $q$ are $1\bmod3$, the [height and cube gap argument](Dec28BinaryStop.lean) excludes every fitted shift when $r\equiv-1\bmod bq$, $|b|\ge4$ and $q>\max(64|b|,|n|)$. This rules out inferring an integer root from these local tests. It leaves general representations open.
+
+The independent source replay and axiom audit passed for 35,838 proof declarations across 2,793 research modules.
