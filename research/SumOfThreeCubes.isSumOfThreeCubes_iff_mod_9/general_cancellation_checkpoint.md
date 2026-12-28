@@ -826,3 +826,25 @@ certificate. Neither family supplies arbitrary prescribed levels.
 
 The independent replay and axiom check passed for 35,962 proof
 declarations in 2,810 modules, including the 17 modules in this batch.
+
+## 2026-12-28, separating local lifts from secant criteria
+
+[The fixed slope construction](Dec27GEOrbit.md) gives arbitrarily
+large pair sums for each admissible level of absolute value above
+one. A single row works at all prescribed primes and at every prime
+dividing the additional shift. A global solution on these rows has
+to distribute that shift over the two missing entries.
+
+[The secant criterion](Dec27IDSecant.md) proves that two rational
+points with the indicated denominators and prime difference of
+scaled abscissas give an integral point at the same level. It also
+realizes prescribed coprime denominators as the level varies.
+The fourth-power-free sieve at the end is on paper. Separately,
+[an affine construction](Dec27IDGeneralTransfer.md) and
+[its repeated slope obstruction](Dec27IDMoment.md) delimit the
+fourth-power condition for a different family.
+
+None of these results proves existence of the required global data
+for an arbitrary fixed level. Independent Lean replay and the axiom
+audit now pass for 36,771 proofs across 2,874 modules, including two
+preliminary files for the new sixth-power construction.
