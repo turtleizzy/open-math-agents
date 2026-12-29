@@ -1552,3 +1552,15 @@ are on paper, with a reproducible symbolic elimination. Lean checks
 the circle identities, divisibility obstruction and arithmetic
 reductions to quadratics. Independent replay and axiom audit passed
 for 47,376 proof declarations in 3,928 modules.
+
+## 2026-12-29, elliptic quotients and cubic norms in a moving pole field
+
+[The endpoint argument](Dec29ICNTorus.md) forces an elliptic quotient
+of the quadratic pole field for a two-pole formula at indeterminate
+level. The [genus-one calculation](Dec29ICNTorusGenusOne.md) studies
+the resulting isogenies and determines exactly when the endpoint
+norm conditions hold. These tests have surviving cases. They do not
+construct an integral point. Lean checks the determinant and norm
+identities and specified obstruction arguments, with the geometry
+and field arguments on paper. Independent replay and axiom audit
+passed for 47,426 proof declarations in 3,934 modules.
