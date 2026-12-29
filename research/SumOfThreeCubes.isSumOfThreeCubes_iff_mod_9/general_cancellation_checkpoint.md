@@ -1513,3 +1513,16 @@ Local availability and assembly are proved on paper. The accompanying
 [metric argument](Dec29FXMeshMetric.md) is also on paper and leaves
 exceptional classes open. Independent replay and axiom audit passed
 for 47,164 proof declarations in 3,898 research modules.
+
+## 2026-12-29, dyadic denominators of normalized polynomial sections
+
+[Dyadic denominators](Dec29ICNDyadic.md) treats polynomial triples
+over the dyadic field with constant terms \(1,-1,0\) and cube sum
+\(T\). The paper proof excludes an integral opposite pair sum and
+forces a coefficient of valuation at most \(-6\) in each of the
+first two coordinates. Lean checks the characteristic two descent,
+coefficient identities and final root multiplicity obstruction. The
+passages involving Gauss valuations remain on paper. This does not
+exclude integer solutions at individual levels. Independent replay
+and axiom audit passed for 47,276 proof declarations in 3,906
+research modules.
