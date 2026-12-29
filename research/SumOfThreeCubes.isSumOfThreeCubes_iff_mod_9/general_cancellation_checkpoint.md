@@ -1236,3 +1236,9 @@ Independent replay and axiom audit passed for 43,912 proofs in 3,585 research mo
 The [explicit polynomials](Dec29WildThree.md) refute the unrestricted extension of the preceding power series theorem from order two to three. Their center values are \((\pi^3,\pi^3,-2\pi^3)\) for \(\pi=\sqrt3\), and \(\pi^{11}\) divides the sum of their cubes. The first polynomial is nonzero modulo \(\pi\). Lean verifies the [counterexample](Dec29WildThreeExample.lean) and the [variation of the quotient](Dec29WildThreeVariation.lean). This only refutes an auxiliary divisibility rule and leaves the conjecture open.
 
 The independent replay and axiom audit passed for 43,951 proofs in 3,590 modules.
+
+## 2026-12-29, local restrictions on regular maps
+
+For nonzero rational levels \(a,b\), a dominant regular map \(U_a\to U_b\) over \(\mathbb Q\) of reduced coordinate degree \(d\) requires \(b/a^d\in 3^{\mathbb Z}\mathbb Q^{\times3}\). Such a map preserves integrality at three when both valuations belong to \(\{0,1\}\). See the [geometric proof](Dec29AGITransfer.md). The [change of coordinates and local arithmetic](Dec29AGITransfer.lean) and [cube class from the local conditions](Dec29AGICube.lean) are verified in Lean. The existence of maps giving integer triples for all admissible levels is open.
+
+Independent replay and axiom audit passed for 43,986 proofs across 3,592 research modules.
