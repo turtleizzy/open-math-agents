@@ -1260,3 +1260,9 @@ Independent replay and axiom audit passed for 44,162 proofs in 3,601 modules.
 For a dominant regular map \(U_a\to U_b\) over the rationals of reduced degree \(D\), suppose \(b\) is outside the classes of \(1,3,9\) modulo rational cubes. Then \(3\nmid D\) and \(b/a^D\) is a rational cube. The [conic proof](Dec29MapThreePencil.md) uses a single prime from the earlier reduction result. Lean proves the [pencil restriction](Dec29MapThreePencil.lean) and [arithmetic conclusion](Dec29MapThreeGlobal.lean). Producing the pencil data and the local valuation hypothesis from the regular map remains a paper step. This restricts possible source levels without furnishing a map or an integer triple.
 
 Independent replay and axiom audit passed for 44,207 proofs across 3,608 research modules.
+
+## 2026-12-29, the local test at three
+
+For a dominant regular map \(U_a\to U_b\) with degree \(D\) and elliptic boundary multiplier \(m\), if \(v_3(b)\equiv2\bmod3\) or \(3\nmid Dm\), then \(v_3(a)\equiv v_3(b)\bmod3\) and \(3\nmid Dm\). In particular there is no dominant regular family \(U_{T^2}\to U_T\) over \(\mathbb Q(T)\). The [argument](Dec29MapThreeTame.md) derives a polynomial identity and a Jacobian equation in characteristic three. The [Lean implication](Dec29MapThreeCondition.lean) starts with those two identities, nonvanishing and two small-coefficient tests. The geometric and valuation steps remain on paper. A fixed target at valuation one still permits the opposite cube class when \(3\mid m\).
+
+Independent replay and axiom audit passed for 44,293 proofs in 3,619 modules.
