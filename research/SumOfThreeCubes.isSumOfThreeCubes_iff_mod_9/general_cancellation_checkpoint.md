@@ -1394,3 +1394,20 @@ The [radix criteria](Dec29Radix.md) allow an arbitrary finite bound on the steps
 The [primitive Davenport paths](Dec29ICNHall.md) approach prescribed levels in the two classes \(\pm3\bmod9\) with both signs and error of order \(H^{6/25}\) at height \(H\). The [degree bound](Dec29ICNHallBarrier.md) treats rational parameters in the moving chart. Its main polynomial degree estimates are verified in Lean. The normalization, counting argument at additional primes and finite computation are separate.
 
 Independent replay and the transitive axiom audit passed for 46,098 proof declarations across 3,788 research modules.
+
+## 2026-12-29, a prime pair sum and local Fourier calculations
+
+[Pfaffian kernels](Dec29AGIPfaff.md) gives a family of rational points
+with prime numerator of a pair sum and a kernel vector controlled by
+a binary cubic. The resulting determinant is a fixed multiple of the
+common denominator on each curve. The prime-values and geometric
+arguments are on paper. The matrix and lift identities are checked in Lean.
+
+[Wild](Dec29FXWild.md), [Split](Dec29FXSplit.md) and [Axis](Dec29FXAxis.md)
+cover the remaining prime-power cases of the complete determinant
+transform and the Fourier coefficients of a quadratic statistic on
+the primitive fixed level for conductor exponent at least two. The
+algebraic identities are checked in Lean. The local lifting and
+summation arguments are on paper. These results leave integral
+existence open. The independent replay and axiom audit passed for
+46,179 proof declarations across 3,792 research modules.
