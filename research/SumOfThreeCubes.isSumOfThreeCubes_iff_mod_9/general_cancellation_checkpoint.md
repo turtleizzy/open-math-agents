@@ -1476,3 +1476,15 @@ are on paper, with the determinant, primitivity, Hessian and cancellation
 identities [checked in Lean](Dec29AGIShared.lean). Primes outside the
 common denominator can still appear. Independent replay and axiom audit
 passed for 46,885 proof declarations across 3,861 research modules.
+
+## 2026-12-29, square multipliers of irreducible binary cubics
+
+[Binary square multipliers](Dec29ICNSquare.md) gives a paper argument
+reducing polynomial identities with an irreducible cubic leading form
+to univariate identities. Lean verifies the univariate order argument
+and the indicated coefficient and Jacobian calculations. The linked
+earlier notes on linear and reducible square multipliers are included,
+along with their previously replayed Lean dependencies. The finite
+squarefree multiplier script passed 8,356 small prime unit checks and
+its tests at three. Independent replay and axiom audit passed for
+46,917 proof declarations in 3,865 research modules.
