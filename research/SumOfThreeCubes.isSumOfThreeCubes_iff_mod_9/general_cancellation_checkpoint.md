@@ -1312,3 +1312,9 @@ Independent replay and the transitive axiom audit passed for 44,751 proofs in 3,
 For any nonzero rational \(b\) outside the cube classes of \(1,3,9\), there is a dominant regular map \(U_a\to U_b\) over the rationals exactly when \(b/a\) is a rational cube. The [generic plane argument](Dec29BallNorm.md) also shows that the degree is one modulo three and the elliptic multiplier is prime to three. At unit levels congruent to one modulo three the map reduces to a coordinate permutation on the full special fiber. Lean checks the norm and dimension calculations including multiplicities, coefficient bounds, the product contradiction and permutation tests. Passage from the map to those hypotheses is on paper. Isolated integer solutions and formulas with poles remain possible.
 
 Independent replay and the transitive axiom audit passed for 44,817 proofs in 3,667 research modules.
+
+## 2026-12-29, algebraic functions on the Hesse sequence
+
+At a fixed noncube level the [regular approximation and Runge argument](Dec29ICNRunge.md) shows that at all sufficiently large integral points in the specified range, an irreducible polynomial which splits into smaller factors over the completion at the irrational weight cannot specialize to a polynomial with a rational root. Integral values along infinitely many lifts also require integrality over the coordinate ring. The residue lifts and division steps have Lean checks. The series estimates and specialization arguments are on paper. The restriction concerns a fixed algebraic recipe.
+
+Independent replay and the transitive axiom audit passed for 44,909 proofs in 3,674 research modules.
