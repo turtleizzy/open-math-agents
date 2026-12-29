@@ -1425,3 +1425,17 @@ by recovery from common squared coordinates at all primes.
 [recovery theorem](Dec29StrideRecover.lean) are included in the
 independent replay and axiom audit of 46,543 proof declarations in
 3,822 research modules.
+
+## 2026-12-29, constructing compatible sequences for each fixed rate
+
+[Splice](Dec29Splice.md) uses a rational tangent line with coprime
+endpoint denominators. For every admissible signed target and each
+fixed positive integer \(c\), it gives one sequence coherent modulo
+\(Q_j\), with cubic error divisible by \(Q_j^2\) at all depths and
+size at most \(Q_j2^{\lfloor j/c\rfloor}\) eventually. No hypothesis
+on prime values is used. [Lean](Dec29SpliceThreshold.lean) proves
+both the fixed-rate equivalence with admissibility and the common
+sequence equivalence with integral solubility. The order of the
+quantifiers over sequences and rates remains the gap. The independent
+replay and axiom audit passed for 46,598 proof declarations in 3,830
+research modules.
