@@ -1625,3 +1625,7 @@ conversion to elliptic curve coordinates, explicit section identities
 and the quartic calculations. This places no restriction on individual
 signed levels. Independent replay and axiom audit passed for 48,102
 proof declarations in 3,984 modules.
+
+## 2026-12-29, simultaneous restrictions at two and three and linear denominators
+
+[The marked-section theorem](Dec29ICNFlex.md) gives joint conditions on the same permutation of the three coordinates. Lean checks that no rational functions of \(t\) whose cubes sum to \(t\) can specialize to \((1,4,-2)\) at 57 or \((-4,-1,5)\) at 60. [The linear-denominator calculation](Dec29AGILinear.md) rules out a degree-one pair sum for reduced \(F(P,Q,R)=Kt(t-1)^3\) over the rationals. Lean checks the key identities and coefficient eliminations for this latter argument. Independent replay and axiom audit passed for 48,209 proof declarations in 3,994 modules.
