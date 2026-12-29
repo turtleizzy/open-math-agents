@@ -1183,3 +1183,17 @@ is still open.
 
 Independent replay and the transitive axiom audit passed for 43,653
 proof declarations across 3,551 modules.
+
+## 2026-12-29, a fixed first factor has sparse output
+
+[The two projections](Dec29OrbitLines.md) restrict the third factor
+to finitely many lines for each fixed first Eisenstein factor.
+A divisor identity isolates the free parameter case on an equality
+of binary cubics. Lean verifies the reduction, the projection bound
+and the equations on each line. The paper argument then covers
+the levels at a fixed first factor by finitely many cubic or sextic
+polynomial sequences and finitely many exceptions. Any proof using
+this construction alone must let the first factor vary without bound.
+
+Independent replay and the transitive axiom audit passed for 43,716
+proof declarations across 3,559 modules.
