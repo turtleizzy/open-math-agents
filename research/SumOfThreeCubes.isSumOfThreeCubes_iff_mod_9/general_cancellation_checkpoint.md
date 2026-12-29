@@ -1230,3 +1230,9 @@ The independent replay and axiom audit checked 43,839 proofs in 3,576 modules. T
 Set \(\pi=\sqrt3\). For three series over \(\mathbb Z[\pi]\) whose constant terms are all \(\pi^2u\bmod\pi^3\) with \(\pi\nmid u\), divisibility of their cube sum by \(\pi^8\) forces every coefficient of every series to be divisible by \(\pi\). The entire statement is [checked in Lean](Dec29WildOneCubes.lean), including a [concrete power series model](Dec29WildOneModel.lean). The [application](Dec29WildOne.md) excludes minimum valuation \(-1\) for the polynomial families at positive half-integer weights. Larger negative valuations remain possible.
 
 Independent replay and axiom audit passed for 43,912 proofs in 3,585 research modules. No obstruction for isolated integer triples is implied.
+
+## 2026-12-29, a polynomial counterexample at the next order
+
+The [explicit polynomials](Dec29WildThree.md) refute the unrestricted extension of the preceding power series theorem from order two to three. Their center values are \((\pi^3,\pi^3,-2\pi^3)\) for \(\pi=\sqrt3\), and \(\pi^{11}\) divides the sum of their cubes. The first polynomial is nonzero modulo \(\pi\). Lean verifies the [counterexample](Dec29WildThreeExample.lean) and the [variation of the quotient](Dec29WildThreeVariation.lean). This only refutes an auxiliary divisibility rule and leaves the conjecture open.
+
+The independent replay and axiom audit passed for 43,951 proofs in 3,590 modules.
