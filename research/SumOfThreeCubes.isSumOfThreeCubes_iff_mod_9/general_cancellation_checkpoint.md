@@ -1351,6 +1351,14 @@ Independent replay and the transitive axiom audit passed for 45,194 proofs in 3,
 
 ## 2026-12-29, a single orbit over three and a conic at fixed level
 
-For the [integral matrix orbit](Dec29ICNTensor.md) starting at \((1,1,1)\), Lean proves \(3^{k+2}\mid n_j-n_i\) exactly when \(3^k\mid j-i\), where \(n_j\) is the sum of the three cubes after \(j\) steps. This gives exactly one match for each residue of the form \(3+9m\) at indices below \(3^k\). It leaves stabilization of the index open. In the [grid construction](Dec29FXGridConic.md) a conic at 847 passes local integrality tests at every prime but has no integral output at any rational parameter. The level itself has an integral triple. Lean verifies the scalar and polynomial steps. The interpretation of the orbit and the geometry of the conic are on paper.
+For the [integral matrix orbit](Dec29ICNTensor.md) starting at \((1,1,1)\), Lean proves \(3^{k+2}\mid n_j-n_i\) exactly when \(3^k\mid j-i\), where \(n_j\) is the sum of the three cubes after \(j\) steps. This gives exactly one match for each residue of the form \(3+9m\) at indices below \(3^k\). The index can depend on precision, so this does not give a representation for every such integer. In the [grid construction](Dec29FXGridConic.md) a conic at 847 passes local integrality tests at every prime but has no integral output at any rational parameter. The level itself has an integral triple. Lean verifies the scalar and polynomial steps. The interpretation of the orbit and the geometry of the conic are on paper.
 
 Independent replay and the transitive axiom audit passed for 45,341 proof declarations in 3,716 research modules.
+
+## 2026-12-29, short solutions in all translated boxes at powers of three
+
+The [Lean criterion](Dec29Stationary.md) proves the two exclusions modulo nine are exactly the obstructions to solving the congruence in every translated box of radius \(310001\cdot3^{4j}\) modulo \(3^{7j+1}\) for every \(j>0\). For the residue classes \(0,\pm1,\pm2\bmod9\), radius \(310001\cdot3^k\) suffices modulo \(3^{2k}\). Neither bound forces equality. In the construction for \(n\equiv\pm3\bmod9\) the residual is nonzero by a checked last digit.
+
+The [conic family](Dec29FXGridHit.md) gives primitive integral points at a sequence of levels in the cube class of 5. No rational parameter on the rescaled conic gives an integral point at 135. The separate [degree six obstruction](Dec29AGISix.md) uses a genus estimate and Faltings' theorem for once-punctured elliptic sources. The geometry is on paper, with algebra checked in Lean and an independent exact elimination in SymPy.
+
+Independent replay and the transitive axiom audit passed for 45,450 proof declarations across 3,728 research modules.
