@@ -1318,3 +1318,9 @@ Independent replay and the transitive axiom audit passed for 44,817 proofs in 3,
 At a fixed noncube level the [regular approximation and Runge argument](Dec29ICNRunge.md) shows that at all sufficiently large integral points in the specified range, an irreducible polynomial which splits into smaller factors over the completion at the irrational weight cannot specialize to a polynomial with a rational root. Integral values along infinitely many lifts also require integrality over the coordinate ring. The residue lifts and division steps have Lean checks. The series estimates and specialization arguments are on paper. The restriction concerns a fixed algebraic recipe.
 
 Independent replay and the transitive axiom audit passed for 44,909 proofs in 3,674 research modules.
+
+## 2026-12-29, index forms and the denominator of a pair
+
+The [Selmer construction](Dec29FXSelmer.md) gives arbitrarily large subgroups of classes locally trivial at a prescribed finite set, on a positive proportion of the chosen prime levels. The covariants of each form recover a rational pair from a point of the covering. For a primitive point the positive denominator of its first pair coordinate is exactly the square of the covering coordinate divided by its gcd with the radical of \(3u\). Integrality thus requires the covering coordinate to be a unit. Existence of a global unit representation remains open. Lean checks the covariant and denominator algebra. The local field and Selmer arguments are on paper.
+
+Independent replay and the transitive axiom audit passed for 44,929 proofs in 3,676 research modules.
