@@ -1526,3 +1526,16 @@ passages involving Gauss valuations remain on paper. This does not
 exclude integer solutions at individual levels. Independent replay
 and axiom audit passed for 47,276 proof declarations in 3,906
 research modules.
+
+## 2026-12-29, counting small triples across dyadic depths
+
+[The prime tests](Dec29DyadicCount.md) count the mixed moduli
+\(2^j b\) where \(b=p^h\) and the triple has size at most
+\(2^j b K\). A mismatch with the rational dyadic limit forces
+\(O(bK^2)\) such indices per interval of length \(b^2\), with a
+constant depending on the initial mismatch. For every admissible
+signed target any finite set of tests can be passed at once.
+Passing all of them with the same compatible row is equivalent to
+an integer solution. The Lean bridge checks this remaining implication
+against the exact Formal Conjectures type. Independent replay and
+axiom audit passed for 47,359 proof declarations in 3,926 modules.
