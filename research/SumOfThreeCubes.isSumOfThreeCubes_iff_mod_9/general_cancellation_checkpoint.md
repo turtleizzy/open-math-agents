@@ -1649,3 +1649,7 @@ proof declarations in 3,984 modules.
 ## 2026-12-29, heights and the range of the split cubic transfer
 
 [The uniform estimates](Dec29ICNThue.md) restrict the levels produced by [the split cubic](Dec26GCRotate.md) for integer parameters even with unrestricted input heights. The paper proves an upper bound of order \(M^{2/3}\log(2M)\) for distinct nonzero levels up to \(M\) in absolute value. Lean checks the independent linear forms in every degree, integrality under divided differentiation and examples attaining the height exponents. The asymptotic estimates use paper arguments including Roth's theorem. Independent replay and axiom audit passed for 48,974 proof declarations in 4,063 modules.
+
+## 2026-12-30, compatible representatives at the logarithmic threshold
+
+[Moving](Dec29FXMoving.md), [Cluster](Dec29FXCluster.md), [Log](Dec29FXLog.md) and [Critical](Dec29FXCritical.md) study representatives at every modulus, with level accuracy modulo the square. Their paper arguments give the upper bound \(O_n(q^{7/5}(2+\log q)^{2/5})\) for one compatible family at each admissible level and describe the logarithmic loss for typical parameters. [Algebraic local points](Dec29ICNAlgebraic.md) give an explicit alternative with exponent \((17-\sqrt{33})/8+\epsilon\). Lean checks finite chart, determinant, counting and exponent calculations. The metric, analytic and prime-value arguments remain on paper. Independent replay and axiom audit passed for 48,974 proof declarations in 4,063 modules.
