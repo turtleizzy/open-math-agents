@@ -1637,3 +1637,7 @@ proof declarations in 3,984 modules.
 ## 2026-12-29, cubic numerators over a quadratic denominator
 
 [The classification](Dec29AGIQuadratic.md) gives a two-parameter family for all reduced sections of the specified degrees. Its inverse satisfies a monic cubic excluding integral specializations whenever \(3\parallel n\). Lean checks the algebraic identities, rational-root step and contradiction at three. Endpoint alignment and the passage from degrees to the coefficient equations are on paper. This restricts the section method only. Independent replay and axiom audit passed for 48,409 proof declarations in 4,020 modules.
+
+## 2026-12-29, several directions at a fixed center
+
+[The simultaneous determinant bound](Dec29ICNCenter.md) forces a fixed rational center at any noncube level to be integral below exponent \(1+(\sqrt{73}-7)/4\). [The rational function argument](Dec29ICNGraph.md) reaches \(7/5\) when a projected lattice has minimum \(p^{h/2+o(h)}\), including the irrational algebraic case. Both proofs use a choice of powers and limiting arguments on paper. Lean checks the finite determinants, affine relation, denominator and box estimates, exponent arithmetic and polynomial transfer. Independent replay and axiom audit passed for 48,459 proof declarations in 4,027 modules.
