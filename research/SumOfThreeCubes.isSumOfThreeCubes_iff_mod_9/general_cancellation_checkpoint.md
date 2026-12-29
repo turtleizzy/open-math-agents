@@ -1254,3 +1254,9 @@ Independent replay and axiom audit passed for 44,146 proofs in 3,600 modules.
 The [two-pole calculation](Dec29AGIEndpoint.md) extends the earlier [nonsplit argument](noncompact_midpoint_inert_flex.md) to split primes. If \(p\ne3\) and \(3\nmid v_p(n)\), distinct endpoint reductions require a split prime and common pole order at least 15. The [numerical and group implications](Dec29AGIEndpoint.lean) are verified in Lean. The valuation and intersection arguments, including the genus bound for the curve ordering the poles in a dominant family with a rational base point, are on paper. This does not exclude isolated triples.
 
 Independent replay and axiom audit passed for 44,162 proofs in 3,601 modules.
+
+## 2026-12-29, the cube class from a pencil of conics
+
+For a dominant regular map \(U_a\to U_b\) over the rationals of reduced degree \(D\), suppose \(b\) is outside the classes of \(1,3,9\) modulo rational cubes. Then \(3\nmid D\) and \(b/a^D\) is a rational cube. The [conic proof](Dec29MapThreePencil.md) uses a single prime from the earlier reduction result. Lean proves the [pencil restriction](Dec29MapThreePencil.lean) and [arithmetic conclusion](Dec29MapThreeGlobal.lean). Producing the pencil data and the local valuation hypothesis from the regular map remains a paper step. This restricts possible source levels without furnishing a map or an integer triple.
+
+Independent replay and axiom audit passed for 44,207 proofs across 3,608 research modules.
