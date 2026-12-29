@@ -1633,3 +1633,7 @@ proof declarations in 3,984 modules.
 ## 2026-12-29, growth of a compatible family with a rational center
 
 [The growth threshold](Dec29RootBarrier.md) applies to any choice of exceptional local points at a noncube level. If the row agrees with a fixed rational center on the moduli \(1+Er\), then a bound \(O(q^{1+\eta})\) for any \(\eta<(\sqrt3-1)/2\) forces that center to be integral. The Lean proof uses small linear forms at three possible scales, then detects a nonzero projection at a small multiple. [The target](Dec29RootBarrierTarget.lean) identifies the open implication from exponent \(3/2\) to any such smaller rational exponent with the exact signed statement in Formal Conjectures. Independent replay and axiom audit passed for 48,368 proof declarations in 4,018 modules.
+
+## 2026-12-29, cubic numerators over a quadratic denominator
+
+[The classification](Dec29AGIQuadratic.md) gives a two-parameter family for all reduced sections of the specified degrees. Its inverse satisfies a monic cubic excluding integral specializations whenever \(3\parallel n\). Lean checks the algebraic identities, rational-root step and contradiction at three. Endpoint alignment and the passage from degrees to the coefficient equations are on paper. This restricts the section method only. Independent replay and axiom audit passed for 48,409 proof declarations in 4,020 modules.
