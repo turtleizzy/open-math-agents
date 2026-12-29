@@ -1576,3 +1576,18 @@ one at three. These restrictions apply to the two constructions.
 Lean verifies the cleared identities and integer obstructions.
 Independent replay and axiom audit passed for 47,454 proof
 declarations in 3,936 modules.
+
+## 2026-12-29, exponent seven fifths for all moduli at once
+
+[One family](Dec29Seven.md) at every admissible signed level has
+compatible residues and square precision at all positive moduli
+with size \(O_\varepsilon(q^{7/5+\varepsilon})\). For almost every
+choice of the local parameters in this construction, the
+[matching exponent](Dec29SevenLower.md) is necessary for rows with
+those fixed residues. This does not rule out smaller representatives
+with other local data. Lean verifies the finite lattice counts,
+transference, double-precision reduction and the obstruction at a
+small multiple. The probability estimates and asymptotic theorems
+are on paper. Neither argument provides a general integral solution.
+Independent replay and axiom audit passed for 47,551 proof
+declarations in 3,953 modules.
