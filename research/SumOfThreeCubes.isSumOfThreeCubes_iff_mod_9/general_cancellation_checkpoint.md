@@ -1501,3 +1501,15 @@ integer at these primes. On the block chain the resulting height
 is \(O(q^{5/4})\), still too large for recovery. Independent replay
 and axiom audit passed for 47,035 proof declarations in 3,889
 research modules.
+
+## 2026-12-29, paths with separated gradients
+
+[The lattice argument](Dec29FXMesh.md) studies a different choice of
+local solution. The Lean theorems include the prime digit step for
+a sufficiently large set of admissible digits, finite covering bounds,
+and matching \(q_j^{4/3}\) upper and subsequential lower estimates
+given a compatible sequence of regular classes on the block chain.
+Local availability and assembly are proved on paper. The accompanying
+[metric argument](Dec29FXMeshMetric.md) is also on paper and leaves
+exceptional classes open. Independent replay and axiom audit passed
+for 47,164 proof declarations in 3,898 research modules.
