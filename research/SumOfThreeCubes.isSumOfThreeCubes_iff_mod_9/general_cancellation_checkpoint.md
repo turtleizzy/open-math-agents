@@ -1288,3 +1288,9 @@ The independent replay and axiom audit passed for 44,557 proofs in 3,635 modules
 At trace \(n\ne0\), the [matrix count](Dec29FXTransition.md) at the scale where the first two subdiagonal entries can be units consists of eight explicitly evaluated terms and the weighted count of representations by three cubes, up to an error of order \(H^{-1+\epsilon}\) after normalization. The sieve and estimates are on paper. Lean checks the block factorization and coordinates. Proving a positive surplus over the eight terms for all admissible levels is open.
 
 Independent replay and the transitive axiom audit passed for 44,591 proofs in 3,638 modules.
+
+## 2026-12-29, simultaneous control of a norm and a congruence
+
+For every admissible noncube integer \(n\) and positive integer \(m\), the [degree six construction](Dec29AGIPencil.md) gives \(n=z^3+hQ(X)\) over the integers with \(m\mid h-F(X)\) and \(X/(1-\omega)\) a relative norm from the cubic extension of the Eisenstein field obtained by adjoining a cube root of \(n\). For any fixed \(\xi\) with \(Q(\xi)F(\xi)=1\) the parameters can be chosen so that \(|z|\asymp m^{294}\), \(X/z=-\xi+O(1/m)\) and \(|h-F(X)|\ll |z|/m\). Lean checks the polynomial identities and the exceptional prime calculation. The sieve, local choices and quantitative bounds are on paper. The bound on the absolute error remains too large to force equality.
+
+Independent replay and the transitive axiom audit passed for 44,612 proofs across 3,640 modules.
