@@ -1386,3 +1386,11 @@ The [splitting construction](Dec29AGISplit.md) gives a Zariski dense collection 
 The [finite-field count](Dec29FXPencil.md) and [local integral formulas](Dec29FXLocalTransfer.md) relate the complete determinant sums to one-dimensional sums on the Fermat cubic. The paper arguments include the geometric counts, prime-power lifting and real integral. Lean verifies the matrix identities and the finite elimination of a transverse pair of variables. These identities do not bound the error from restricting to a small box.
 
 Independent replay and the transitive axiom audit passed for 45,850 proof declarations in 3,758 research modules.
+
+## 2026-12-29, sparse scalar congruences and small nonzero errors
+
+The [radix criteria](Dec29Radix.md) allow an arbitrary finite bound on the steps of a coherent dyadic sequence. Given precision surplus tending to infinity, one short residue of \(x_r^2+w y_r^2\) for each of an unbounded set of primorial indices suffices for an integer representation. Lean verifies both implications. For every nonzero admissible level and each finite initial interval of indices, Lean also constructs one sequence of twice the precision, with the same weighted residue valid at all depths for each index in that interval. It proves that this particular sequence fails every sufficiently large index. Constructing a sequence passing an unbounded set remains open.
+
+The [primitive Davenport paths](Dec29ICNHall.md) approach prescribed levels in the two classes \(\pm3\bmod9\) with both signs and error of order \(H^{6/25}\) at height \(H\). The [degree bound](Dec29ICNHallBarrier.md) treats rational parameters in the moving chart. Its main polynomial degree estimates are verified in Lean. The normalization, counting argument at additional primes and finite computation are separate.
+
+Independent replay and the transitive axiom audit passed for 46,098 proof declarations across 3,788 research modules.
