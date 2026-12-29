@@ -1362,3 +1362,11 @@ The [Lean criterion](Dec29Stationary.md) proves the two exclusions modulo nine a
 The [conic family](Dec29FXGridHit.md) gives primitive integral points at a sequence of levels in the cube class of 5. No rational parameter on the rescaled conic gives an integral point at 135. The separate [degree six obstruction](Dec29AGISix.md) uses a genus estimate and Faltings' theorem for once-punctured elliptic sources. The geometry is on paper, with algebra checked in Lean and an independent exact elimination in SymPy.
 
 Independent replay and the transitive axiom audit passed for 45,450 proof declarations across 3,728 research modules.
+
+## 2026-12-29, mixed differences on balanced ternary rows
+
+The [mixed difference construction](Dec29MixedDiff.md) gives a coherent balanced ternary row with any fixed surplus \(r+1\), starting by depth \(4r/3+O(\log^4(2+r))\), uniformly at every admissible signed level. This reduces the square-root error in the previous bound. Lean proves the valuation for arbitrary positive increments and the implication from a finite coefficient bound to an infinite row. The asymptotic estimate uses the external Belov–Konyagin theorem on decreasing cosine coefficients and is on paper. The starting depth and the row can depend on the surplus. Obtaining one row for all surpluses remains open.
+
+The [pure cubic coordinates](Dec29ICNPure.md) give reciprocal unit actions on the determinant pairing and an integral recurrence preserving the coordinate sum. Lean checks the formulas. The field interpretation is on paper.
+
+Independent replay and the transitive axiom audit passed for 45,699 proof declarations in 3,749 research modules.
