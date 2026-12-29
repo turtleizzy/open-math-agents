@@ -1488,3 +1488,16 @@ along with their previously replayed Lean dependencies. The finite
 squarefree multiplier script passed 8,356 small prime unit checks and
 its tests at three. Independent replay and axiom audit passed for
 46,917 proof declarations in 3,865 research modules.
+
+## 2026-12-29, compatible representatives for every modulus
+
+[Quadratic lifting](Dec29QuadLift.md) gives one family for all
+positive moduli at each nonzero admissible level. It has compatible
+residues, precision modulo \(q^2\), and height \(O(q\sqrt{B(q)})\),
+where \(B(q)\) is the part supported on the primes of one fixed
+denominator avoiding any prescribed finite set. The two simultaneous
+tangent directions come from a square root of a fixed negative
+integer at these primes. On the block chain the resulting height
+is \(O(q^{5/4})\), still too large for recovery. Independent replay
+and axiom audit passed for 47,035 proof declarations in 3,889
+research modules.
