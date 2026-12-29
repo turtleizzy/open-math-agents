@@ -1657,3 +1657,7 @@ proof declarations in 3,984 modules.
 ## 2026-12-30, defect at a small third coordinate
 
 For \(Y^3-n=d(X^2-XZ+Z^2)\) the exact equation \(X+Z=d\) would give three cubes. [Reciprocal](Dec29FXReciprocal.md) bounds the discrepancy from below at exponent \(\sqrt5-2\) when \(n\) is a noncube and \(|Z|=o(|Y|^{2/3})\). [RecFive](Dec29FXRecFive.md) imposes arbitrary precision at five on sequences attaining the sharp asymptotic constant when \(5\nmid n\). Lean checks the finite reductions, a construction with fourth-power control, congruence calculations and finite orbits. The asymptotic results and extension to arbitrary powers of five use paper proofs. Independent replay and axiom audit passed for 48,974 proof declarations in 4,063 modules.
+
+## 2026-12-30, dependencies for the arithmetic constructions
+
+The notes on the [circulant return](Dec26MACirculant.md) and [Hesse incidences](Dec26MACluster.md) supply background for [three rational returns](Dec29ICNThird.md). The referenced work on polynomial pairs, reciprocal totals and line sections includes [the quadratic pair test](Dec27CRQuadraticPair.md), [cyclic base changes](Dec26RSMonomialTotal.md), [quartic pair sums](Dec27GEQuartic.md) and [independent points](Dec26GCTotal.md). These earlier notes are included with their linked finite computations and Lean lemmas. The proofs and computational scope are specified in each note. All Lean dependencies here passed the independent replay and axiom audit.
