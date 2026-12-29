@@ -1197,3 +1197,18 @@ this construction alone must let the first factor vary without bound.
 
 Independent replay and the transitive axiom audit passed for 43,716
 proof declarations across 3,559 modules.
+
+## 2026-12-29, a signed cube plus norm with a complete divisor test
+
+[One cube plus an Eisenstein norm](Dec29CubeNorm.md) is possible
+at every integer with arbitrarily negative cube coordinate. The
+polynomial identity also gives a test equivalent to the three-cube
+predicate when one allows a variable multiplier and imposes a divisor
+condition with one equation for its coordinate sum. For noncube levels
+the remaining searches at any fixed pair of distinct integer parameters
+are finite. The first divisor involution swaps two coordinates on
+the canonical lift. These are Lean proofs. Finding a successful pair
+for every admissible noncube is open.
+
+Independent replay and the transitive axiom audit passed for 43,790
+proof declarations across 3,567 modules.
