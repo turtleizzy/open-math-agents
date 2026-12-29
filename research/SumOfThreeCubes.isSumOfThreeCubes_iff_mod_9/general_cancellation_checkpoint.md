@@ -1465,3 +1465,14 @@ The construction in Splice applies with its smaller bound on a
 different chain. The fixed bound on the new chain is still open for
 general admissible levels. Independent replay and axiom audit passed
 for 46,876 proof declarations in 3,860 research modules.
+
+## 2026-12-29, equal denominators and the third point
+
+[Shared denominators](Dec29AGIShared.md) constructs pairs on a fixed
+tangent chart with the same reduced denominator. One variant controls
+the primes that remain in the denominator of the third point, allowing
+a prescribed exponent at a split prime. The unit and ray class arguments
+are on paper, with the determinant, primitivity, Hessian and cancellation
+identities [checked in Lean](Dec29AGIShared.lean). Primes outside the
+common denominator can still appear. Independent replay and axiom audit
+passed for 46,885 proof declarations across 3,861 research modules.
