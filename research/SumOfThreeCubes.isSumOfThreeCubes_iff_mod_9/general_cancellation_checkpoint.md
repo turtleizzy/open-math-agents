@@ -1272,3 +1272,7 @@ Independent replay and axiom audit passed for 44,293 proofs in 3,619 modules.
 For integers \(a,b,c\) set \(n=a+b+c,\ e=ab+bc+ca\). They are all cubes exactly when \(abc=h^3\) for some integer \(h\) and both \(\gcd(n^2,e,h^2)\) and \(\gcd(e^2,nh^3,h^4)\) are sixth powers. Lean proves the [content equalities](Dec29FXContent.lean) and [test](Dec29FXSieve.lean), including zeros. The [matrix interpretation and Fourier calculation](Dec29FXTrace.md) are on paper. The remaining challenge is positivity for each admissible trace in the range forcing triangular matrices.
 
 Independent replay and axiom audit passed for 44,324 proofs across 3,621 modules.
+
+## 2026-12-29, prescribing both Hesse inputs modulo powers of three
+
+[The marked construction](Dec29ICNThird.md) gives coprime integers \(T,S\) in any prescribed unit classes modulo a power of three with \(3\mid T+S\), \(T+S=3U\), \(n=U^3-DTS\), for every nonzero signed level \(n\). In particular \(z=U-3D\) can be specified to arbitrary precision at three, or one can impose the coefficient match for the six nonzero admissible residues modulo nine. The transformations starting from PrimeInput are checked in Lean. The supply of the primes uses a sieve theorem on paper. The resulting congruence does not establish an integer equality. Independent replay now covers 44,510 proofs in 3,631 modules.
