@@ -1591,3 +1591,14 @@ small multiple. The probability estimates and asymptotic theorems
 are on paper. Neither argument provides a general integral solution.
 Independent replay and axiom audit passed for 47,551 proof
 declarations in 3,953 modules.
+
+## 2026-12-29, excluding genus one for a moving pair of poles
+
+[Translating the parameter](Dec29ICNTorusTranslated.md) to a
+pole of a leading coefficient ratio gives a ramification bound at
+a nonsplit end. It excludes every genus-one pole field for the
+moving two-pole identity, including the models that pass the norm
+tests. The series and geometric arguments are on paper. Lean
+checks the two order relations and the arithmetic contradiction.
+Independent replay and axiom audit passed for 47,564 proof
+declarations in 3,955 modules.
