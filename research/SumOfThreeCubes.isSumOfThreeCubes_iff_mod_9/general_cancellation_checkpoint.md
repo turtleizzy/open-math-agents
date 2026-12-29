@@ -1451,3 +1451,17 @@ to four modulo nine. This density is measured among triples and
 leaves coverage of admissible target integers open. The independent
 replay and axiom audit passed for 46,764 proof declarations across
 3,846 research modules.
+
+## 2026-12-29, recovery at one fixed size allowance
+
+[Block](Dec29Block.md) changes the moduli so that each prime receives
+arbitrarily late intervals with high precision. On this chain a single
+fixed exponential allowance in the size of representatives suffices.
+The proof uses the dyadic part of Stride and a fifth-power identity
+to remove each denominator prime at one sufficiently late depth.
+[Lean criterion](Dec29BlockCriterion.lean) ·
+[General sufficient condition](Dec29BlockRecover.lean)
+The construction in Splice applies with its smaller bound on a
+different chain. The fixed bound on the new chain is still open for
+general admissible levels. Independent replay and axiom audit passed
+for 46,876 proof declarations in 3,860 research modules.
