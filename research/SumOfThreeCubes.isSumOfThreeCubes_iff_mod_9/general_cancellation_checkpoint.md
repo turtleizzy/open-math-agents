@@ -1212,3 +1212,9 @@ for every admissible noncube is open.
 
 Independent replay and the transitive axiom audit passed for 43,790
 proof declarations across 3,567 modules.
+
+## 2026-12-29, a degree bound of 72 for polynomial families
+
+The [written argument](Dec29WildNine.md) raises the earlier bound of 24 to 72 whenever a nonconstant polynomial triple with constant or linear cube sum passes through an integral point at a level of 3-adic valuation one. The first critical weight has reduced denominator divisible by 27. The proof projects to degrees divisible by three and controls the discarded terms of the total using a difference of cubic norms with the same scalar.
+
+Lean checks the [denominator from the residue equation](Dec29WildNineFace.lean), [norm and projection calculations](Dec29WildNineShift.lean) and related algebra. The valuation and lifting arguments remain on paper. The independent replay and axiom audit passed for 43,820 proofs in 3,572 modules. The result gives no exclusion for an isolated integer triple and the conjecture remains open.
