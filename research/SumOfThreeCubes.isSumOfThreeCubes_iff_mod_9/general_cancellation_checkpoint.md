@@ -1242,3 +1242,9 @@ The independent replay and axiom audit passed for 43,951 proofs in 3,590 modules
 For nonzero rational levels \(a,b\), a dominant regular map \(U_a\to U_b\) over \(\mathbb Q\) of reduced coordinate degree \(d\) requires \(b/a^d\in 3^{\mathbb Z}\mathbb Q^{\times3}\). Such a map preserves integrality at three when both valuations belong to \(\{0,1\}\). See the [geometric proof](Dec29AGITransfer.md). The [change of coordinates and local arithmetic](Dec29AGITransfer.lean) and [cube class from the local conditions](Dec29AGICube.lean) are verified in Lean. The existence of maps giving integer triples for all admissible levels is open.
 
 Independent replay and axiom audit passed for 43,986 proofs across 3,592 research modules.
+
+## 2026-12-29, a sharp exponent for a restricted approximation
+
+The [integer exchange](Dec29ICN.md) gives arbitrarily large rows \(n=z^3+d(X^2-XY+Y^2)\) with \(X+Y-d=3(X+z)\) at each fixed noncube integer \(n\). The error \(|X+Y-d|\) grows on the order of \(|z|^{\sqrt5-2}\) on the constructed sequence. The [checked inequalities](Dec29ICNSlice.lean) show this exponent is optimal under that linear restriction. The [restriction on repairs](Dec29ICNGap.lean) rules out preserving both \(z\) and a bounded ratio \(|x+y+z|/|Y-X-z|\) on sufficiently large selected rows. No general representation follows.
+
+Independent replay and axiom audit passed for 44,146 proofs in 3,600 modules.
