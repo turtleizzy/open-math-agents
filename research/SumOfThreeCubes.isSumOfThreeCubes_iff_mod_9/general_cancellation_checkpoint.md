@@ -1342,3 +1342,9 @@ Independent replay and the transitive axiom audit passed for 45,107 proofs in 3,
 The [matrix analysis](Dec29FXGridOrbit.md) classifies the rational grid lifts of the same ordered projective point at fixed twist by multiplication on both sides by cubic field elements. The cofactor operation exchanges two coordinates and scales the whole projective tuple by the determinant. These operations preserve its primitive denominator. Lean verifies the polynomial formulas including the determinant and permanent. The algebra interpretation and orbit argument are on paper.
 
 Independent replay and the transitive axiom audit passed for 45,129 proofs in 3,697 research modules.
+
+## 2026-12-29, two universal companions of the determinant
+
+The [companion cubic forms](Dec29TensorField.md) attached to a determinant for three cubes both represent every integer. For a target outside the cube classes of \(1,3,9\), no nonzero rational level of either companion admits a dominant regular map to the target. Lean verifies the determinant formulas, the diagonalization, the independence of the required cube classes and the contradiction between the pencil degree and leading valuation. Supplying these last two hypotheses from a regular map is a paper argument. Transfers at individual points remain possible.
+
+Independent replay and the transitive axiom audit passed for 45,194 proofs in 3,705 research modules.
