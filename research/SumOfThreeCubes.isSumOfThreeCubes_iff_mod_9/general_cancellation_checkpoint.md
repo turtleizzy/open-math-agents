@@ -1324,3 +1324,9 @@ Independent replay and the transitive axiom audit passed for 44,909 proofs in 3,
 The [Selmer construction](Dec29FXSelmer.md) gives arbitrarily large subgroups of classes locally trivial at a prescribed finite set, on a positive proportion of the chosen prime levels. The covariants of each form recover a rational pair from a point of the covering. For a primitive point the positive denominator of its first pair coordinate is exactly the square of the covering coordinate divided by its gcd with the radical of \(3u\). Integrality thus requires the covering coordinate to be a unit. Existence of a global unit representation remains open. Lean checks the covariant and denominator algebra. The local field and Selmer arguments are on paper.
 
 Independent replay and the transitive axiom audit passed for 44,929 proofs in 3,676 research modules.
+
+## 2026-12-29, one strict inequality for six determinants
+
+The [six determinant tests](Dec29GridDet.md) use a quadratic extension of discriminant minus eight to encode the three integral grid equations. The exact product test works for all noncube levels. There is also a sharp strict inequality with congruence conditions at an arbitrary power of two at least four. Lean checks both implications for the original signed statement, the matrix calculation and the rigidity arguments. Forcing a row below the bound at all admissible noncube levels remains open.
+
+Independent replay and the transitive axiom audit passed for 45,055 proofs in 3,693 research modules.
