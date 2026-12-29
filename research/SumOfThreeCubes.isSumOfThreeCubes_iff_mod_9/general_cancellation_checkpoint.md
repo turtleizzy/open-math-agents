@@ -1224,3 +1224,9 @@ Lean checks the [denominator from the residue equation](Dec29WildNineFace.lean),
 The [new descent](Dec29WildStop.md) excludes the minimum valuation \(-1/2\) at every weight \(\rho\ge1/2\) with \(6\rho\) integral, for either target as in the degree bound. There is no upper restriction on degree. This extends the earlier multiplicity calculation. The [Lean theorem](Dec29WildStopOuter.lean) starts from the two residue equations and rules out any nonconstant leading half-difference by strong induction. The passage from valuations to those equations is on paper.
 
 The independent replay and axiom audit checked 43,839 proofs in 3,576 modules. This excludes one possible valuation for a polynomial family. The general three-cubes conjecture remains open.
+
+## 2026-12-29, divisibility of three power series
+
+Set \(\pi=\sqrt3\). For three series over \(\mathbb Z[\pi]\) whose constant terms are all \(\pi^2u\bmod\pi^3\) with \(\pi\nmid u\), divisibility of their cube sum by \(\pi^8\) forces every coefficient of every series to be divisible by \(\pi\). The entire statement is [checked in Lean](Dec29WildOneCubes.lean), including a [concrete power series model](Dec29WildOneModel.lean). The [application](Dec29WildOne.md) excludes minimum valuation \(-1\) for the polynomial families at positive half-integer weights. Larger negative valuations remain possible.
+
+Independent replay and axiom audit passed for 43,912 proofs in 3,585 research modules. No obstruction for isolated integer triples is implied.
