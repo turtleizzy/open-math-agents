@@ -1330,3 +1330,9 @@ Independent replay and the transitive axiom audit passed for 44,929 proofs in 3,
 The [six determinant tests](Dec29GridDet.md) use a quadratic extension of discriminant minus eight to encode the three integral grid equations. The exact product test works for all noncube levels. There is also a sharp strict inequality with congruence conditions at an arbitrary power of two at least four. Lean checks both implications for the original signed statement, the matrix calculation and the rigidity arguments. Forcing a row below the bound at all admissible noncube levels remains open.
 
 Independent replay and the transitive axiom audit passed for 45,055 proofs in 3,693 research modules.
+
+## 2026-12-29, removing all primes of a degree six factor
+
+The [elliptic construction](Dec29AGISeven.md) removes all the old primes of a factor accounting for asymptotically six sevenths of the logarithm of the denominator of the prescribed coordinate. A single rational multiple of one explicit point sets the simultaneous local orders. New denominator primes are uncontrolled. Lean verifies the transformation, parameter identities and tangent calculation. The local lifting, rank and density arguments are on paper and the latter conclusions use the cited external arithmetic results.
+
+Independent replay and the transitive axiom audit passed for 45,107 proofs in 3,695 research modules.
