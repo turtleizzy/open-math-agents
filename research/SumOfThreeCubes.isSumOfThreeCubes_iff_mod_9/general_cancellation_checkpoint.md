@@ -1153,3 +1153,17 @@ The implication from finite to exact solubility remains open.
 
 Independent replay and the transitive axiom audit passed for 43,535
 proof declarations across 3,539 modules.
+
+## 2026-12-29, a determinant constraint at valuation one
+
+[The coefficient matrix](Dec29CycleMatrix.md) of any exact solution
+of the cyclic test for $3\parallel n$ and $d=1$ has three primitive
+rows and determinant $-3\bmod9$. Already the first two equations
+modulo 27 with the stated lattice conditions force the determinant
+congruence. More generally the determinant is $-3d\bmod9$ if $3\nmid d$,
+and exact rows are primitive if $d$ is coprime to the reconstructed
+second coordinate. These are Lean proofs. Construction of such a
+matrix satisfying the exact equations is open.
+
+Independent replay and the transitive axiom audit passed for 43,592
+proof declarations across 3,543 modules.
