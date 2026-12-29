@@ -1300,3 +1300,9 @@ Independent replay and the transitive axiom audit passed for 44,612 proofs acros
 For integral points on \(t^3+s^3-n=tsu\) with \(\log|t|=\rho\log|s|+O(1)\), \(\rho=(3+\sqrt5)/2\), the [divisor estimate](Dec29ICNGCD.md) bounds the logarithm of the gcd of two fixed polynomial values by \(O(\sqrt{\log|s|})\) when their common zero set is finite. At a noncube level a fixed rational function yielding integers on an unbounded such sequence must be regular. Three such outputs of fixed nonzero cube sum either are constant or run on a single polynomial family. The matrix bounds and subpower criterion are checked in Lean. The ring, density and image arguments are on paper.
 
 Independent replay and the transitive axiom audit passed for 44,720 proofs in 3,649 research modules.
+
+## 2026-12-29, two ways to prescribe local data
+
+The [refined pencil](Dec29AGISwitch.md) works for every height exponent greater than 150. It gives bounded gcds, local pairs for \(D=n-z^3\) and a choice of the common root number of the curves for \(D,D^2\). An external rank theorem gives rational points in the negative sign case. Obtaining integral points remains open. The [cubic order construction](Dec29FXMonic.md) produces arbitrarily many fields with prescribed discriminant and local power bases for suitable pair sums. The exact local discriminant condition has an exception at three when the reduced level has valuation two. A global power basis in the exact case would give an integer triple. The sieve, local constructions and arithmetic geometry are on paper. Lean checks the new algebra including the reconstruction from a monic polynomial.
+
+Independent replay and the transitive axiom audit passed for 44,751 proofs in 3,652 research modules.
