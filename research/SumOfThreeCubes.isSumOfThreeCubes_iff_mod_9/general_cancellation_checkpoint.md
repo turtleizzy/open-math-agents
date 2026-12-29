@@ -1138,3 +1138,18 @@ one problem remains open.
 
 Independent replay and the transitive axiom audit passed for 43,436
 proof declarations across 3,529 modules.
+
+## 2026-12-29, three coefficients of cyclic sums
+
+The [cyclic equations](Dec29Cycle.md) ask for three elements $X,Y,Z$
+of the pure cubic order. In $X^\#Y+Y^\#Z+Z^\#X$ require constant
+coefficient zero and linear coefficient nine. In the reversed cycle
+require quadratic coefficient zero. There are additional fixed
+congruences modulo three. Lean verifies that solvability at every
+positive modulus is equivalent to admissibility for all signed levels.
+An exact solution gives the desired integer triple. At valuation one
+this test is equivalent to the integral norm system at scalar 27.
+The implication from finite to exact solubility remains open.
+
+Independent replay and the transitive axiom audit passed for 43,535
+proof declarations across 3,539 modules.
