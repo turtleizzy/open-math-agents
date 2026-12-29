@@ -1602,3 +1602,15 @@ tests. The series and geometric arguments are on paper. Lean
 checks the two order relations and the arithmetic contradiction.
 Independent replay and axiom audit passed for 47,564 proof
 declarations in 3,955 modules.
+
+## 2026-12-29, recovery at exponent four thirds
+
+[The all-moduli converse](Dec29FXMeshConverse.md) is checked in Lean.
+For a nonzero level choose 40,000 primes at most \(M\) outside \(3n\).
+If a compatible row at square precision eventually has maximum norm
+at most \(q^{4/3}/(8|n|M^{12})\), then the level has an integral point.
+The proof uses overlap of affine spans on a subdivided simplex,
+comparison across scales and removal of the resulting denominator.
+The sparse versions are on paper. Constructing a row with this
+constant at every admissible level remains open. Independent replay
+and axiom audit passed for 48,076 proof declarations in 3,983 modules.
