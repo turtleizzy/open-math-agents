@@ -1564,3 +1564,15 @@ construct an integral point. Lean checks the determinant and norm
 identities and specified obstruction arguments, with the geometry
 and field arguments on paper. Independent replay and axiom audit
 passed for 47,426 proof declarations in 3,934 modules.
+
+## 2026-12-29, a local obstruction on a norm plane
+
+[The pure cubic calculation](Dec29AGINormPlane.md) excludes an
+equality of norms on a specified rational plane when the Eisenstein
+norm has unit second coefficient and unit sum modulo three. A
+related Kummer parametrization has a monic constraint on its
+parameter at integral outputs and misses every level with valuation
+one at three. These restrictions apply to the two constructions.
+Lean verifies the cleared identities and integer obstructions.
+Independent replay and axiom audit passed for 47,454 proof
+declarations in 3,936 modules.
