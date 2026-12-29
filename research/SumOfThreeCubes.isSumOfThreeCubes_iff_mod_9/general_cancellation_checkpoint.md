@@ -1539,3 +1539,16 @@ Passing all of them with the same compatible row is equivalent to
 an integer solution. The Lean bridge checks this remaining implication
 against the exact Formal Conjectures type. Independent replay and
 axiom audit passed for 47,359 proof declarations in 3,926 modules.
+
+## 2026-12-29, twice-punctured cubic maps of degree six
+
+[The degree-six calculation](Dec29AGICircle.md) classifies maps
+from a diagonal cubic with its two conjugate nonrational points at
+infinity deleted, for nonzero levels outside twice the rational
+cubes. For signed integer levels it gives an effective finite
+enumeration of integral images across these maps and excludes
+valuations exactly one at 3. The classification and size estimates
+are on paper, with a reproducible symbolic elimination. Lean checks
+the circle identities, divisibility obstruction and arithmetic
+reductions to quadratics. Independent replay and axiom audit passed
+for 47,376 proof declarations in 3,928 modules.
