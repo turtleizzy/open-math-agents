@@ -1439,3 +1439,15 @@ sequence equivalence with integral solubility. The order of the
 quantifiers over sequences and rates remains the gap. The independent
 replay and axiom audit passed for 46,598 proof declarations in 3,830
 research modules.
+
+## 2026-12-29, a restriction on all rational sections
+
+[Section values](Dec29ICNSection.md) proves that integer triples
+obtained from rational functions representing the variable target
+have density zero uniformly over translated boxes. The functions
+can vary with the triple. The [Lean proof](Dec29ICNSectionDensity.lean)
+uses a norm constraint on pair sums and a sieve over primes congruent
+to four modulo nine. This density is measured among triples and
+leaves coverage of admissible target integers open. The independent
+replay and axiom audit passed for 46,764 proof declarations across
+3,846 research modules.
