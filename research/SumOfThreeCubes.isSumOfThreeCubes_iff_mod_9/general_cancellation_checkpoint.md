@@ -1348,3 +1348,9 @@ Independent replay and the transitive axiom audit passed for 45,129 proofs in 3,
 The [companion cubic forms](Dec29TensorField.md) attached to a determinant for three cubes both represent every integer. For a target outside the cube classes of \(1,3,9\), no nonzero rational level of either companion admits a dominant regular map to the target. Lean verifies the determinant formulas, the diagonalization, the independence of the required cube classes and the contradiction between the pencil degree and leading valuation. Supplying these last two hypotheses from a regular map is a paper argument. Transfers at individual points remain possible.
 
 Independent replay and the transitive axiom audit passed for 45,194 proofs in 3,705 research modules.
+
+## 2026-12-29, a single orbit over three and a conic at fixed level
+
+For the [integral matrix orbit](Dec29ICNTensor.md) starting at \((1,1,1)\), Lean proves \(3^{k+2}\mid n_j-n_i\) exactly when \(3^k\mid j-i\), where \(n_j\) is the sum of the three cubes after \(j\) steps. This gives exactly one match for each residue of the form \(3+9m\) at indices below \(3^k\). It leaves stabilization of the index open. In the [grid construction](Dec29FXGridConic.md) a conic at 847 passes local integrality tests at every prime but has no integral output at any rational parameter. The level itself has an integral triple. Lean verifies the scalar and polynomial steps. The interpretation of the orbit and the geometry of the conic are on paper.
+
+Independent replay and the transitive axiom audit passed for 45,341 proof declarations in 3,716 research modules.
