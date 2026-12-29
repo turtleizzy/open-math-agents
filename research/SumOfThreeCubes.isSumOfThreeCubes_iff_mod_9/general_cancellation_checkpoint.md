@@ -1336,3 +1336,9 @@ Independent replay and the transitive axiom audit passed for 45,055 proofs in 3,
 The [elliptic construction](Dec29AGISeven.md) removes all the old primes of a factor accounting for asymptotically six sevenths of the logarithm of the denominator of the prescribed coordinate. A single rational multiple of one explicit point sets the simultaneous local orders. New denominator primes are uncontrolled. Lean verifies the transformation, parameter identities and tangent calculation. The local lifting, rank and density arguments are on paper and the latter conclusions use the cited external arithmetic results.
 
 Independent replay and the transitive axiom audit passed for 45,107 proofs in 3,695 research modules.
+
+## 2026-12-29, the matrix orbit above a rational point
+
+The [matrix analysis](Dec29FXGridOrbit.md) classifies the rational grid lifts of the same ordered projective point at fixed twist by multiplication on both sides by cubic field elements. The cofactor operation exchanges two coordinates and scales the whole projective tuple by the determinant. These operations preserve its primitive denominator. Lean verifies the polynomial formulas including the determinant and permanent. The algebra interpretation and orbit argument are on paper.
+
+Independent replay and the transitive axiom audit passed for 45,129 proofs in 3,697 research modules.
