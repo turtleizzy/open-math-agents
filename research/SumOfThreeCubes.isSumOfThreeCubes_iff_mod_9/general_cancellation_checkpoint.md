@@ -1167,3 +1167,19 @@ matrix satisfying the exact equations is open.
 
 Independent replay and the transitive axiom audit passed for 43,592
 proof declarations across 3,543 modules.
+
+## 2026-12-29, a linear equation for the diagonal
+
+[Fourier coordinates](Dec29Orbit.md) give a sufficient test for
+every signed level. Choose a nonzero integer $m$, an Eisenstein
+integer $c$ and a factorization of a prescribed Eisenstein integer.
+One linear equation determines the remaining integer parameter
+unless its coefficient vanishes. There is a cubic level condition
+and a divisibility in the Eisenstein order. Lean proves the output
+identity, the automatic third divisibility, and an explicit family
+with a free parameter. The paper derives the parameters from the
+cyclic lift at valuation one. Existence for every admissible level
+is still open.
+
+Independent replay and the transitive axiom audit passed for 43,653
+proof declarations across 3,551 modules.
