@@ -1653,3 +1653,7 @@ proof declarations in 3,984 modules.
 ## 2026-12-30, compatible representatives at the logarithmic threshold
 
 [Moving](Dec29FXMoving.md), [Cluster](Dec29FXCluster.md), [Log](Dec29FXLog.md) and [Critical](Dec29FXCritical.md) study representatives at every modulus, with level accuracy modulo the square. Their paper arguments give the upper bound \(O_n(q^{7/5}(2+\log q)^{2/5})\) for one compatible family at each admissible level and describe the logarithmic loss for typical parameters. [Algebraic local points](Dec29ICNAlgebraic.md) give an explicit alternative with exponent \((17-\sqrt{33})/8+\epsilon\). Lean checks finite chart, determinant, counting and exponent calculations. The metric, analytic and prime-value arguments remain on paper. Independent replay and axiom audit passed for 48,974 proof declarations in 4,063 modules.
+
+## 2026-12-30, defect at a small third coordinate
+
+For \(Y^3-n=d(X^2-XZ+Z^2)\) the exact equation \(X+Z=d\) would give three cubes. [Reciprocal](Dec29FXReciprocal.md) bounds the discrepancy from below at exponent \(\sqrt5-2\) when \(n\) is a noncube and \(|Z|=o(|Y|^{2/3})\). [RecFive](Dec29FXRecFive.md) imposes arbitrary precision at five on sequences attaining the sharp asymptotic constant when \(5\nmid n\). Lean checks the finite reductions, a construction with fourth-power control, congruence calculations and finite orbits. The asymptotic results and extension to arbitrary powers of five use paper proofs. Independent replay and axiom audit passed for 48,974 proof declarations in 4,063 modules.
