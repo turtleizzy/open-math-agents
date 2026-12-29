@@ -1411,3 +1411,17 @@ algebraic identities are checked in Lean. The local lifting and
 summation arguments are on paper. These results leave integral
 existence open. The independent replay and axiom audit passed for
 46,179 proof declarations across 3,792 research modules.
+
+## 2026-12-29, recovery with growing steps
+
+[Stride](Dec29Stride.md) proves an exact equivalence for every signed
+integer. With \(Q_j=2^j\prod_{h=1}^j(1+v_2(h))\), a single sequence
+of triples coherent modulo \(Q_j\) with cubic error divisible by
+\(Q_j^2\) eventually and size at most \(Q_j2^{o(j)}\) gives an integer
+solution. The proof uses discriminants to preserve approximate tangent
+directions across arbitrarily long intervals of parallel steps, followed
+by recovery from common squared coordinates at all primes.
+[The Lean criterion](Dec29StrideCriterion.lean) and the more general
+[recovery theorem](Dec29StrideRecover.lean) are included in the
+independent replay and axiom audit of 46,543 proof declarations in
+3,822 research modules.
