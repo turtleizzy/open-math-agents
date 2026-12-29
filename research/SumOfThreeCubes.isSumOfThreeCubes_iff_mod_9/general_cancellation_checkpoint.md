@@ -1614,3 +1614,14 @@ comparison across scales and removal of the resulting denominator.
 The sparse versions are on paper. Constructing a row with this
 constant at every admissible level remains open. Independent replay
 and axiom audit passed for 48,076 proof declarations in 3,983 modules.
+
+## 2026-12-29, monomial pair sums
+
+[The elliptic surface argument](Dec29AGIMonomial.md) rules out a
+Laurent monomial as the sum of any two coordinates of a rational
+section at level \(A t^k\) with \(3\nmid k\). The rank argument and
+deductions for polynomial sections are on paper. Lean checks the
+conversion to elliptic curve coordinates, explicit section identities
+and the quartic calculations. This places no restriction on individual
+signed levels. Independent replay and axiom audit passed for 48,102
+proof declarations in 3,984 modules.
