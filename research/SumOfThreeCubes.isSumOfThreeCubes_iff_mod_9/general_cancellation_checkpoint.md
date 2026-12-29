@@ -1294,3 +1294,9 @@ Independent replay and the transitive axiom audit passed for 44,591 proofs in 3,
 For every admissible noncube integer \(n\) and positive integer \(m\), the [degree six construction](Dec29AGIPencil.md) gives \(n=z^3+hQ(X)\) over the integers with \(m\mid h-F(X)\) and \(X/(1-\omega)\) a relative norm from the cubic extension of the Eisenstein field obtained by adjoining a cube root of \(n\). For any fixed \(\xi\) with \(Q(\xi)F(\xi)=1\) the parameters can be chosen so that \(|z|\asymp m^{294}\), \(X/z=-\xi+O(1/m)\) and \(|h-F(X)|\ll |z|/m\). Lean checks the polynomial identities and the exceptional prime calculation. The sieve, local choices and quantitative bounds are on paper. The bound on the absolute error remains too large to force equality.
 
 Independent replay and the transitive axiom audit passed for 44,612 proofs across 3,640 modules.
+
+## 2026-12-29, the common divisor on a Hesse sequence
+
+For integral points on \(t^3+s^3-n=tsu\) with \(\log|t|=\rho\log|s|+O(1)\), \(\rho=(3+\sqrt5)/2\), the [divisor estimate](Dec29ICNGCD.md) bounds the logarithm of the gcd of two fixed polynomial values by \(O(\sqrt{\log|s|})\) when their common zero set is finite. At a noncube level a fixed rational function yielding integers on an unbounded such sequence must be regular. Three such outputs of fixed nonzero cube sum either are constant or run on a single polynomial family. The matrix bounds and subpower criterion are checked in Lean. The ring, density and image arguments are on paper.
+
+Independent replay and the transitive axiom audit passed for 44,720 proofs in 3,649 research modules.
