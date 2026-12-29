@@ -1378,3 +1378,11 @@ The [character construction](Dec29AGICharacters.md) gives rank one on the two cu
 The [matrix Fourier transform](Dec29FXWitt.md) identifies a self-reciprocity for a sum of determinant characters on six coordinates. Lean checks the finite-field identity, the trace calculation over a finite commutative ring with a primitive additive character and the integral norm-one construction. The prime-power recurrence and Gaussian transformation are on paper. Positivity for small representatives at fixed level is still needed.
 
 Independent replay and the transitive axiom audit passed for 45,794 proof declarations in 3,754 research modules.
+
+## 2026-12-29, splitting at denominator primes and local integral formulas
+
+The [splitting construction](Dec29AGISplit.md) gives a Zariski dense collection of rational points for every admissible noncube. One can require every denominator prime to admit a root of a prescribed pure cubic and a prescribed quadratic, and simultaneously exclude any finite set of primes. Taking the two constants to be \(n,-3\) forces all denominator primes to split completely in the splitting field of \(X^3-n\). The proof on paper uses the prime-values theorem of Heath-Brown and Moroz twice. Lean verifies the algebraic and local calculations. Removing the remaining split primes remains open.
+
+The [finite-field count](Dec29FXPencil.md) and [local integral formulas](Dec29FXLocalTransfer.md) relate the complete determinant sums to one-dimensional sums on the Fermat cubic. The paper arguments include the geometric counts, prime-power lifting and real integral. Lean verifies the matrix identities and the finite elimination of a transverse pair of variables. These identities do not bound the error from restricting to a small box.
+
+Independent replay and the transitive axiom audit passed for 45,850 proof declarations in 3,758 research modules.
