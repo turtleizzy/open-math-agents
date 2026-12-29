@@ -1370,3 +1370,11 @@ The [mixed difference construction](Dec29MixedDiff.md) gives a coherent balanced
 The [pure cubic coordinates](Dec29ICNPure.md) give reciprocal unit actions on the determinant pairing and an integral recurrence preserving the coordinate sum. Lean checks the formulas. The field interpretation is on paper.
 
 Independent replay and the transitive axiom audit passed for 45,699 proof declarations in 3,749 research modules.
+
+## 2026-12-29, simultaneous arithmetic on two twists and a Fourier identity
+
+The [character construction](Dec29AGICharacters.md) gives rank one on the two curves \(X^3+Y^3=D,D^2\) with \(D=v^3-nu^3=qp\) for primes \(q,p\). When \(3\parallel n\), the construction accepts arbitrary prescribed positive depths of \(u\) at three and any finite set of other primes. Points outside the image of multiplication by three are integral at those primes on both curves. The transfer to the three-cubes surface at level \(n\) can introduce new denominators. The rank argument on paper invokes the external weak BSD theorem. Lean verifies the algebraic identities, a finite-field implication and an example of the transfer.
+
+The [matrix Fourier transform](Dec29FXWitt.md) identifies a self-reciprocity for a sum of determinant characters on six coordinates. Lean checks the finite-field identity, the trace calculation over a finite commutative ring with a primitive additive character and the integral norm-one construction. The prime-power recurrence and Gaussian transformation are on paper. Positivity for small representatives at fixed level is still needed.
+
+Independent replay and the transitive axiom audit passed for 45,794 proof declarations in 3,754 research modules.
