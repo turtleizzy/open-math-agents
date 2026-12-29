@@ -1276,3 +1276,9 @@ Independent replay and axiom audit passed for 44,324 proofs across 3,621 modules
 ## 2026-12-29, prescribing both Hesse inputs modulo powers of three
 
 [The marked construction](Dec29ICNThird.md) gives coprime integers \(T,S\) in any prescribed unit classes modulo a power of three with \(3\mid T+S\), \(T+S=3U\), \(n=U^3-DTS\), for every nonzero signed level \(n\). In particular \(z=U-3D\) can be specified to arbitrary precision at three, or one can impose the coefficient match for the six nonzero admissible residues modulo nine. The transformations starting from PrimeInput are checked in Lean. The supply of the primes uses a sieve theorem on paper. The resulting congruence does not establish an integer equality. Independent replay now covers 44,510 proofs in 3,631 modules.
+
+## 2026-12-29, a degree bound for a change of cube class
+
+Given a dominant regular map \(U_a\to U_b\) over the rationals and \(R=\prod_{p\ne3,3\nmid v_p(b)}p>1\), write \(D\) for its reduced degree and \(m\) for the boundary multiplier. If \(a\) belongs to the cube class of \(b^2\), then \(R\mid Dm\) and \(R^2\le D^3\). If \(R\nmid Dm\), the map instead comes up to scaling from a homogeneous triple \(G\) over the integers with \(F(G)=F^D\), \(D\equiv1\bmod3\), and \(G\) modulo three equal to a permutation of the coordinates times \(F^{(D-1)/3}\), where \(F\) is the sum of three cubes. See the [comparison by first variation](Dec29RegDegree.md). The geometric argument is on paper. Lean checks the tangent space and coefficient computations, degree inequality and permutation test. This leaves the general point problem open.
+
+The independent replay and axiom audit passed for 44,557 proofs in 3,635 modules.
