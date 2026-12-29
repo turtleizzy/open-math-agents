@@ -1282,3 +1282,9 @@ Independent replay and axiom audit passed for 44,324 proofs across 3,621 modules
 Given a dominant regular map \(U_a\to U_b\) over the rationals and \(R=\prod_{p\ne3,3\nmid v_p(b)}p>1\), write \(D\) for its reduced degree and \(m\) for the boundary multiplier. If \(a\) belongs to the cube class of \(b^2\), then \(R\mid Dm\) and \(R^2\le D^3\). If \(R\nmid Dm\), the map instead comes up to scaling from a homogeneous triple \(G\) over the integers with \(F(G)=F^D\), \(D\equiv1\bmod3\), and \(G\) modulo three equal to a permutation of the coordinates times \(F^{(D-1)/3}\), where \(F\) is the sum of three cubes. See the [comparison by first variation](Dec29RegDegree.md). The geometric argument is on paper. Lean checks the tangent space and coefficient computations, degree inequality and permutation test. This leaves the general point problem open.
 
 The independent replay and axiom audit passed for 44,557 proofs in 3,635 modules.
+
+## 2026-12-29, the first change of scale in the matrix test
+
+At trace \(n\ne0\), the [matrix count](Dec29FXTransition.md) at the scale where the first two subdiagonal entries can be units consists of eight explicitly evaluated terms and the weighted count of representations by three cubes, up to an error of order \(H^{-1+\epsilon}\) after normalization. The sieve and estimates are on paper. Lean checks the block factorization and coordinates. Proving a positive surplus over the eight terms for all admissible levels is open.
+
+Independent replay and the transitive axiom audit passed for 44,591 proofs in 3,638 modules.
