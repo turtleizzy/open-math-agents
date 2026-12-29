@@ -1248,3 +1248,9 @@ Independent replay and axiom audit passed for 43,986 proofs across 3,592 researc
 The [integer exchange](Dec29ICN.md) gives arbitrarily large rows \(n=z^3+d(X^2-XY+Y^2)\) with \(X+Y-d=3(X+z)\) at each fixed noncube integer \(n\). The error \(|X+Y-d|\) grows on the order of \(|z|^{\sqrt5-2}\) on the constructed sequence. The [checked inequalities](Dec29ICNSlice.lean) show this exponent is optimal under that linear restriction. The [restriction on repairs](Dec29ICNGap.lean) rules out preserving both \(z\) and a bounded ratio \(|x+y+z|/|Y-X-z|\) on sufficiently large selected rows. No general representation follows.
 
 Independent replay and axiom audit passed for 44,146 proofs in 3,600 modules.
+
+## 2026-12-29, two conjugate poles at fixed level
+
+The [two-pole calculation](Dec29AGIEndpoint.md) extends the earlier [nonsplit argument](noncompact_midpoint_inert_flex.md) to split primes. If \(p\ne3\) and \(3\nmid v_p(n)\), distinct endpoint reductions require a split prime and common pole order at least 15. The [numerical and group implications](Dec29AGIEndpoint.lean) are verified in Lean. The valuation and intersection arguments, including the genus bound for the curve ordering the poles in a dominant family with a rational base point, are on paper. This does not exclude isolated triples.
+
+Independent replay and axiom audit passed for 44,162 proofs in 3,601 modules.
