@@ -1,0 +1,277 @@
+# No rational three-cube section with total \(A+B/n\)
+
+**Theorem.** For an indeterminate \(n\) and any \(A,B\in\mathbb Q\), the equations
+\[
+ x^3+y^3+z^3=n,\qquad x+y+z=A+B/n
+\]
+have no solution in \(\mathbb Q(n)\).
+
+This completes the exclusion for the total in [Dec26RSReciprocalTotal](Dec26RSReciprocalTotal.md). One such formula would give rational triples of integer total at every fixed nonzero integer level \(n_0\), by substituting \(n_0/k^3\) and scaling the entries by a sufficiently divisible integer \(k\). The theorem leaves open the existence of isolated integer triples and of formulas with more general totals.
+
+The proof uses two previously obtained necessary conditions and determines the rational points on two auxiliary genus-two curves by elliptic Chabauty over \(\mathbb Q(\sqrt[3]2)\). Two singular parameters are treated separately by descent on nodal quartics. The [reproducible finite checks](Dec29AGIReciprocal.py) use only Python 3.9+ with its standard library. Run them with assertions enabled using `python3 -B Dec29AGIReciprocal.py`. This is a paper argument with exact arithmetic checks.
+
+## Two root tests force two square classes
+
+Nonzero monomial totals are covered by the [monomial theorem](Dec26RSMonomialTotal.md). For zero total put \(n=w^3\) and divide all three entries by \(w\). This gives a map from the projective line into the smooth plane cubic \(X^3+Y^3+Z^3=W^3,\ X+Y+Z=0\), necessarily constant by Riemann–Hurwitz. But \(x(w^3)/w\), and likewise each other entry, can be constant only if zero.
+
+Assume \(AB\ne0\). Divide the entries by \(A\), put \(t=B/(An)\), \(L=B/A^4\), and write
+\[
+ S=1+t,\quad N=L/t,\quad g(t)=t(1+t)^3.
+\]
+The new sum is \(S\) and the cube sum is \(N\). For now assume \(L\ne-27/256,-3/256\).
+
+* By [the two-descent and normalization calculation](Dec26RSReciprocalTotal.md#exact-elimination-and-normalization), some \(a\in\mathbb Q\) satisfies
+\[
+ L=\frac{27H(a)^3}{256D(a)^2},\qquad
+ H(a)=16a^3+24a^2-9,\qquad
+ D(a)=32a^6+96a^5-360a^3-540a^2-324a-81.
+\]
+* By [the refined three-isogeny test](Dec27IDReciprocalFace.md#a-consequence-for-the-affine-total), applied with \(e=1\) and \(S=1+t\), either \(g-L\) has a rational root or some root \(\alpha\) of \(g-9L\) satisfies \(\sqrt{-3}\in\mathbb Q(\alpha)\).
+
+Write \(a=b/c\) with coprime integers \(b,c\), \(c\ne0\), and \(H_h=c^3H(a),\ D_h=c^6D(a)\), so \(L=27(cH_h)^3/(256D_h^2)\). If \(3\nmid b\) then \(H_h,D_h\) are units at three and \(D_h\equiv-1\bmod3\). If \(3\mid b\), then \(3\nmid c\), \(v_3(H_h)=2\), \(v_3(D_h)=4\), and \(D_h/81\equiv-1\bmod3\). In both cases \(v_3(L)>0\).
+
+Consequently \(g-9L\) has a simple root in \(\mathbb Q_3\) lifting zero. An \(\alpha\) from the second event has even degree. Degree four is impossible, since then \(\mathbb Q(\alpha)\) would embed into \(\mathbb Q_3\), which excludes \(\sqrt{-3}\) by parity of its valuation. Thus in either event there are \(u\in\mathbb Q(\sqrt{-3})\) and \(j\in\{1,9\}\) with \(g(u)=jL\).
+
+At every prime \(p>3\) dividing \(D_h\), we have \(p\nmid cH_h\) by the leading coefficient of \(D\) and \(\operatorname{Res}(H,D)=-2^{15}3^{15}\). Hence \(v_p(jL)=-2v_p(D_h)<0\). The quadratic field is unramified at \(p\), so at any extension of \(v_p\) the value \(v_p(u)\) is integral and
+\[
+                 4v_p(u)=v_p(g(u))=-2v_p(D_h).
+\]
+Thus \(v_p(D_h)\) is even for all odd primes, including three by the previous calculation. Its unit part at three is \(-1\bmod 3\), whence \(D_h\), and therefore \(D(a)\), lies in one of the two square classes \(-1,2\).
+
+**Auxiliary theorem.** For \(a\in\mathbb Q\) the complete list is
+\[
+\begin{array}{c|c|c|c}
+\text{condition}&a&D(a)&27H(a)^3/(256D(a)^2)\\ \hline
+D(a)=-y^2,\ y\in\mathbb Q &0&-81&-3/256\\
+ &-1&-1&-27/256\\
+D(a)=2y^2,\ y\in\mathbb Q &-3/2&81/2&-3/64
+\end{array}
+\]
+The first two rows are the excluded parameters. The last has \(v_2(jL)=-6\), impossible since the same unramified argument at two would force a multiple of four. This proves the main theorem for the smooth parameters, subject to the auxiliary theorem.
+
+## Passing to two elliptic curves
+
+Put \(v=2a+1\), \(r=\sqrt[3]2\), \(K=\mathbb Q(r)\), \(\epsilon=r-1,\ s=1+r,\ \ell=s/r\). Then
+\[
+\begin{aligned}
+ F(v)=2D((v-1)/2)
+ &=(v^3+6v+2)^2-27(v^2+v+1)^2\\
+ &=N_{K/\mathbb Q} f(v)=f(v)G(v),\\
+ f(v)&=v^2-(2r+r^2)v-1-r-2r^2,\\
+ G(v)&=v^4+(2r+r^2)v^3+(-6+3r+6r^2)v^2\\
+ &\qquad+(-10+6r+3r^2)v-3+7r-r^2 .
+\end{aligned}
+\]
+Here \(F\) has discriminant \(2^8 3^{25}\). It has no rational root by the displayed difference of squares over \(\mathbb Q(\sqrt3)\), since \(v^2+v+1\) has none.
+
+The ring of integers of \(K\) is \(\mathbb Z[r]\). Its discriminant is \(-108\), and maximality at two and three follows from the Eisenstein generators \(r,s\) at those primes. They have norms 2 and 3 respectively, with \(3=\epsilon s^3\). The Minkowski bound \((4/\pi)(6/27)\sqrt{108}<3\) gives class number one. By Dirichlet's unit theorem the units modulo squares are generated by \(-1,\epsilon\), since \(\epsilon\) has norm one, is positive at the real embedding, and fails the square test modulo \(r^7\) below.
+
+Suppose \(N f(v)\) has class \(1\) or \(-2\) in \(\mathbb Q^\times/\mathbb Q^{\times2}\). At a prime \(p>3\), denominators of \(v\) give even valuations of \(f(v)\) because \(f\) is monic quadratic. Otherwise the three conjugate factors of \(F\) have pairwise disjoint simple roots modulo \(p\) in a splitting field, by its discriminant. If any factor vanishes at the rational residue of \(v\), Frobenius fixes that factor. The corresponding root of \(r^3=2\) is therefore in \(\mathbb F_p\), and only the corresponding degree-one prime can divide \(f(v)\). Its valuation equals the even valuation of the norm. Consequently the square class of \(f(v)\) is generated by \(-1,\epsilon,r,s\). Taking norms restricts it to \(1,\epsilon\) for norm class 1 and \(-r,-r\epsilon\) for norm class \(-2\). Since \(2/r=r^2\), in either case
+\[
+               G(v)\ \text{or}\ G(v)/\epsilon
+                       \quad\text{is a square in }K.               \tag{1}
+\]
+
+We prove that the first alternative permits only \(v=\infty\), and the second permits exactly \(v=-2,-1,1\) in \(\mathbb P^1(\mathbb Q)\), with the square test understood homogeneously. This gives the table by direct evaluation. For the first alternative use case A, for the second use case B.
+\[
+\begin{array}{c|c|c|c}
+ &x&Q(x)&d_0\\ \hline
+ \mathrm A &1/v&x^4 G(1/x)&6\epsilon\\
+ \mathrm B &v+2&G(x-2)/\epsilon&6
+\end{array}
+\]
+Write \(Q(x)=a_4x^4+b_3x^3+c_2x^2+d_1x+q^2\). The coefficients and a translation \(\beta\) are
+\[
+\begin{array}{c|rr}
+ &\mathrm A&\mathrm B\\ \hline
+ a_4&-3+7r-r^2&1+r+r^2\\
+ b_3&-10+6r+3r^2&-2-4r-5r^2\\
+ c_2&-6+3r+6r^2&9r+9r^2\\
+ d_1&2r+r^2&-18r-9r^2\\
+ q&1&3(1+r)\\
+ \beta&2-r-2r^2&-3r-3r^2
+\end{array}
+\]
+
+The smooth curve \(y^2=Q(x)\), with origin \((0,q)\), maps to \(E_{d_0}:V^2=U^3-d_0^2 U\) by
+\[
+ X=\frac{2q(y+q)+d_1x}{x^2},\quad
+ Y=\frac{(X^2-4a_4q^2)x-d_1X-2b_3q^2}{2q},\quad
+ U=\frac{X-\beta}{\ell^2},\quad V=\frac{Y}{\ell^3}.
+\]
+Indeed
+\[
+ J=(X^2-4a_4q^2)x^2-2(d_1X+2b_3q^2)x+d_1^2-4q^2(X+c_2)=0
+\]
+gives
+\[
+\begin{aligned}
+ Y^2&=X^3+c_2X^2+(b_3d_1-4a_4q^2)X+b_3^2q^2+a_4d_1^2-4a_4 c_2 q^2\\
+ &=(X-\beta)^3-d_0^2\ell^4(X-\beta).
+\end{aligned}
+\]
+These formulas are birational by solving for \(x\) in the equation for \(Y\). Differentiating \(J\), with \(J_x=4qY,\ J_X=4qy\), gives
+\[
+              \frac{dU}{2V}=-\ell\frac{dx}{2y}.                    \tag{2}
+\]
+The point \((0,-q)\) has \(X=d_1^2/(4q^2)-c_2\), with \(Y\) as before. At \(x=\infty,\ y/x^2=h\) in the limit, one has \(h^2=a_4,\ X=2qh,\ Y=(d_1X+2b_3q^2)/(2q)\) by \(J=0\). These formulas work over all three residue fields at 127 as well. All indicated denominators except the chart variable are units there, both curves have good reduction, and the same identities give the isomorphism of smooth completions.
+
+Denote by \(T_e=(e,0)\) the points with \(e=0,\pm d_0\). The following points are on the two elliptic curves.
+\[
+\begin{array}{c|c|c}
+ &\text{point}&(U,V)\\\hline
+\mathrm A&R&(-3(r-1)^2,-3r^2+21r-21)\\
+\mathrm B&P&(-3,9)\\
+\mathrm B&Q_*&(12r^2+12r+6,60r^2+48r+96)
+\end{array}
+\]
+In case A, the points above \(v=\infty\) have \(y=\pm1\) and images \(O,R\). In B, for \(v=-2,-1,1\) take respectively
+\[
+                  y=3(1+r),\quad r/\epsilon,\quad 3r(1+r).
+\]
+Their images are \(O,Q_*,T_{d_0}\). The opposite branches map to \(P,P-Q_*,P+T_{d_0}\), since the fibers of \(x\) are linearly equivalent to \(O+P\).
+
+## Rank bounds by elementary two-descent
+
+For this section let \(d=d_0\). Use the two-descent map
+\[
+ \delta=(U,U-d)\pmod{K^{\times2}}
+\]
+with values \((1,1),(-1,-d),(d,2),(-d,-2d)\) at \(O,T_0,T_d,T_{-d}\) respectively. To recall the kernel computation, use the three slots \(U-e_i\), \(e_i=0,d,-d\), substituting \(\prod_{j\ne i}(e_i-e_j)\) in a vanishing slot and 1 at \(O\). The product is a square. The line through any two points meets the curve in a third point whose three classes are the products of the corresponding classes of the first two. This follows by evaluating the intersection cubic at each \(e_i\), or its derivative when the line passes through \(T_{e_i}\). Vertical lines give the identity class. Conversely, when the classes are trivial take \(u_i^2=U-e_i\) with \(\prod u_i=-V\). Writing \(m=\sum u_i,\ h=\sum_{i<j}u_i u_j\), direct doubling of \((U+h,-V-mh)\) gives the given point. Thus \(\delta\) embeds \(E_d(K)/2E_d(K)\). The same argument applies locally.
+
+Outside two and three the three roots are integral and distinct modulo each prime. Poles of \(U\) have even order, and at most one of the three factors can have positive valuation, necessarily even. The special values satisfy the same conditions. Thus each slot is one of sixteen global classes
+\[
+  (-1)^a\epsilon^b r^c s^f,\qquad
+  i=a+2b+4c+8f,\qquad a,b,c,f\in\{0,1\}.
+\]
+Test all 256 pairs as follows.
+
+* The real signs of the two slots must agree.
+* At \(s\) over three, square classes are determined by valuation parity and unit residue. The four special values give four distinct local pairs, since \(v_s(d)=3\) and \(-1\) is a nonsquare unit there. They exhaust the local image. Indeed the elliptic group over \(K_s\) has a finite-index open subgroup on which doubling is bijective, by the formal group at the origin. In the finite quotient, the cokernel of doubling has the same size as the kernel, which lifts bijectively to the four points killed by two.
+* At \(r\) over two, valuation parity and unit square class modulo \(r^7\) determine the class, by Hensel since \(7>2v_r(2)\). In the integral basis represent a unit modulo \(r^7\) by \((a\bmod8,b\bmod4,c\bmod4)\), \(a\) odd. The squares of these 64 residues are exactly
+\[
+             (1,0,0),(5,0,3),(1,2,2),(1,2,1).
+\]
+In particular \(\epsilon=(-1,1,0)\) is a nonsquare.
+
+For clarity, the entire enumeration at two is given here. Scale \(U,d\) by \(r^{-2}\) and \(V\) by \(r^{-3}\), leaving the two classes unchanged. Now \(d'=d/r^2\) has valuation one. Write \(X=U/r^2\), \(m=v_r(X)\), and use the four special pairs in all cases. For other points use \(X(X-d')(X+d')\) square.
+
+* For \(m<1\), \(m\) must be even. At \(m\le-6\) the three factors have the same square class, hence are squares. Otherwise set \(m=-4,-2,0\). Multiply the three factors by \(r^{-m}\), giving \(u,u\pm r^{-m}d'\) for one of the 64 unit residues \(u\).
+* For \(m>1\), the other two valuations are one and \(m\) must be even. At \(m\ge8\) the other two classes are those of \(\mp d'\), giving the special pair for \(T_0\). Otherwise take \(X=r^m u\), \(m=2,4,6\).
+* For \(m=1\), \(X\pm d'\) have valuations at least two and their difference has valuation four. Equal valuations give odd valuation of the product, which is impossible. Thus the smaller is four and the larger is odd \(j\ge5\). At \(j\ge11\), \(X\) and the less divisible factor have the classes of \(\pm d'\) and \(\pm 2d'\) with the same sign. This gives the corresponding special pair. Otherwise take \(X=\pm d'+r^j u,\ j=5,7,9\).
+
+In every listed case the residue of \(u\) determines the classes of all three nonzero factors. Retain the pairs for which the product is square. The [script](Dec29AGIReciprocal.py) obtains 32 pairs locally in each case. The intersection of the three tests on global pairs has the following description in the indices above. Addition of classes is bitwise exclusive or.
+\[
+\begin{array}{c|c|c|c|c|c}
+ &\#\text{survivors}& \delta(T_0)&\delta(T_d)&\delta(R)\text{ or }\delta(P)&\delta(Q_*)\\\hline
+\mathrm A&8&(1,13)&(12,4)&(11,1)&\\
+\mathrm B&16&(1,15)&(14,4)&(11,1)&(14,6)
+\end{array}
+\]
+The displayed columns give independent classes and span all survivors. For example \(U_{Q_*}=6(1+r^2)^2,\ U_{Q_*}-6=12rs\). By Mordell–Weil finite generation the ranks are exactly one and two. In each case the displayed points generate a subgroup of finite odd index. In particular their images generate the full simultaneous reduction in any finite group of 2-power order.
+
+## One completely split prime and one derivative
+
+Take \(p=127\), with images of \(r\) given in order by
+\[
+     (32,100,122)\pmod p,\qquad (2699,100,13330)\pmod{p^2}.
+\]
+For either \(d\) each of the three elliptic reductions has order 128. The quadratic character sum of \(U^3-d^2U\) vanishes by pairing \(U,-U\) since \(-1\) is nonsquare in \(\mathbb F_p\). Form the subgroup of the product of these three reductions generated by the simultaneous images of the columns in the rank table, using the same integer coefficients at each embedding. This is the whole image of \(E_d(K)\).
+
+For each \(v\in\mathbb P^1(\mathbb F_p)\), compute the corresponding \(x\) and all images of its quartic fiber at each embedding, including both signs independently. Intersect their Cartesian product with the simultaneous subgroup. Direct enumeration gives
+\[
+\begin{array}{c|c|c|c|c}
+ &\#\text{subgroup}&\#v\text{ locally possible at all three}
+ & v\text{ surviving}&\#\text{image tuples per survivor}\\\hline
+\mathrm A&128&32&\infty&2\\
+\mathrm B&4096&32&-2,-1,1&2
+\end{array}
+\]
+The two tuples in each case are exactly the reductions of both known points over that value. The script checks these identities as sets and checks distinctness of the images in each local fiber.
+
+We show each surviving tuple lifts to at most one point with rational \(v\). Write \(\mathcal L(Z)\) for the three \(p\)-adic logarithms of \([128]Z\), using the invariant differential \(dU/(2V)\) and the formal parameter \(-U/V\) at the origin. They lie in \(p\mathbb Z_p\) and are additive. These are the usual [formal logarithms, Silverman, The Arithmetic of Elliptic Curves, IV.6](https://www.dma.ens.fr/~benoist/refs/Silverman.pdf#page=150). The reduction of \(\mathcal L/p\) on the nontorsion generators is
+\[
+\begin{array}{c|c|c}
+ &\text{generator}&\mathcal L/p\bmod p\\\hline
+\mathrm A&R&(16,53,92)\\
+\mathrm B&P&(97,97,97)\\
+\mathrm B&Q_*&(45,68,81)
+\end{array}
+\]
+Indeed one doubles a generator modulo \(p^2\) until its reduction is finite two-torsion. If the resulting point is \((U,V)\), the next formal parameter is \(2V/(3U^2-d^2)\bmod p^2\) by the tangent formula, and subsequent doublings simply double it modulo \(p^2\). The formal logarithm agrees with the formal parameter modulo \(p^2\) on this disc.
+
+For any global \(Z\), \(\mathcal L(Z)\) lies in the \(\mathbb Q_p\)-span of the one or two corresponding logarithm rows by finite index. The rows after division by \(p\) are independent modulo \(p\). Hence every integral vector in the span reduces into their \(\mathbb F_p\)-span, by an invertible minor.
+
+Fix a lift with rational \(v\), with image \(Z\), and let \(Z_0\) be the known point in its residue tuple. In the indicated \(x\) chart each known ordinate \(y_0\) is a \(p\)-unit at all three embeddings. Thus the branch through \(x_0,y_0\) is a power series in \(x-x_0\) with integral local coefficients. The variable \(x-x_0\) is the same rational number at all three embeddings. If it is nonzero, (2) gives
+\[
+      \frac{\mathcal L(Z)-\mathcal L(Z_0)}{x-x_0}
+       \equiv -64\left(\frac{\ell_i}{y_{0,i}}\right)_{i=1}^3\bmod p .
+\]
+Indeed multiplication by 128 scales the invariant differential by 128, and after integration all higher terms vanish in the quotient modulo \(p\) because \(k-1-v_p(k)>0\) for \(k\ge2\). In particular the quotient is integral. With the indicated sign of \(y_0\) the tangent rows and determinants after appending them to the generator rows are
+\[
+\begin{array}{c|c|c|r}
+ &v&(\ell_i/y_{0,i})&\det\bmod p\\\hline
+\mathrm A&\infty&(5,48,77)&122\\
+\mathrm B&-2&(86,58,110)&63\\
+ &-1&(112,78,67)&45\\
+ &1&(90,59,105)&112
+\end{array}
+\]
+Use the first two columns for the two-row determinant in A. Reversing the sign only negates the determinant. All are nonzero, contradicting membership in the indicated span. Thus \(x=x_0\), which proves (1) has precisely the stated rational parameters and establishes the auxiliary theorem.
+
+## The two singular quartics
+
+It remains to handle \(L=-j/256,\ j=27,3\). Write \(M=(S^3-N)/3\). The [total plane](ramified_total_sum.md), with a point at infinity as origin, has elliptic model
+\[
+              E:\quad Y^2=X^3+(SX+M/2)^2 .
+\]
+As in [the smooth case](Dec26RSReciprocalTotal.md#normalization-and-the-two-division-quartic), an affine triple requires positive rank. Indeed after dividing \(X,Y\) by \(t^2,t^3\) at infinity there is good reduction to the Fermat cubic of total one and level zero. Its only rational points are the three points at infinity by the exponent-three Fermat theorem. Torsion injects there since the residue characteristic is zero, and the three boundary points already give a rational subgroup of order three.
+
+The two-division curve is the normalization \(C\) of
+\[
+              t\big(2a^3+(1+t-2a)^3\big)=L.
+\]
+A root of the cubic in the elliptic equation is \(\theta=-(S-a)^2\) and \(M=-2a\theta\), so \(a\) and \(\theta\) generate the same extension. It has degree three even geometrically, since at \(t=0\) the pole of \(N\) forces \(a\) to have order \(-1/3\) with the base valuation. There is no vertical component by inspection, and no component at infinity after homogenization.
+
+There is a node at \(t=-1/4,\ a=a_0\), where \(a_0=3/4\) for \(j=27\), \(1/4\) for \(j=3\). Put \(d=t+1/4,\ a=a_0+wd\). Dividing the defining polynomial by \(d^2\) gives \(A(w)d^2+B(w)d+C(w)=0\) with
+\[
+\begin{array}{c|l|l}
+ &j=27&j=3\\\hline
+ A&-6w^3+12w^2-6w+1&-6w^3+12w^2-6w+1\\
+ 2B&3w^3-15w^2+21w-5&3w^3+3w^2-3w+1\\
+ 8C&9(w^2-2w+2)&-3w(3w-2)
+\end{array}
+\]
+In both cases \(C(w)\) has two distinct roots. The sextics \(4(B^2-4AC)\), in ascending coefficient order, are respectively
+\[
+ (-11,42,-75,96,-81,18,9),\qquad
+ (1,-18,105,-264,279,-90,9).
+\]
+They are irreducible modulo seven and have factorization type \((1,1,4)\) modulo eleven, checked by trial division in the script. In particular the double cover of the \(w\)-line is a genus-two curve with these six branch points. Since a plane quartic has arithmetic genus three, the node accounts for the whole genus drop.
+
+Let \(W_i\) be the six geometric ramification points and \(K_C\) the canonical class. The two factorization tests show
+\[
+             J(C)(\mathbb Q)[2]=0,\qquad
+        \text{no Galois-invariant class }D\text{ has }2D=K_C.       \tag{3}
+\]
+Here are details. The hyperelliptic pencil gives \(2W_i\sim K_C\) and \(\sum W_i\sim 3K_C\), the latter by Riemann–Hurwitz. Nonzero two-torsion consists of the fifteen classes \(W_i+W_k-K_C\) for unordered pairs of distinct points. These are nonzero and distinct since a noncanonical effective divisor of degree two is unique in its class by Riemann–Roch. The sixteen halves of \(K_C\) are the six singletons \(W_i\) and the ten classes \(\sum_{i\in I}W_i-K_C\) for unordered partitions into complementary triples \(I,I^c\). Complementary triples give equal classes, and two different partitions can be oriented to have two indices in common, so equality would identify two different singletons. No such triple gives a singleton, by choosing the orientation containing it and canceling. The counts exhaust both sets since a genus-two Jacobian has sixteen geometric points killed by two. Irreducibility excludes invariant singletons and pairs. A Frobenius with cycle type \((1,1,4)\) cannot preserve a partition into triples. Its fixed points prevent exchanging the two parts, and its four-cycle prevents fixing them both. This proves (3).
+
+Let \(N_1,N_2\) be the two geometric preimages of the node. In plane coordinates \([a:t:W]\) the line \(t=0\) cuts out \(4P_0\) with \(P_0=[1:0:0]\). Adjunction on the blowup at the ordinary node gives
+\[
+                      K_C\sim 4P_0-N_1-N_2.                        \tag{4}
+\]
+Indeed the strict transform has class \(4H-2E_{\rm exc}\) and the canonical class of the blown-up plane is \(-3H+E_{\rm exc}\).
+
+For a finite point of \(E(\mathbb Q(t))\), \(X-\theta\) is nonzero and its norm is \(Y^2\). Every valuation of \(X-\theta\) on \(C\) is even except possibly those at the two preimages of the node. We justify this after extending constants to an algebraic closure.
+
+* At \(t=0\) there is a single point above the base, so the norm suffices. At infinity divide \(X,\theta\) by \(t^2\), which preserves valuation parity and gives distinct reduced roots by good reduction.
+* Elsewhere \(\theta\) is integral. Poles of \(X\) have even order by the monic cubic equation. For integral \(X\) at a place of distinct reduced roots, a positive order is possible at just one point and is even by the norm.
+* Collisions occur at \(g=L\) or \(g=9L\). The cubic in \(a\) has one double and one simple root with distinct \(\theta\)-values, as is seen at \(a=S,S/3\) respectively for the double root. Away from the node there is one branch above each root by smoothness. The norm argument still applies. At the nodal parameter the simple branch has even valuation by the same reasoning, and the two other valuations have the same parity.
+
+If both exceptional valuations are odd then \(\operatorname{div}(X-\theta)=2D+N_1+N_2\) with \(D\) rational. By (4), \(2P_0+D\) is a Galois-invariant half of \(K_C\), impossible by (3). Thus the divisor is even everywhere. Its rational half has trivial class by (3), hence is principal over \(\mathbb Q\) by Hilbert 90. The remaining constant is a square by the odd-degree norm. Therefore \(X-\theta\) is a square in \(\mathbb Q(C)\).
+
+This makes every point a double over \(\mathbb Q(t)\). Indeed take the three conjugates of a square root of \(X-\theta\) and choose the common sign so that their product is \(-Y\). The symmetric half-point formula from the rank computation gives a rational half. Mordell–Weil finite generation over the finitely generated field \(\mathbb Q(t)\) now forces rank zero. This proves the exclusion for both singular parameters and completes the theorem.
+
+## Scope of the Lean checks
+
+[Dec29AGIReciprocal.lean](Dec29AGIReciprocal.lean) checks the homogeneous arithmetic reduction and selected identities. In particular the inputs to the arithmetic part are the primitive presentation \(a=b/c\) and a primitive presentation of the quadratic-field root \(u=(A+B\omega)/C\) with \(\omega^2+\omega+1=0\). The latter is packaged as the vanishing of the \(\omega\)-coefficient of \((A+B\omega)(A+B\omega+C)^3\) and the prescribed value of its constant coefficient. Any such root has this presentation by clearing denominators and dividing by the common gcd. The code proves the denominator test directly because the quotient algebra modulo \(p\ne3\) has no nonzero element with fourth power zero. It proves \(v_3(L)>0\), the two square classes, the exclusion of \(-3/64\), and the implication from the auxiliary rational-point classification to the two remaining parameters. It also checks the pure cubic norm and factorization, quartic-to-elliptic formulas on the main chart, and both nodal substitutions and discriminants. The geometric, descent and logarithm arguments and the auxiliary rational-point classification itself are on paper. The separate Python script verifies the finite enumerations.
