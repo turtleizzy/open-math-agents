@@ -2179,3 +2179,27 @@ The independent replay audited 64,881 proof declarations across
 proof declarations across 5,720 research modules. The existence
 of a suitable critical row and the general three-cube conjecture
 remain open.
+
+## 2026-12-30, the critical height criterion
+
+[The affine lower tail](Dec30LCAffine.md) gives a paper argument
+that a **single** compatible row of growth \(O(q^{4/3})\) suffices
+for a signed integral representation. It combines the
+[single-prime window](Dec30SCritSingle.md), the
+[homogeneous tail estimate](Dec30SCritTail.md) and the earlier
+[affine density argument](Dec29FXAffineRigid.md). These inputs
+and the full implication remain outside Lean. The new
+[finite recurrence](Dec30LCStep.lean) is Lean-verified for
+actual cubic residue classes on arbitrary sets of prime bits,
+including primes already dividing the starting modulus.
+
+An independent [marked-lattice argument](Dec30BAStarCusp.md)
+concerns the uniqueness of local data under a hypothetical
+counterexample. It uses [two comparable small minima](Dec30LBBalance.md).
+The [cubic-field obstruction](Dec30BACubic.md) also applies to
+a bound restricted to prime triples. Both arguments are on paper.
+
+The independent replay audited 64,929 proof declarations across
+5,940 modules. The separate audit for this fork verified 62,409
+proof declarations across 5,732 research modules. Constructing
+one such row for every admissible signed level remains open.
