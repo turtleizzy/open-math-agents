@@ -2118,3 +2118,24 @@ The independent replay audited 64,075 proof declarations in 5,845
 modules. The separate audit for this fork verified 61,555 proof
 declarations across its 5,637 research modules. The general integral
 representation problem remains open.
+
+## 2026-12-30, mixed intervals and denominator bounds
+
+[The simultaneous recurrence](Dec30QCSurge.md) now gives exponents
+tending to \(2/3\) for every fixed finite set of active primes.
+The hypotheses are critical height and nonrepresentation. A key
+[elimination of a rational tangency](Dec30QCSurgeTangent.lean)
+uses the third intersection or a triple root.
+
+[Denominator bounds](Dec30CBCatalan.md) and the
+[Wronskian argument](Dec30CBWronskian.md) are paper results on
+representations of almost all signed levels. Lean checks the
+[effective height bound](Dec30CBCatalanCutoff.lean) in a more
+restricted range. The [degree lower bound](Dec30IXDropBound.md)
+for long pure cubic strings is a paper argument with finite parts
+verified in Lean.
+
+The independent replay audited 64,526 proof declarations across
+5,873 modules. The separate audit for this fork verified 62,006
+proof declarations across 5,665 research modules. The full
+three-cube conjecture remains open.
