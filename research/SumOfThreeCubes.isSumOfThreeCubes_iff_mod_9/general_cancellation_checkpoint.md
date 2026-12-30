@@ -1799,3 +1799,27 @@ outside \(3\mathbb Z\). [The degree restrictions](Dec30IXCuspBalanced.lean)
 are checked. Finiteness of the integer rows in a fixed width at this
 scale is a paper argument. Independent replay and axiom audit passed
 for 52,812 proof declarations in 4,451 research modules.
+
+## 2026-12-30, secant tests, near squares and local cube classes
+
+[The secant test](Dec30QCExact.md) reduces integral returns at a
+fixed nonzero rational input on the indicated cube-free levels
+to a finite divisor test. The [pole analysis](Dec30QCPole.md) uses
+geometry on paper and two C++ checks. The finiteness assertion
+on the full parameter plane assumes an external effective inequality.
+On a separate branch with a rational auxiliary root the
+[subquadratic bound](Dec30NXRunge.md) is formalized, while the
+[stronger exponent](Dec30NXJets.md) uses a third C++ check.
+All three computations passed here with assertions and undefined
+behavior checks enabled.
+
+For the pair sum test, the displacement from a square has exponent
+[194/553](Dec30IXHall.md) at every nonzero multiple of three,
+[2/9](Dec30IXDavenport.md) at multiples of six and
+[1/3](Dec30IXCross.md) on infinitely many odd cube classes.
+The displacement stays nonzero. On the [toric cubic](Dec30NXToric.md)
+the [quintic gap](Dec30NXTGap.md) allows us to avoid any finite list
+of global cube classes while preserving the specified local tests.
+Existence in the trivial global class remains open. Independent
+Lean replay and axiom audit passed for 54,251 proof declarations
+in 4,607 research modules.
