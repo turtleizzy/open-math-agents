@@ -1754,3 +1754,14 @@ the rotated quintic](Dec30QCSecChart.lean) is equivalent to a rational
 root of the degree-nine polynomial. Finding an integral triple remains
 open. The independent replay passed for 52,258 proof declarations in
 4,395 research modules.
+
+## 2026-12-30, two successive cube divisors
+
+[The polynomial construction](Dec30IXRank.md) produces a divisor
+\(d^3\mid n-Z^3\) with \(d\) of order \(|Z|^{501/2041}\) along
+the stated progressions. [The integer branches](Dec30IXRankProgress.lean)
+and both interpolation identities are checked. The degree estimates,
+one additional prime lift and the local and rank conclusions are paper
+arguments. Producing a rational pair with denominator dividing \(d\)
+is still open. Independent replay and axiom audit passed for 52,338
+proof declarations in 4,400 research modules.
