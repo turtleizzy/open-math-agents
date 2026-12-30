@@ -1979,3 +1979,27 @@ integral representation. Existence in that class remains open.
 Independent source replay audited 61,017 proof declarations across
 5,497 modules. The separate audit of the 5,289 published research
 modules verified 58,497 proof declarations.
+
+## 2026-12-30, detecting a prescribed global noncube
+
+[The progression theorem](Dec30CubeDetect.md) provides arbitrarily
+large primes at which a prescribed rational noncube stays a noncube,
+with the long-period estimate for any positive sequence of at most
+exponential growth. The proof combines a degree-one prime ideal count
+with the two-variable sieve.
+
+[Quadratic division](Dec30CBNextLift.md) gives the full local grid
+from a rational point of a specified slice in the cube-free case.
+The examples also show why that grid need not yield a primitive
+cube lift on the starting conic.
+
+The [slope](Dec30IXTent.md) and [component](Dec30IXPresence.md)
+arguments constrain changes at a cubic. The
+[extreme](Dec30IXExtreme.md) and [monomial](Dec30IXMonomial.md)
+cases give further restrictions. The asymptotic deductions are on
+paper, with their specified finite calculations checked in Lean.
+
+The independent replay audited 61,257 proof declarations across
+5,537 modules. The separate audit for this fork verified 58,737
+proof declarations in its 5,329 research modules. General integral
+solubility remains open.
