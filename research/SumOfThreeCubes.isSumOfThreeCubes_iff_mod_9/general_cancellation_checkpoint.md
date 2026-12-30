@@ -2203,3 +2203,33 @@ The independent replay audited 64,929 proof declarations across
 5,940 modules. The separate audit for this fork verified 62,409
 proof declarations across 5,732 research modules. Constructing
 one such row for every admissible signed level remains open.
+
+## 2026-12-30, verified windows and the affine count
+
+The [one-prime window](Dec30SCritWindow.lean) now holds in Lean.
+Assuming a critical row on a nonrepresented level, at any
+active prime there are arbitrarily large integer scales \(b\)
+where throughout \(2^{660b}\le q\le 2^{670b}\) the shortest
+nonzero vector parallel to the squared coordinates modulo \(q\)
+has cubed size greater than \(q^2/b^{1400000}\), whenever \(q\)
+has a power of this prime of size at least \(2^{650b}\) as a
+divisor.
+
+On the counting side the [homogeneous tail](Dec30SCritTail.lean)
+and [clipped moment](Dec30SCritMoment.lean) now feed into the
+[affine estimate](Dec30LCFinite.lean). The latter proves a
+lower bound of one quarter for a simultaneous separation
+event under the stated finite hypotheses. This includes the
+[extra prime estimate](Dec30LCExtra.lean), each iteration step
+and the averaging over arbitrary finite mixtures of cubes.
+
+The [local argument](Dec30BAAffine.md), [compact group proof](Dec30BAEntropy.md)
+and [prime estimates](Dec30BAInert.md) offer alternatives for
+parts of the density argument. The [third moment extension](Dec30BAMoment.md)
+uses an additional measure classification theorem. All four are
+paper arguments. The full critical implication and the original
+existence question remain open in Lean.
+
+An independent replay audited 65,439 proof declarations in
+5,990 modules. The separate audit for this fork verified
+62,919 proof declarations in 5,782 research modules.
