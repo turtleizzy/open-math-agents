@@ -2086,3 +2086,9 @@ The independent replay audited 62,697 proof declarations in 5,689 modules. The s
 [Local rationality](Dec30QCLocal.md) proves in Lean that on a compatible row of critical growth at a noncube level, a rational relation between the three squared coordinates at a prime forces a rational limit there. Relations at three distinct odd primes force a common integral solution. Whether every admissible level has the required row remains open. [Bounds at two outside directions](Dec30IXJet.md) give a separate restriction on changes of polynomial laws. The cited local inequalities have Lean proofs. Their limiting argument is on paper.
 
 The independent replay audited 63,013 proof declarations in 5,718 modules. The separate audit for this fork verified 60,493 proof declarations across 5,510 research modules.
+
+## 2026-12-30, reciprocal slopes and a coefficient test
+
+[Two reflections](Dec30CBReflect.md) show that positive integers admitting a three-cube solution with \(yz\mid x^2\) have natural density zero. [The finite test](Dec30CBScreen.md) decides local cube conditions on the toric surface over every integral reciprocal slope together. Both results have Lean proofs. [An auxiliary prime](Dec30IXAuxGap.md) restricts coefficient gaps in a product of polynomials. The stated finite reductions are formalized and the characteristic-zero application is on paper.
+
+The independent replay audited 63,294 proof declarations in 5,730 modules. The separate audit for this fork verified 60,774 proof declarations across 5,522 research modules. None of these restrictions rules out unrestricted representations.
