@@ -2035,3 +2035,22 @@ row and center at all admissible levels remains open.
 The independent replay audited 61,732 proof declarations across
 5,594 modules. The separate audit for this fork verified 59,212
 proof declarations in 5,386 research modules.
+
+## 2026-12-30, simultaneous cubic characters and weighted detection
+
+[One prime](Dec30AP.md) rejects strictly more than two thirds of
+any finite positive weight on rational noncube integers. We also
+realize the zero set of any prescribed additive character of cube
+classes on a finite list of units, while keeping the necessary long
+periods for interpolation. The list can be built into the initial
+block of the universal sequence.
+
+[Changing the level](Dec30CBBlock.md) allows arbitrary even products
+from an infinite set of primes for a finite list of mixed toric rows.
+[The bound on pure cubic strings](Dec30IXHinge.md) is a paper
+argument under its two stated hypotheses, with finite steps in Lean.
+
+The independent replay audited 61,944 proof declarations across
+5,616 modules. The separate audit for this fork verified 59,424
+proof declarations in 5,408 research modules. The general three-cube
+conjecture remains open.
