@@ -1699,3 +1699,18 @@ noncube. The existence of the required vectors remains open.
 
 Independent replay and axiom audit passed for 51,497 proof declarations
 in 4,315 research modules.
+
+## 2026-12-30, a pair of integral invariants
+
+[The coefficient test](Dec30Form.md) turns a prescribed first
+coefficient into two polynomial equations in seven integers. With
+nonzero pivot and vanishing quartic, the binary discriminant is an
+integer multiple of the squared pivot. Bounding that multiple
+strictly between zero and two suffices for integral recovery.
+Every primitive triple with nonzero coordinates gives such a
+certificate via a basis adapted to its squared coordinates.
+[The equivalence](Dec30FormTarget.lean) checks against the full
+signed conjecture after allowing a common scale and the two-cube
+case. Producing the coefficients for every required level remains
+open. Independent replay and axiom audit passed for 51,579 proof
+declarations in 4,330 research modules.
