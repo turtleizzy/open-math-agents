@@ -1882,3 +1882,21 @@ isolates the remaining unbalanced case and still needs a general
 construction. Independent replay and axiom audit passed for
 54,819 proof declarations in 4,690 research modules, including
 the downstream modules of the generalized two-prime argument.
+
+## 2026-12-30, quadratic graphs and arithmetic of polynomial families
+
+[Midpoint precision](Dec30IXApex.md) improves the single-prime paper
+argument to growth strictly below \(q^{1.390}\). Combined with
+[the prime-step reduction](Dec30Support.md), it would force a reduced
+center at a noncube level to be integral in this range. The identities
+and finite comparisons are checked in Lean. The asymptotic argument
+is on paper and the smaller representatives have yet to be constructed.
+
+[Polynomial rigidity on the toric cubic](Dec30NXWRigid.md) and
+[the degree forty-two classification](Dec30NXZExact.lean) are
+checked in Lean. Separately, [the 3-adic boundary argument](Dec30QCJetNinety.md)
+gives degree at least 90 for the specified polynomial triples on
+paper, with Lean checks for the local obstruction and arithmetic.
+It does not exclude isolated integral representations.
+Independent replay and axiom audit passed for 55,193 proof
+declarations in 4,727 research modules.
