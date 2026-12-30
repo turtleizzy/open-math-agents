@@ -1714,3 +1714,21 @@ signed conjecture after allowing a common scale and the two-cube
 case. Producing the coefficients for every required level remains
 open. Independent replay and axiom audit passed for 51,579 proof
 declarations in 4,330 research modules.
+
+## 2026-12-30, six quintic sections at three and the lattice at a primitive flag
+
+[Six fixed sections](Dec30QCSix.md) cover all integer levels with
+exactly one factor of three by rational triples integral at three.
+Lean checks the precise congruence criterion for the rotated secant
+and the cover. The degree-five lower bound uses the earlier paper
+argument. [Another family](Dec30QCWidth.md) attains the same width
+on a component over a curve of genus two.
+
+[The index calculation](Dec30NXIndex.md) and the
+[constraint on correcting a row](Dec30NXRigid.md) are checked in Lean.
+[The degree-two exclusion](Dec30IXQuadratic.md) concerns a variable
+level and one polynomial coordinate with zero constant term. Its
+finite-field and polynomial steps are checked, with the geometry on
+paper. These results leave the general integer problem open.
+Independent replay and axiom audit passed for 51,996 proof declarations
+in 4,363 research modules.
