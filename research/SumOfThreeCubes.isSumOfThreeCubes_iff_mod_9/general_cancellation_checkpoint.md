@@ -1900,3 +1900,22 @@ paper, with Lean checks for the local obstruction and arithmetic.
 It does not exclude isolated integral representations.
 Independent replay and axiom audit passed for 55,193 proof
 declarations in 4,727 research modules.
+
+## 2026-12-30, local cubes at six and bounded unitary similitudes
+
+[Two norm steps](Dec30NXSeven.md) give primitive integral points
+on the toric cubic with all three entries individually cubes modulo
+every power of \(3n\), now also at \(n\equiv\pm6\bmod27\). The
+[precise criterion](Dec30NXJGrid.lean) allows a common multiplier
+only in the two classes \(\pm12\bmod27\). The global cube class remains open.
+[The unitary formulation](Dec30QCOrbit.md) gives each ordered solution
+of noncube level an integral conjugating similitude with multiplier
+at most \(2239488 n^2\), and an [exact test](Dec30QCOrbitTest.lean)
+on a single row, including a divisibility condition.
+
+[Transport of quadratic graphs](Dec30IXTransfer.md) gives a paper
+threshold of \(\sqrt{46}/2-2\) for the single-prime argument.
+Lean checks the stated finite comparisons and identities. The
+asymptotic result and the size observation about the similitude
+are on paper. Independent replay and axiom audit passed for
+55,334 proof declarations in 4,747 research modules.
