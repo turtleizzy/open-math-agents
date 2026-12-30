@@ -1732,3 +1732,14 @@ finite-field and polynomial steps are checked, with the geometry on
 paper. These results leave the general integer problem open.
 Independent replay and axiom audit passed for 51,996 proof declarations
 in 4,363 research modules.
+
+## 2026-12-30, inverting the rotated secant
+
+[The inverse test](Dec30Secant.md) gives a ninth-degree equation and
+square divisibility at both ends. At each level modulo 17 there is a
+triple missed by all permutations of the rescaled quintic, even
+with rational inputs. [The lifting theorem](Dec30SecLarge.lean)
+produces arbitrarily large represented levels in every admissible
+progression with such a triple. Other triples of the same level
+remain possible. Independent replay and axiom audit passed for
+52,130 proof declarations in 4,377 research modules.
