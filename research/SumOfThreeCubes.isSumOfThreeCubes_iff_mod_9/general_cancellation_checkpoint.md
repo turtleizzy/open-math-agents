@@ -1743,3 +1743,14 @@ produces arbitrarily large represented levels in every admissible
 progression with such a triple. Other triples of the same level
 remain possible. Independent replay and axiom audit passed for
 52,130 proof declarations in 4,377 research modules.
+
+## 2026-12-30, the exact quintic test
+
+[The descent and norm calculation](Dec30QCBox.md) settle the exceptional
+branch in the inverse test. Suppose the level is neither a cube nor twice
+a cube and has no prime cube factor at a prime congruent to one modulo
+three. For a given ordered integer triple at this level, [membership in
+the rotated quintic](Dec30QCSecChart.lean) is equivalent to a rational
+root of the degree-nine polynomial. Finding an integral triple remains
+open. The independent replay passed for 52,258 proof declarations in
+4,395 research modules.
