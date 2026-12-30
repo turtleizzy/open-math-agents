@@ -2003,3 +2003,20 @@ The independent replay audited 61,257 proof declarations across
 5,537 modules. The separate audit for this fork verified 58,737
 proof declarations in its 5,329 research modules. General integral
 solubility remains open.
+
+## 2026-12-30, a single prime sequence at all signed levels
+
+[A universal sequence](Dec30Monitor.md) gives finite interpolation at
+every admissible nonzero level. On the same sequence, a fixed primitive
+row passing every sufficiently late test gives an integer solution.
+The exact criterion also allows a common cube divisor and the two-cube
+case. Passing from finite interpolation to the criterion remains open.
+
+[Two Pell tests](Dec30CBTurn.md) address individual local cubes at the
+exceptional levels modulo 27. A [resultant bound](Dec30IXExtremeBlock.md)
+on the first intervening law gives a paper restriction on its degree
+and repetition, with finite inequalities checked in Lean.
+
+The independent replay audited 61,436 proof declarations in 5,553
+modules. The separate audit for this fork verified 58,916 proof
+declarations across its 5,345 research modules.
