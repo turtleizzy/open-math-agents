@@ -2054,3 +2054,23 @@ The independent replay audited 61,944 proof declarations across
 5,616 modules. The separate audit for this fork verified 59,424
 proof declarations in 5,408 research modules. The general three-cube
 conjecture remains open.
+
+## 2026-12-30, a finite block with a bound on shared primes
+
+[The weighted sequence](Dec30WT.md) yields simultaneous exponential
+bounds for nontrivial cube classes on every interval of tests.
+A primitive row passing a sufficiently long block relative to
+the gcd of its three pair products gives an integral solution.
+The [exact criterion](Dec30WTWindow.lean) uses the pinned predicate.
+Grids passing arbitrary finite blocks exist, with the trivial class
+optional to exclude. Obtaining the required size bound remains open.
+
+The [slope test](Dec30CBTune.md) covers the whole conic at slope
+\(-1/2\) and allows a correction at a split prime for a family
+of levels. The [width argument](Dec30IXWidth.md) restricts both
+outside orders in pure cubic strings on paper, with finite steps
+verified in Lean.
+
+The independent replay audited 62,140 proof declarations across
+5,634 modules. The separate audit for this fork verified 59,620
+proof declarations in 5,426 research modules.
