@@ -1961,3 +1961,21 @@ in addition to the linked formal results.
 The independent replay audited 60,743 proof declarations in 5,457 modules.
 The separate audit of the fork verified 58,223 proof declarations
 in all 5,249 published research modules at this checkpoint.
+
+## 2026-12-30, long periods and an infinite set of primes
+
+[The sieve](Dec30Sieve.md) supplies arbitrarily large primes in the
+class one at which exceptional divisors of the shift exceed any fixed
+multiple of the square root. It applies to positive sequences of at
+most exponential growth.
+
+[The Pell application](Dec30PellGridInfinite.md) removes the previous
+prime selection hypothesis. For each nonzero admissible level there
+is one infinite set of primes supporting all finite prescriptions of
+the cube multipliers. The grid may simultaneously avoid any finite
+list of rational cube classes, including the class that would give an
+integral representation. Existence in that class remains open.
+
+Independent source replay audited 61,017 proof declarations across
+5,497 modules. The separate audit of the 5,289 published research
+modules verified 58,497 proof declarations.
