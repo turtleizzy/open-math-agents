@@ -2160,3 +2160,22 @@ The independent replay audited 64,723 proof declarations across
 5,897 modules. The separate audit for this fork verified 62,203
 proof declarations across 5,689 research modules. The full
 three-cube conjecture remains open.
+
+## 2026-12-30, collinear sets of short lifts
+
+[Two short directions](Dec30LB.md) gives an explicit Lean reduction
+from one planar and one spatial approximation statement to
+[small second minima](Dec30LBSecond.lean). For a critical row on
+a level with no representation it gives
+[collinearity of entire bounded residue classes](Dec30LBAnywhere.lean)
+at arbitrarily large moduli outside any fixed finite set of primes.
+This includes [arbitrarily long lists at successive multiples](Dec30LBCells.lean).
+The two approximation inputs rely on the earlier paper rigidity
+argument. The [comparable minima refinement](Dec30LBBalance.md)
+is also on paper.
+
+The independent replay audited 64,881 proof declarations across
+5,928 modules. The separate audit for this fork verified 62,361
+proof declarations across 5,720 research modules. The existence
+of a suitable critical row and the general three-cube conjecture
+remain open.
