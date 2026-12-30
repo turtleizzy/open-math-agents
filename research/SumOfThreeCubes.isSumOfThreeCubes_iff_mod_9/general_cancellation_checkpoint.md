@@ -1823,3 +1823,21 @@ of global cube classes while preserving the specified local tests.
 Existence in the trivial global class remains open. Independent
 Lean replay and axiom audit passed for 54,251 proof declarations
 in 4,607 research modules.
+
+## 2026-12-30, crossing the grid of mixed prime powers
+
+For a centered row below exponent \(7/5\), two distinct denominator
+primes with a common unit coordinate force an
+[unbounded connected set of good moduli](Dec30AxesGrid.md).
+At those moduli the shortest projected vector has length
+greater than \(B^{1/2-1/(4m)}\). The [grid proof](Dec30AxesGood.lean)
+uses both primes. [A separate paper argument](Dec30IXBridge.md)
+crosses the gaps at one prime assuming the local laws are linear.
+
+On the toric cubic, a [degree 42 identity](Dec30NXFortyTwo.md)
+gives simultaneous local cube conditions at the primes dividing
+every level divisible by three exactly once, with a common multiplier.
+A [restriction modulo nine](Dec30NXKlein.md) explains a limitation
+of the earlier cyclic polynomial construction. The general signed
+equation is open. Independent replay and axiom audit passed for
+54,504 proof declarations in 4,638 research modules.
