@@ -1856,3 +1856,16 @@ linear laws](Dec30IXBridgeFinal.lean) checks the key arithmetic
 of the [single-prime argument](Dec30IXBridge.md) under its stated
 bounds. Independent replay and axiom audit passed for 54,618 proof
 declarations in 4,654 research modules.
+
+## 2026-12-30, reduction to one denominator prime below exponent 7/5
+
+[The denominator theorem](Dec30Axes.md) proves that a centered row
+with growth exponent strictly below \(7/5\) on a noncube level has
+reduced denominator one or a prime power. On a hypothetical missing
+level the [only remaining denominator](Dec30AxesLast.lean) is a
+positive power of a single prime, and balance fails at that prime
+for every unit first coordinate. [The exact reduction](Dec30AxesTarget.lean)
+thus requires a balance hypothesis only on prime-power denominators.
+It does not give the required general construction. Independent
+replay and axiom audit passed for 54,746 proof declarations in
+4,677 research modules.
