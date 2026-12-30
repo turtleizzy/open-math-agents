@@ -2139,3 +2139,24 @@ The independent replay audited 64,526 proof declarations across
 5,873 modules. The separate audit for this fork verified 62,006
 proof declarations across 5,665 research modules. The full
 three-cube conjecture remains open.
+
+## 2026-12-30, simultaneous bounds on prime-supported windows
+
+[The window theorem](Dec30QCSwell.md) replaces each fixed power loss
+by an exponential in the square root of the logarithm. Under the
+critical height bound and nonrepresentation it controls every
+modulus on the given finite active support in the same windows.
+The [resulting representation criterion](Dec30QCSwellCriterion.lean)
+uses three disjoint finite sets of odd primes and one compatible row.
+Producing such a row with the required failures of the bounds
+remains open.
+
+[Signed midpoint tests](Dec30IXDropPhase.md) give a paper lower
+bound of [41 for an intervening degree](Dec30IXDropJet.md) in
+long pure cubic strings. The linked Lean modules verify the
+specified finite calculations.
+
+The independent replay audited 64,723 proof declarations across
+5,897 modules. The separate audit for this fork verified 62,203
+proof declarations across 5,689 research modules. The full
+three-cube conjecture remains open.
