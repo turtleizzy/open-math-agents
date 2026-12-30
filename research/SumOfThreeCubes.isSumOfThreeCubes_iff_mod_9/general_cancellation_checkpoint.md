@@ -2344,3 +2344,30 @@ a passing row within either size threshold at every admissible level.
 The independent replay audited 66,776 proof declarations in 6,139
 modules. The check restricted to this fork audited 64,256 proof
 declarations in 5,931 research modules.
+
+## 2026-12-30, a finite list of congruences and four classes of primes
+
+[The finite test](Dec30LFDual.md) for a compatible row of height
+\(O(q^{4/3})\) now uses a list generated before choosing a point.
+Simple roots for each primitive direction and each \(B\) exclude
+points in at most \(12^{\omega(B)}\) classes modulo \(B\).
+[One compatible row](Dec30LFFour.md) attains the bound on every
+modulus supported on one of four classes of primes. An extra factor
+\(s\) in the modulus costs \(s^{2/3}\) in the bound. The unrestricted
+existence problem is open.
+
+[The common-pole lower bound](Dec30HAPort.md) applies on a fixed
+finite set of primes, and gives many moduli without this restriction.
+[The two regions](Dec30HAChord.md) remain an example where a choice
+between two rows suffices pointwise.
+[The product argument](Dec30SCritProduct.md) and the
+[first-digit criterion](Dec30SCritDigits.md) are on paper.
+
+[One test sequence](Dec30VTStream.md) for cube classes now works
+on every interval in Lean. [Individual cube tests](Dec30VTSolo.md)
+improve the power in the toric criterion. Producing small enough
+passing rows remains open.
+
+The independent replay audited 67,168 proof declarations in 6,204
+modules. The check restricted to this fork audited 64,648 proof
+declarations in 5,996 research modules.
