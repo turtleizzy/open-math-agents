@@ -1681,3 +1681,21 @@ The notes on the [circulant return](Dec26MACirculant.md) and [Hesse incidences](
 ## 2026-12-30, an unavoidable prime for the quintic chart
 
 [The denominator obstruction](Dec30QCObstruction.md) treats all rational values of both parameters of the quintic formula. At level three, any common denominator prime to three has a prime divisor congruent to 1 modulo three at which 3 is a noncube. Thus the chart misses integral points at every level \(3\cdot 8^d\) even though each level has the triple \((2^d,2^d,2^d)\). The [final theorems](Dec30QCObstruction.lean) and their arithmetic dependencies passed Lean. Independent replay and axiom audit passed for 51,231 proof declarations in 4,283 modules.
+
+## 2026-12-30, Pell orbits and isotropic vectors
+
+[Two cubes in positive characteristic](Dec30IXArtin.md) characterizes
+rational representations of \(X^p-X\) over an algebraically closed field.
+[The local obstruction](Dec30IXTorus.md) and [the integer-value
+argument](Dec30IXPellIntegral.md) explain why a single pair of rational
+functions cannot finish certain Pell constructions. The characteristic
+\(p\) theorem and the linked arithmetic lemmas are checked. Parts of
+the application to Pell orbits remain on paper.
+
+[Isotropic vectors](Dec30NXFlag.md) give a different pointwise test.
+[The exact reduction](Dec30NXCriterion.lean) treats the full signed
+conjecture, using a norm equation and two divisibility tests for each
+noncube. The existence of the required vectors remains open.
+
+Independent replay and axiom audit passed for 51,497 proof declarations
+in 4,315 research modules.
