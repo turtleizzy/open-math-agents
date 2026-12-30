@@ -1942,3 +1942,22 @@ The larger independent replay audited 60,288 proof declarations across
 5,378 modules. A second audit restricted to the 5,136 modules in this
 fork at this checkpoint verified 57,542 proof declarations.
 The general integral implication remains open.
+
+## 2026-12-30, cubic residue counts and three rational limits
+
+[The two-binomial estimate](Dec30PellGrid.md) proves the finite-field
+input of the preceding Pell result. For \(p=3k+1\) prime, \(e>0\)
+and \(10^6 e^2<p\), at least \(p/26\) parameters give simultaneous
+nonzero cubes for the two specified translates.
+
+[Three rational limits](Dec30QCTunnel.md) suffice to force a coherent
+row at the critical growth exponent to encode an integral solution
+at a noncube level. Existence of the required rows remains open.
+A [quadratic pencil](Dec30CBPencil.md) supplies a separate transfer by
+two divisor choices. [Fixed-slope finiteness](Dec30CBFixed.md) and
+the [four-run argument](Dec30IXChain.md) include paper arguments
+in addition to the linked formal results.
+
+The independent replay audited 60,743 proof declarations in 5,457 modules.
+The separate audit of the fork verified 58,223 proof declarations
+in all 5,249 published research modules at this checkpoint.
