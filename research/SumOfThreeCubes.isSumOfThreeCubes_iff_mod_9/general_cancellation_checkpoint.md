@@ -1765,3 +1765,14 @@ one additional prime lift and the local and rank conclusions are paper
 arguments. Producing a rational pair with denominator dividing \(d\)
 is still open. Independent replay and axiom audit passed for 52,338
 proof declarations in 4,400 research modules.
+
+## 2026-12-30, approaching the square test
+
+For each nonzero signed level, [the fractional construction](Dec30NXFraction.md)
+gives rows with \(K=H^2-4j\), \(H\) arbitrarily large and
+\(0<|j|^{13}\le C H^5\). [The theorem](Dec30NXQuantitative.lean)
+allows either sign and gives an additional estimate with prescribed
+divisibility of \(j\). For large \(H\) the constructed \(K\) is strictly
+between consecutive squares. Reaching a square remains open.
+Independent replay and axiom audit passed for 52,439 proof declarations
+in 4,415 research modules.
