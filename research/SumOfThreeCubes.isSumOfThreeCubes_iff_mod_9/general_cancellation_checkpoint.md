@@ -2233,3 +2233,34 @@ existence question remain open in Lean.
 An independent replay audited 65,439 proof declarations in
 5,990 modules. The separate audit for this fork verified
 62,919 proof declarations in 5,782 research modules.
+
+## 2026-12-30, the common multiplier and the signed criterion
+
+[The common multiplier theorem](Dec30LCDensity.md) now follows in
+Lean from the original height condition and the absence of an
+integral representation. At every sufficiently large fixed scale,
+at least a quarter of any finite list of eligible moduli have
+simultaneous separation after multiplication by one common,
+arbitrarily large factor. [The signed criterion](Dec30LCCriterion.lean)
+leaves the construction of a critical row and the stated finite
+density test. The paper argument for the latter uses the
+[affine density theorem](Dec29FXAffineRigid.md).
+
+The [rational anchor construction](Dec30BAAnchor.md) on paper gives
+two fixed rows reaching exponent \(5/4\) with a pointwise choice.
+[Sharpness](Dec30BAAnchorSharp.md), [rare transitions](Dec30BAMixing.md)
+and [the clipped moment](Dec30BATruncated.md) concern limitations of
+this approach and of independent sampling. On the homogeneous side
+see the [verified input summary](Dec30SCritVerified.md) and the paper
+arguments about [finite lists](Dec30SCritMenus.md) and
+[exceptional moduli for a rational center](Dec30SCritDensity.md).
+
+The [independent cube classes](Dec30VT.md) give a separate
+[Lean-verified Pell reduction](Dec30VTFinal.lean) for every fixed
+length, with an [auxiliary quartic family](Dec30VTQuartic.md).
+Forcing the required early hit remains open.
+
+The independent replay audited 66,033 proof declarations in
+6,042 modules. The separate audit for this fork verified 63,513
+proof declarations in 5,834 research modules. The full signed
+three-cubes theorem is unresolved.
