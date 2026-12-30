@@ -2074,3 +2074,9 @@ verified in Lean.
 The independent replay audited 62,140 proof declarations across
 5,634 modules. The separate audit for this fork verified 59,620
 proof declarations in 5,426 research modules.
+
+## 2026-12-30, recurrent gradient bounds and two noncubes
+
+[Recurrent gradient bounds](Dec30QCReturn.md) show that under the critical height bound and independence at one prime, sufficiently short gradient observations at every large depth force an integral representation. [Prime recurrence](Dec30CBSupply.md) proves that a pair of compatible noncube tests in the norm-six construction recurs infinitely often. It gives a family of squarefree levels with both sign corrections available.
+
+The independent replay audited 62,697 proof declarations in 5,689 modules. The separate audit for this fork verified 60,177 proof declarations across 5,481 research modules. The general representation problem remains open.
