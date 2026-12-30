@@ -1919,3 +1919,26 @@ Lean checks the stated finite comparisons and identities. The
 asymptotic result and the size observation about the similitude
 are on paper. Independent replay and axiom audit passed for
 55,334 proof declarations in 4,747 research modules.
+
+## 2026-12-30, simultaneous local conditions and integral constraints
+
+[Common norm equations](Dec30NXCommon.md) hold with one integer \(z\)
+for every finite choice in the stated arrays of coefficients. The proof
+uses a [finite-field estimate](Dec30NXStep.md). The [local pair
+theorem](Dec30NXSync.md) controls the sums of the pairs modulo a chosen
+integer. Equality of the sums with the coefficients is still required for
+a three-cube representation. A separate [Pell construction](Dec30PellGridBlock.lean)
+gives simultaneous conditions on a grid of primitive toric points
+subject to a two-binomial lemma.
+
+[Integral lines](Dec30QCLine.md) provide simultaneous interpolation.
+For a noncube level the [quotient bound](Dec30QCFlux.md) constrains
+linear relations involving the sum of the three coordinates.
+[Width bounds](Dec30IXUpper.md) further restrict changes under the stated
+hypotheses. The asymptotic argument is on paper, with the indicated
+finite inequalities and identities checked in Lean.
+
+The larger independent replay audited 60,288 proof declarations across
+5,378 modules. A second audit restricted to the 5,136 modules in this
+fork at this checkpoint verified 57,542 proof declarations.
+The general integral implication remains open.
