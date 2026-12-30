@@ -1841,3 +1841,18 @@ A [restriction modulo nine](Dec30NXKlein.md) explains a limitation
 of the earlier cyclic polynomial construction. The general signed
 equation is open. Independent replay and axiom audit passed for
 54,504 proof declarations in 4,638 research modules.
+
+## 2026-12-30, simultaneous local cubes at all admissible nonzero levels
+
+[The local criterion](Dec30NXLocal.md) is now equivalent to the
+residue condition for signed nonzero \(n\). On the toric cubic it
+provides one multiplier \(s\equiv 1\bmod n\) coprime to \(3n\),
+equal to one outside \(n\equiv\pm6,\pm12\bmod27\).
+A dense family has all three scaled entries cubic modulo
+\((3n)^k\) for every \(k\), even after excluding finitely many
+global classes of \(A/C\). This leaves open the existence of the
+trivial global class. Separately the [finite comparison of two
+linear laws](Dec30IXBridgeFinal.lean) checks the key arithmetic
+of the [single-prime argument](Dec30IXBridge.md) under its stated
+bounds. Independent replay and axiom audit passed for 54,618 proof
+declarations in 4,654 research modules.
