@@ -2264,3 +2264,26 @@ The independent replay audited 66,033 proof declarations in
 6,042 modules. The separate audit for this fork verified 63,513
 proof declarations in 5,834 research modules. The full signed
 three-cubes theorem is unresolved.
+
+## 2026-12-30, two rows and a limit over finite samples
+
+[The fixed list theorem](Dec30HA.md) is now Lean-verified. For
+every admissible signed integer, two fixed coherent rows attain
+height \(O(q^{5/4})\) with a choice of row at each modulus.
+Given \(k\) positive moduli, one of the first \(k+1\) rows works
+simultaneously at every product of their powers. The construction
+uses the [earlier quadratic chord](Dec29QuadLiftUniversal.lean).
+The [one-prime refinement](Dec30SCritJet.md) is a paper argument.
+
+[The real density test](Dec30LCAverage.md) reduces the required
+limit to uniform distributions on finite sets. The
+[total variation bound](Dec30LCAverage.lean) is uniform over
+functions between zero and one, and the
+[representation theorem](Dec30LCAsymptotic.lean) uses the
+asymptotic density claim as a hypothesis. Proving this claim in
+Lean and constructing one critical row on every admissible level
+remain open. The two-row result permits the selected row to vary.
+
+An independent replay audited 66,118 proof declarations in 6,054
+modules. The separate audit for this fork verified 63,598 proof
+declarations in 5,846 research modules.
