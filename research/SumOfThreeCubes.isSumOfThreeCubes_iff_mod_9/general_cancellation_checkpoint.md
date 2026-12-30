@@ -2287,3 +2287,31 @@ remain open. The two-row result permits the selected row to vary.
 An independent replay audited 66,118 proof declarations in 6,054
 modules. The separate audit for this fork verified 63,598 proof
 declarations in 5,846 research modules.
+
+## 2026-12-30, a finite scalar test for one coherent row
+
+[Finite phase tests](Dec30LF.md) give a Lean-verified equivalence
+with a single coherent row of height \(O(q^{4/3})\). The
+[Fourier argument](Dec30LFLinear.lean) finds a small solution to a
+linear congruence from one-dimensional phase inequalities.
+[Cubic lifting](Dec30LFRadius.lean) and
+[compactness](Dec30LFProfile.lean) give the
+[equivalence](Dec30LFSufficient.lean) at every signed level. The
+density implication remains an explicit assumption of the criterion
+for the original conjecture. A construction passing every finite test
+with one constant on each admissible level remains open.
+
+[Multiple rows at quadratic anchors](Dec30HASharp.md) attain an exact
+power at every sufficiently large multiplicative scale in a family of
+examples. The [grid lemma](Dec30HAGrid.md) gives a way to force a common
+hit under a uniqueness condition. Both results are checked in Lean.
+
+The [sparse criterion](Dec30SCritSparse.md),
+[finite version](Dec30SCritFinite.md) and
+[endpoint characterization](Dec30SCritEndpoint.md) are paper arguments
+depending on the affine density input. They identify a critical
+exceptional count of order \(X^{1/3}\) for a single coherent row.
+
+An independent replay audited 66,422 proof declarations in 6,096
+modules. A separate check of this fork audited 63,902 proof
+declarations in 5,888 research modules.
