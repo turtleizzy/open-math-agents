@@ -1677,3 +1677,7 @@ The notes on the [circulant return](Dec26MACirculant.md) and [Hesse incidences](
 ## 2026-12-30, the fixed-center threshold in Lean
 
 [The complete proof](Dec29Switch.md) shows that a noncube level has an integral center whenever a centered compatible family grows with exponent strictly below \(693/500\). The [exact target equivalence](Dec29SwitchTarget.lean) leaves a single improvement to prove, from the available exponent \(3/2\) to any such smaller rational exponent, which may depend on the level. The construction of a family below that threshold remains open. All 36 new modules passed independent replay. The axiom audit passed for 51,020 proof declarations in 4,269 modules.
+
+## 2026-12-30, an unavoidable prime for the quintic chart
+
+[The denominator obstruction](Dec30QCObstruction.md) treats all rational values of both parameters of the quintic formula. At level three, any common denominator prime to three has a prime divisor congruent to 1 modulo three at which 3 is a noncube. Thus the chart misses integral points at every level \(3\cdot 8^d\) even though each level has the triple \((2^d,2^d,2^d)\). The [final theorems](Dec30QCObstruction.lean) and their arithmetic dependencies passed Lean. Independent replay and axiom audit passed for 51,231 proof declarations in 4,283 modules.
