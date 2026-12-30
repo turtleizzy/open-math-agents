@@ -1776,3 +1776,16 @@ divisibility of \(j\). For large \(H\) the constructed \(K\) is strictly
 between consecutive squares. Reaching a square remains open.
 Independent replay and axiom audit passed for 52,439 proof declarations
 in 4,415 research modules.
+
+## 2026-12-30, the balanced threshold at seven fifths
+
+[The higher degree determinant](Dec30Ladder.md) gives one rational
+function across consecutive prime powers. A height estimate makes
+it linear. For a noncube level, a reduced rational center with
+[balanced projections](Dec30LadderBalanced.lean) at denominator
+primes must be integral if the excess growth exponent is strictly
+below two fifths. [The target module](Dec30LadderTarget.lean)
+checks the resulting equivalence for all signed levels. Establishing
+such an improvement in general is open. Independent replay and
+axiom audit passed for 52,737 proof declarations in 4,446 research
+modules.
