@@ -1,4 +1,4 @@
-import Dec30AxesTiny
+import Dec30AxesInput
 
 /-! A point meeting both axis congruences meets the congruence at the product. -/
 namespace ThreeCubesResearch.Axes
@@ -31,18 +31,18 @@ theorem Plane.join (f : Fixed n D A E T) (a : 0< X) (c : 0< Y) (k : X.Coprime Y)
   rw [mul_pow,Nat.cast_mul]
   exact co.mul_dvd r s
 
-theorem no_tiny (f : Fixed n D A E T) (w : Twin D A E p ℓ) (u : Frozen b D A T)
+theorem no_tiny (f : Fixed n D A E T) (u : Tests A T E b p ℓ)
     (pb : 0< b) {C : ℤ} (c : 1≤ C) :
     ∃ N : ℕ, ∀ X : ℕ, N≤ X → Smooth p ℓ X → ∀ x y : ℤ, (x≠0 ∨ y≠0) →
       |x|≤ C*(X:ℤ)^(m b) → |y|≤ C*(X:ℤ)^(m b) → ¬Plane A T E b X x y := by
   let K := 3+(1+2*(E:ℤ))*C
   have hk : 0≤(1+2*(E:ℤ))*C := by positivity
   have ke : Enough E K C := ⟨c,by unfold K;omega,by unfold K;omega⟩
-  obtain ⟨L,z⟩ := late f w u pb (by have := ke.lo;omega : 0≤ K)
+  obtain ⟨L,z⟩ := u (by have := ke.lo;omega : 0≤ K)
   refine ⟨L+1,fun X s t x y ne a d o => ?_⟩
   have xp : 0< X := by omega
   obtain ⟨cnt,ex⟩ := z X (by omega) t
-  obtain ⟨v,mk⟩ := Switch.mark cnt (by positivity) o
+  obtain ⟨v,mk⟩ := cnt.mark o
   exact Axes.tiny pb f.pos xp ex ke ne mk a d
 
 #print axioms Plane.join

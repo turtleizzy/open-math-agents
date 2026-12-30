@@ -9,7 +9,7 @@ variable {n D : ℤ} {p ℓ E B g b : ℕ} {A W : Vec} {T : ℕ → Vec}
 
 variable {x y u v K : ℤ} {X Y Z L : ℕ}
 
-theorem divide_det (c : Contact n D A W B) (a : Lattice A W B x y)
+theorem divide_det (c : Projection A W B) (a : Lattice A W B x y)
     (d : Lattice A W B u v) : (B:ℤ)∣(x*v-y*u)*coeff A 0 := by
   obtain ⟨r,e⟩ := a
   obtain ⟨s,i⟩ := d
@@ -43,7 +43,7 @@ theorem Thin.at_span (f : Fixed n D A E T) (h : Span p ℓ X Y) (a : 0< Y)
   have m : (Y:ℤ)^(short b)≤(↑(p*ℓ:ℕ):ℤ)^(short b)*(X:ℤ)^(short b) := by exact_mod_cast v
   exact ⟨t.locus.drop f h.pos a h.sub,t.left.trans m,t.right.trans m⟩
 
-theorem direction (c : Contact n D A (atPower T E b X) (X^(depth b)))
+theorem direction (c : Projection A (atPower T E b X) (X^(depth b)))
     (f : Fixed n D A E T) (pb : 0< b)
     (h : Span p ℓ X Y) (i : Span p ℓ X Z) (a : 0< Y) (d : 0< Z)
     (k : 2*((↑(p*ℓ:ℕ):ℤ)^(short b))^2*|coeff A 0| <(X:ℤ))

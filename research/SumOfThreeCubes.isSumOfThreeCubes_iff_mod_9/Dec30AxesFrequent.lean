@@ -13,7 +13,7 @@ def Frequent (A : Vec) (T : ℕ → Vec) (E b p ℓ P : ℕ) (L U V : ℤ) :=
   ∀ R : ℕ, ∃ X : ℕ, R≤ X ∧ Smooth p ℓ X ∧ ∃ d : Sample,
     Recorded A (atPower T E b X) E P b X d ∧ L*d.k=d.g*(U*d.x+V*d.y)
 
-theorem frequent (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T)
+theorem frequent (f : Fixed n D A E T) (w : Primes p ℓ) (l : Tests A T E b p ℓ)
     (pb : 0< b) (a : 4*(p*ℓ)≤ P)
     (o : ∀ Y : ℕ, P< Y → Smooth p ℓ Y → Den A (atPower T E b Y) (Y^(depth b)) P) :
     ∃ L U V : ℤ, 0< L ∧ Frequent A T E b p ℓ P L U V := by
@@ -33,7 +33,7 @@ theorem frequent (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A 
     have r := reg _ (large_common w v (k.trans hy.1)) (scale_smooth _)
     have u := span w v.rev
     rw [comm z y] at u
-    have j := Nat.mul_pos w.left.prime.pos w.right.prime.pos
+    have j := Nat.mul_pos w.left.pos w.right.pos
     exact edge_overlap pb f (by omega) (by omega) r.size r.den
       (span w v) u (xp y) (xp z) (q y hy).2 (q z hz).2
   have save (K : ℤ) (u : 0≤ K) :

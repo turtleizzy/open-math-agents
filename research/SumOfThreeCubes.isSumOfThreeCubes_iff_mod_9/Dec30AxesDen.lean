@@ -8,16 +8,16 @@ variable {n D : ℤ} {p ℓ E B g b : ℕ} {A W : Vec} {T : ℕ → Vec}
 
 variable {X Y P : ℕ} {d : Sample}
 
-theorem fixed_den (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T)
+theorem fixed_den (f : Fixed n D A E T) (w : Primes p ℓ) (l : Tests A T E b p ℓ)
     (pb : 0< b) (U : ℕ) :
     ∃ P : ℕ, U< P ∧ ∀ X : ℕ, P< X → Smooth p ℓ X →
       Den A (atPower T E b X) (X^(depth b)) P := by
-  obtain ⟨N,k⟩ := no_tiny f w l pb (le_refl 1)
+  obtain ⟨N,k⟩ := no_tiny f l pb (le_refl 1)
   let h := U+N+1
   let e := h*depth b
   have dep := (scale_eqs pb).1
-  have hp := w.left.prime
-  have hq := w.right.prime
+  have hp := w.left
+  have hq := w.right
   have pp := hp.pos
   have pq := hq.pos
   have big (r : ℕ) (v : r.Prime) : h< r^h :=

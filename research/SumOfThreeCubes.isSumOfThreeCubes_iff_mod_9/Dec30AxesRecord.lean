@@ -10,7 +10,7 @@ variable {P X : ℕ} {x y K : ℤ}
 
 theorem sample (pb : 0< b) (ep : 0< E) (xp : 0< X) (e : Excellent A T E b X)
     (h : Den A (atPower T E b X) (X^(depth b)) P)
-    (c : Contact n D A (atPower T E b X) (X^(depth b)))
+    (c : Projection A (atPower T E b X) (X^(depth b)))
     (u : Unavailable b A (atPower T E b X) E X K)
     (t : Enough E K (Ladder.width (order b) P))
     (a : IsCoprime x y) (l : Plane A T E b X x y)
@@ -19,7 +19,7 @@ theorem sample (pb : 0< b) (ep : 0< E) (xp : 0< X) (e : Excellent A T E b X)
     ∃ d : Sample, d.x=x ∧ d.y=y ∧ Recorded A (atPower T E b X) E P b X d := by
   have v := h.avoid x y a l
   have nz : x≠0 := fun f => v (by rw [f];exact dvd_zero _)
-  obtain ⟨z,mk⟩ := Switch.mark c (by positivity) l
+  obtain ⟨z,mk⟩ := c.mark l
   obtain ⟨G,k,g,v1,v2,eq⟩ := stamp pb u t ep xp (Or.inl nz) mk r s
   let d : Sample := ⟨x,y,G,k⟩
   refine ⟨d,rfl,rfl,⟨l,z,mk,?_⟩,v,a,?_,max_le r s,g,v1,v2⟩
@@ -31,17 +31,17 @@ theorem sample (pb : 0< b) (ep : 0< E) (xp : 0< X) (e : Excellent A T E b X)
   rw [show depth b=short b+side b by unfold depth short side;omega,pow_add]
   exact mul_le_mul_of_nonneg_right (w.trans (by have := height_nn d;omega)) (by positivity)
 
-theorem samples (w : Twin D A E p ℓ) (pb : 0< b) (xp : 0< X)
+theorem samples (w : Primes p ℓ) (pb : 0< b) (xp : 0< X)
     (ep : 0< E) (s : Smooth p ℓ X) (u : 4*(p*ℓ)≤ P) (e : Excellent A T E b X)
     (h : Den A (atPower T E b X) (X^(depth b)) P)
-    (c : Contact n D A (atPower T E b X) (X^(depth b)))
+    (c : Projection A (atPower T E b X) (X^(depth b)))
     (z : Unavailable b A (atPower T E b X) E X K)
     (t : Enough E K (Ladder.width (order b) P)) :
     ∃ f : Slots (order b) → Sample, Distinct f ∧ ∀ i, Recorded A (atPower T E b X) E P b X (f i) := by
   obtain ⟨a,d,k,l,⟨F⟩⟩ := basis pb xp e
   have bp : 0< X^(depth b) := by positivity
-  have hp := w.left.prime
-  have hq := w.right.prime
+  have hp := w.left
+  have hq := w.right
   obtain ⟨j,o,r1,r2⟩ := select F.toBlockBasis k hp hq w.apart bp
   let x (i : Slots (order b)) := F.x+run p ℓ j i*F.u
   let y (i : Slots (order b)) := F.y+run p ℓ j i*F.v

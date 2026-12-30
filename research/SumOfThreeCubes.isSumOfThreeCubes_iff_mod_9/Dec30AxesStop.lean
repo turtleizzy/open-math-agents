@@ -31,14 +31,14 @@ theorem deny (pb : 0< b) (l : 0< L) (c : 0< C)
       (mul_le_mul_of_nonneg_left u (abs_nonneg _)) (mul_le_mul_of_nonneg_left v (abs_nonneg _)))
 
 theorem stop (pb : 0< b) (l : 0< L) (pp : 0< P) (xp : 0< X)
-    (e : Den A W (X^(depth b)) P) (c : Contact n D A W (X^(depth b)))
+    (e : Den A W (X^(depth b)) P) (c : Projection A W (X^(depth b)))
     (u : Unavailable b A W E X ((P:ℤ)^2*(L+(|U| +|V|))))
     (a : Exact A W (X^(depth b)) L U V) : False := by
   obtain ⟨d,z,k,t,f⟩ := a
   obtain ⟨x,y,nz,r,s,lat⟩ := square_grid _ (show 0< X^(2*m b) by positivity) A W
   rw [←half_depth] at lat
   rw [Nat.cast_pow] at r s
-  obtain ⟨v,h⟩ := Switch.mark c (by positivity) lat
+  obtain ⟨v,h⟩ := c.mark lat
   have q := spread e k t (bare_tag (d:=⟨x,y,1,v⟩) lat h) f
   have bnd : (X:ℤ)^(2*m b)≤(X:ℤ)^(side b) := pow_le_pow_right₀ (by omega) (Nat.le_succ _)
   exact deny pb l (by positivity) u nz h (r.trans bnd) (s.trans bnd) q

@@ -13,7 +13,7 @@ def Exact (A W : Vec) (B : ℕ) (L U V : ℤ) :=
   ∃ d : Sample, ∃ z : ℤ, IsCoprime d.x d.y ∧ Tag A W B (bare d z) ∧
     (B:ℤ)∣L*z-(U*d.x+V*d.y)
 
-theorem pure (f : Fixed n D A E T) (w : Twin D A E p ℓ) (pb : 0< b)
+theorem pure (f : Fixed n D A E T) (w : Primes p ℓ) (pb : 0< b)
     (a : Frequent A T E b p ℓ P L U V) (N : ℕ) :
     ∃ Y : ℕ, N< Y ∧ Smooth p ℓ Y ∧ Exact A (atPower T E b Y) (Y^(depth b)) L U V := by
   let e := N*depth b
@@ -33,9 +33,9 @@ theorem pure (f : Fixed n D A E T) (w : Twin D A E p ℓ) (pb : 0< b)
     have delta := (Nat.pow_dvd_pow_iff (scale_eqs pb).1.ne').mp yx
     exact ⟨r^N,big,c,d,z,v.primitive,(bare_tag (d:=d) v.tag.lat mk).lower yx
       (at_common f ((Nat.zero_le _).trans_lt big) xp delta),(Int.natCast_dvd_natCast.mpr bq).trans j⟩
-  rcases side_of_large w.left.prime.pos w.right.prime.pos t l with x|x
-  · exact aux p w.left.prime ⟨N,0,by simp⟩ x
-  · exact aux ℓ w.right.prime ⟨0,N,by simp⟩ x
+  rcases side_of_large w.left.pos w.right.pos t l with x|x
+  · exact aux p w.left ⟨N,0,by simp⟩ x
+  · exact aux ℓ w.right ⟨0,N,by simp⟩ x
 
 #print axioms pure
 

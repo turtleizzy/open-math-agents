@@ -1869,3 +1869,16 @@ thus requires a balance hypothesis only on prime-power denominators.
 It does not give the required general construction. Independent
 replay and axiom audit passed for 54,746 proof declarations in
 4,677 research modules.
+
+## 2026-12-30, one exceptional prime and a prime progression step
+
+[The support theorem](Dec30Support.md) proves that on a noncube
+level below exponent \(7/5\), at most one prime can have a power
+where the row differs from its rational center, even if several
+primes divide the progression step. After reducing a nonintegral
+center we can take the step to be the unique prime in its
+denominator. The [signed reduction](Dec30SupportTarget.lean)
+isolates the remaining unbalanced case and still needs a general
+construction. Independent replay and axiom audit passed for
+54,819 proof declarations in 4,690 research modules, including
+the downstream modules of the generalized two-prime argument.

@@ -17,10 +17,10 @@ theorem Thin.wide (t : Thin A T E b X x y) (xp : 0< X) :
 def Large (A : Vec) (T : ℕ → Vec) (E b p ℓ N : ℕ) (s : Site) :=
   N≤ rad s ∧ Excellent A T E b (scale p ℓ s)
 
-theorem travel (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T)
+theorem travel (f : Fixed n D A E T) (w : Primes p ℓ) (l : Tests A T E b p ℓ)
     (pb : 0< b) (N : ℕ) : ∃ M : ℕ, N≤ M ∧ Unbounded (Large A T E b p ℓ M) := by
   obtain ⟨H,r⟩ := apart f w l pb
-  obtain ⟨J,t⟩ := late f w l pb (le_refl 0)
+  obtain ⟨J,t⟩ := l (le_refl 0)
   let U := 2*((↑(p*ℓ:ℕ):ℤ)^(short b))^2*|coeff A 0|
   let L := U.natAbs+1+N+H+J
   let M := L+2

@@ -15,7 +15,7 @@ structure Regular (A : Vec) (T : ℕ → Vec) (E b P X : ℕ) : Prop where
   points : Excellent A T E b X →
     ∃ f : Slots (order b) → Sample, Distinct f ∧ ∀ i, Recorded A (atPower T E b X) E P b X (f i)
 
-theorem regular (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T)
+theorem regular (f : Fixed n D A E T) (w : Primes p ℓ) (l : Tests A T E b p ℓ)
     (pb : 0< b) (a : 4*(p*ℓ)≤ P)
     (o : ∀ Y : ℕ, P< Y → Smooth p ℓ Y → Den A (atPower T E b Y) (Y^(depth b)) P) :
     ∃ N : ℕ, ∀ X : ℕ, N≤ X → Smooth p ℓ X → Regular A T E b P X := by
@@ -27,7 +27,7 @@ theorem regular (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T
   have t : Enough E K C := ⟨cp,by unfold K;omega,
     by unfold K;omega⟩
   obtain ⟨J,h⟩ := room_late (P:ℤ) P b E
-  obtain ⟨L,r⟩ := late f w l pb kp
+  obtain ⟨L,r⟩ := l kp
   refine ⟨P+J+L+1,fun X z s => ?_⟩
   obtain ⟨c,u⟩ := r _ (by omega) s
   have d := o X (by omega) s

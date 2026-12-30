@@ -32,11 +32,11 @@ theorem room_width (pp : 0< p) (pq : 0<ℓ) (pb : 0< b) (c : 4*(p*ℓ)≤ P)
       (mul_le_mul_of_nonneg_right e rn))
 
 theorem run_area {u v : ℤ} (k : x*v-y*u=(B:ℤ))
-    (w : Twin D A E p ℓ) (s : Smooth p ℓ B)
+    (w : Primes p ℓ) (s : Smooth p ℓ B)
     (l : Clean p (x+(j:ℤ)*u) (y+(j:ℤ)*v))
     (r : Clean ℓ (x+(j:ℤ)*u) (y+(j:ℤ)*v)) (i : ℕ) :
     IsCoprime (x+run p ℓ j i*u) (y+run p ℓ j i*v) := by
-  refine smooth_clean w.left.prime w.right.prime s (u:=u) (v:=v)
+  refine smooth_clean w.left w.right s (u:=u) (v:=v)
     (by linear_combination k) ?_ ?_
   · rw [run,add_mul,add_mul,←add_assoc,←add_assoc]
     exact l.stay (dvd_mul_of_dvd_left (Int.natCast_dvd_natCast.mpr (dvd_mul_right _ _)) _)

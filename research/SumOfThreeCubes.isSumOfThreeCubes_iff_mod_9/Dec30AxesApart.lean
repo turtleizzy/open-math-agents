@@ -35,21 +35,21 @@ theorem big_after {N k : ℕ} (hp : p.Prime) (h : p^(depth b)*N^(depth b)≤ X)
   (Nat.pow_le_pow_iff_left bp.ne').mp
     (le_of_mul_le_mul_left (h.trans v) (pow_pos hp.pos _))
 
-theorem apart (f : Fixed n D A E T) (w : Twin D A E p ℓ) (l : Frozen b D A T)
+theorem apart (f : Fixed n D A E T) (w : Primes p ℓ) (l : Tests A T E b p ℓ)
     (pb : 0< b) : ∃ M : ℕ, ∀ i j : ℕ, M≤ p^i → ∀ x y u v : ℤ,
     (x≠0 ∨ y≠0) → (u≠0 ∨ v≠0) →
     Plane A T E b (p^i) x y → Plane A T E b (ℓ^j) u v →
     |x|≤((p:ℤ)^i)^(2*m b) → |y|≤((p:ℤ)^i)^(2*m b) →
     |u|≤((ℓ:ℤ)^j)^(2*m b) → |v|≤((ℓ:ℤ)^j)^(2*m b) → x*v≠y*u := by
-  have hp := w.left.prime
-  have hq := w.right.prime
+  have hp := w.left
+  have hq := w.right
   have pp := hp.pos
   have pq := hq.pos
   let C := (p:ℤ)^(depth b)+(ℓ:ℤ)^(depth b)
   have cp : 0< C := by unfold C;positivity
   have cl : (p:ℤ)^(depth b)≤ C := le_add_of_nonneg_right (by positivity)
   have cr : (ℓ:ℤ)^(depth b)≤ C := le_add_of_nonneg_left (by positivity)
-  obtain ⟨N,z⟩ := no_tiny f w l pb (show 1≤ C from cp)
+  obtain ⟨N,z⟩ := no_tiny f l pb (show 1≤ C from cp)
   let r := p^(depth b)*N^(depth b)
   refine ⟨r,fun i j a x y u v xy uv left right ax ay au av h => ?_⟩
   obtain ⟨d,e,g,dn,k,rfl,rfl⟩ := primitive xy

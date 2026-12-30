@@ -25,11 +25,11 @@ theorem remove (h : 0< B) (s : (B:ℤ)∣r*(D:ℤ)) (c : 0< r) :
   simpa [abs_of_pos c] using k
 
 theorem escape_factor (pb : 0< b) (xp : 0< X) (s : Smooth p ℓ X)
-    (w : Twin D A E p ℓ) (a : Recorded A W E P b X d)
+    (w : Primes p ℓ) (a : Recorded A W E P b X d)
     {R : ℤ} (k : (↑(X^(depth b):ℕ):ℤ)∣d.g*R) :
     ∃ q : ℕ, q∣X^(depth b) ∧ Smooth p ℓ q ∧ (q:ℤ)∣R ∧ X≤ q*E := by
   obtain ⟨q,t,c,v⟩ := remove (by positivity) k a.gp
-  refine ⟨q,t,piece w.left.prime w.right.prime (s.pow _) t,c,?_⟩
+  refine ⟨q,t,piece w.left w.right (s.pow _) t,c,?_⟩
   have u := v.trans (mul_le_mul_of_nonneg_left a.gb (by positivity))
   rw [Nat.cast_pow,←mul_assoc] at u
   have j : cap b+1≤ depth b := by have := scales pb;unfold cap depth;omega

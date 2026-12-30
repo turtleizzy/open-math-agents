@@ -36,14 +36,14 @@ theorem ref_of_gcd {a : ℤ} (hd : Int.gcd (B:ℤ) a∣P) : ∃ v : ℤ, (B:ℤ)
   refine ⟨k*Int.gcdB (B:ℤ) a,k*Int.gcdA (B:ℤ) a,?_⟩
   linear_combination i+k*w
 
-theorem common_ref (w : Twin D A E p ℓ) (s : Smooth p ℓ B)
+theorem common_ref (w : Primes p ℓ) (s : Smooth p ℓ B)
     (pl : p^h∣B → ¬(↑(p^h:ℕ):ℤ)∣slope A W 1)
     (ql : ℓ^h∣B → ¬(↑(ℓ^h:ℕ):ℤ)∣slope A W 1) :
     ∃ v : ℤ, (B:ℤ)∣(↑(p^h*ℓ^h:ℕ):ℤ)-v*slope A W 1 := by
   apply ref_of_gcd
   have d := Int.natCast_dvd_natCast.mp (Int.gcd_dvd_left (B:ℤ) (slope A W 1))
   have e := Int.gcd_dvd_right (B:ℤ) (slope A W 1)
-  rcases choose_side (i:=h) (j:=h) (piece w.left.prime w.right.prime s d) with r|r|r
+  rcases choose_side (i:=h) (j:=h) (piece w.left w.right s d) with r|r|r
   · exact (pl (r.trans d) ((Int.natCast_dvd_natCast.mpr r).trans e)).elim
   · exact (ql (r.trans d) ((Int.natCast_dvd_natCast.mpr r).trans e)).elim
   · exact r
