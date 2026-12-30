@@ -33,11 +33,11 @@ The terminal denominator of \(A\), if active, is also a pure \(X\)-power by the 
   L &\text{inactive}&2m&m .
 \end{array}                                                       \tag{2}
 \]
-We use \(L\) for the type only when it cannot be confused with the real slope. The degree relation on the right is \(3e=a+b-1\), and \(e\le m\). If \(k,u\) are the initial \(Y\)-order and terminal \(X\)-order of the residual of \(P\), respectively, Switch gives
+We use \(L\) for the type only when it cannot be confused with the real slope. The degree relation on the right is \(3e=a+b-1\), and \(e\le a\) by (5) of Switch. If \(k,u\) are the initial \(Y\)-order and terminal \(X\)-order of the residual of \(P\), respectively, Switch gives
 \[
         a\ge5,\quad 3k\le2a,\quad 2u\ge a,\quad e\ge3u-a+1.        \tag{3}
 \]
-For the degree lower bound one can also check \(k>a/2+1/4,\ 3k\le2a\) and \(3u+1\le2a\) in degrees one through four. The small degree \(a=5\) is then excluded here by \(3u-a+1\le m\).
+For the degree lower bound one can also check \(k>a/2+1/4,\ 3k\le2a\) and \(3u+1\le2a\) in degrees one through four. We also have \(3u-a+1\le m\) even in the boundary case \(e=a\). In this case \(D_P F_R\) has \(X\)-order \(m\), since the initial \(F_R\) has index zero by (8) of Switch and our initial index hypothesis. Thus \(F_P D_R\) must have that same order, which is at least \(3u-a+1\). This excludes \(a=5\).
 
 ## A bound on the projected denominator
 
@@ -55,6 +55,8 @@ Consider the determinant of this projected pair against \(A\), dividing by the c
                  \lambda_A=m-3/4,                               \tag{5}
 \]
 where \(f_A\) and \(x_A\le E_A\) denote the incoming multiplicity and coverage for \(A\). Indeed the determinant before removing the content of \(A\) gained \(f_A x_A+E_A\) by transport, and \(A\) gained \((\lambda_A+1)E_A\). This argument applies even if cancellation occurs between the products.
+
+Here \(f_A>m\). Otherwise the two coverage fractions at \(A\) sum to at least \((m-3/4)/m+(m-1/4)/m>7/4\), contrary to [Nine](Dec30IXNine.md). In particular the incoming cubic is strictly past its cap whenever (5) is at most \(E_A\).
 
 * If \(z<E_A\), the first product controls the determinant. Its separately normalized leading reduction has a nonzero pure \(X\)-coefficient, since the transported incoming cubic is at or beyond saturation. Thus the separately normalized \(D_A\) also has this coefficient.
 * If the determinant has order \(E_A\), the incoming factor is **strictly** beyond saturation. Indeed \(x_A=E_A\) in (5) would give \(f_A=m+1/4\), impossible. Thus at order \(E_A\) this determinant is a pure \(X\)-power. The same description with the zero polynomial holds at this order if the actual order is greater.
@@ -107,13 +109,15 @@ If \(e=m\), the type at \(b\) must be \(S\). In fact then \(b=2m\). If its outgo
 \]
 since \(m\ge5\). This contradicts the cubic overlap estimate of [Nine](Dec30IXNine.md). That estimate applies to cubics in any fixed degree bound. They are physically distinct across this run, since transporting either cubic costs at least half the run length in height.
 
+If \(e=a\), then \(b=2a+1\) is odd, so the next type must be \(S\), and \(b>2m\ge d\).
+
 For a step starting at type \(S\), (2), (3) imply \(b>d\). If the target type is \(L\), the previous paragraph gives \(e<m\). Both multiplicities are then strictly below \(m\), and the preceding terminal denominator has \(Y\)-order zero. Formula (4) of Tent gives
 \[
               e=5u-2a+1\ge(a+7)/2.
 \]
 Thus \(e\le a-2\) gives \(a\ge11\) and \(b=3e-a+1\ge(a+23)/2\ge17\).
 
-For a step starting at type \(L\), one has \(b\le d\), with equality precisely at \(e=m\). A strict decrease requires \(d\le16\) by (6), and an equality must go to type \(S\).
+For a step starting at type \(L\) with \(e\le m\), one has \(b\le d\), with equality precisely at \(e=m\). A strict decrease requires \(d\le16\) by (6), and an equality must go to type \(S\).
 
 Consequently the integer
 \[
@@ -123,7 +127,7 @@ Consequently the integer
        2d+1 &\text{type }S
      \end{cases}
 \]
-strictly increases at each step. It lies between \(-D_*\) and \(2D_*+1\). This gives at most \(3D_*+1\) steps between positive runs once the bounded number of end runs has been discarded. The [finite path calculation](Dec30IXHingePath.lean) verifies the increase and this length bound.
+strictly increases at each step. It lies between \(-D_*\) and \(2D_*+1\). This gives at most \(3D_*+1\) steps between positive runs once the bounded number of end runs has been discarded. The [finite path calculation](Dec30IXHingePath.lean) verifies the increase and this length bound for \(e\le m\). The additional case \(e=a\) is checked in [DelayEdge](Dec30IXDelayEdge.lean).
 
 ## Verification scope
 

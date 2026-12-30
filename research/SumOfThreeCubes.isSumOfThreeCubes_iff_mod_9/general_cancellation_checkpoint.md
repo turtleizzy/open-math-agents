@@ -2092,3 +2092,29 @@ The independent replay audited 63,013 proof declarations in 5,718 modules. The s
 [Two reflections](Dec30CBReflect.md) show that positive integers admitting a three-cube solution with \(yz\mid x^2\) have natural density zero. [The finite test](Dec30CBScreen.md) decides local cube conditions on the toric surface over every integral reciprocal slope together. Both results have Lean proofs. [An auxiliary prime](Dec30IXAuxGap.md) restricts coefficient gaps in a product of polynomials. The stated finite reductions are formalized and the characteristic-zero application is on paper.
 
 The independent replay audited 63,294 proof declarations in 5,730 modules. The separate audit for this fork verified 60,774 proof declarations across 5,522 research modules. None of these restrictions rules out unrestricted representations.
+
+## 2026-12-30, a sequence attaining critical height on finite sets
+
+[Logarithmically many rows](Dec30RN.md) suffice for each group of
+at most \(k\) positive moduli up to \(2^j\). One of the first \(j\)
+rows works throughout the group with cubed norm at most \(E_k q^4\).
+The [exact equivalence](Dec30RNShort.lean) with admissibility holds
+for all signed integers. The same infinite sequence serves every
+\(k\), and for nonzero targets [the exceptional fraction](Dec30RNTariff.lean)
+can be made arbitrarily small by increasing the constant.
+
+[Simultaneous recurrence](Dec30QCLeap.md) gives restrictions on any
+single row of critical growth if the target has no representation.
+Over every fixed finite support of irrational local points, intervals
+of mixed moduli have a uniform power lower bound on nonzero gradient
+observations with exponent arbitrarily close to one half.
+
+The [spacing](Dec30IXSpacing.md), [delayed drop](Dec30IXDelay.md) and
+[contact](Dec30IXContact.md) notes are paper arguments with finite
+steps in Lean. The [pure string argument](Dec30IXHinge.md) now includes
+the equality case of the multiplicity bound.
+
+The independent replay audited 64,075 proof declarations in 5,845
+modules. The separate audit for this fork verified 61,555 proof
+declarations across its 5,637 research modules. The general integral
+representation problem remains open.
