@@ -1789,3 +1789,13 @@ checks the resulting equivalence for all signed levels. Establishing
 such an improvement in general is open. Independent replay and
 axiom audit passed for 52,737 proof declarations in 4,446 research
 modules.
+
+## 2026-12-30, the two-thirds scale at fixed error
+
+[The polynomial theorem](Dec30IXCusp.md) rules out nonconstant
+\(Y^3-n=(X+Z-e)(X^2-XZ+Z^2)\) at constant error with
+\(3\deg Z\le2\deg Y\) whenever an odd prime has valuation of \(n\)
+outside \(3\mathbb Z\). [The degree restrictions](Dec30IXCuspBalanced.lean)
+are checked. Finiteness of the integer rows in a fixed width at this
+scale is a paper argument. Independent replay and axiom audit passed
+for 52,812 proof declarations in 4,451 research modules.
