@@ -2315,3 +2315,32 @@ exceptional count of order \(X^{1/3}\) for a single coherent row.
 An independent replay audited 66,422 proof declarations in 6,096
 modules. A separate check of this fork audited 63,902 proof
 declarations in 5,888 research modules.
+
+## 2026-12-30, agreement away from a finite prime set
+
+[The chord construction](Dec30HAChordSelector.lean) gives two rows at
+each admissible signed level. They agree at every prime power outside
+the support of one squarefree number with all prime factors above any
+prescribed starting bound. A pointwise choice attains \(O(q^{4/3})\)
+and is compatible on each of two regions. Compatibility across the
+regions at the exceptional primes remains open. The
+[sharp quadratic estimates](Dec30HAPoles.md) now require only two
+denominator primes per row in the multiple-row result.
+
+[The paper pair](Dec30SCritPair.md) uses one exceptional prime.
+[The common-prime criterion](Dec30SCritCommon.md) explains what extra
+control over each separate row would suffice. The
+[uniform estimate](Dec30SCritUniform.md), [moment bounds](Dec30SCritMoment.md)
+and [logarithmic obstruction](Dec30SCritFifth.md) are also paper
+arguments. The implications for arbitrary rows use the affine input.
+
+For primitive toric rows, [the smallest gcd](Dec30VTEarly.md)
+bounds the number of required prime tests along one sequence. The
+[polynomial coding result](Dec30VTLog.md) gives a power saving in
+terms of the support of the cube class. Its finite version and the
+gcd criterion are Lean verified. There is no construction yet of
+a passing row within either size threshold at every admissible level.
+
+The independent replay audited 66,776 proof declarations in 6,139
+modules. The check restricted to this fork audited 64,256 proof
+declarations in 5,931 research modules.
