@@ -2020,3 +2020,18 @@ and repetition, with finite inequalities checked in Lean.
 The independent replay audited 61,436 proof declarations in 5,553
 modules. The separate audit for this fork verified 58,916 proof
 declarations across its 5,345 research modules.
+
+## 2026-12-30, finite precision at the critical exponent
+
+[The effective integrality theorem](Dec30QCPatch.md) recovers a triple
+from one bounded rational center at finitely many moduli, conditional
+on a compatible row with growth of order \(q^{4/3}\) beyond the
+stated threshold. For an unrepresented level, all sufficiently short
+gradient vectors in the indicated interval of moduli satisfy a joint
+affine rank bound. The [criterion](Dec30QCPatchCriterion.lean) uses
+the pinned signed three-cube predicate. The existence of the required
+row and center at all admissible levels remains open.
+
+The independent replay audited 61,732 proof declarations across
+5,594 modules. The separate audit for this fork verified 59,212
+proof declarations in 5,386 research modules.
