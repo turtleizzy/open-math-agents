@@ -2501,3 +2501,24 @@ cases of the Pell tests from the additional paper estimates.
 The independent replay audited 68,330 proof declarations in 6,339
 modules. The check restricted to this fork audited 65,810 proof
 declarations in 6,131 research modules.
+
+## 2026-12-31, one opening modulus and a second list
+
+[The explicit two-batch criterion](Dec31AC.md) is equivalent
+in Lean to signed three-cubes representation. One chooses the first
+triple at a squarefree modulus, then handles any list of at most
+the number of primes through the stated cutoff plus two.
+The cutoff is linear in the logarithm of the scale. The height is
+smaller than the four-thirds power by a factor of order the
+four-thirds power of the logarithm.
+
+The proof uses [finite reconstruction at arbitrary moduli](Dec31ACRead.lean),
+[the prime-power test](Dec31ACPole.lean) and
+[an explicit estimate for the product of primes](Dec31ACMass.lean).
+[The final Lean theorem](Dec31ACCriterion.lean) states what remains
+open. For each admissible integer, one needs the prescribed answers
+at just one allowed scale.
+
+The independent replay audited 68,575 proof declarations in 6,371
+modules. The check restricted to this fork audited 66,055 proof
+declarations in 6,163 research modules.
