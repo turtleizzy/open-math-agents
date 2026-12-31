@@ -2454,3 +2454,31 @@ This concerns only those specified rows at their respective levels.
 The independent replay audited 67,990 proof declarations in 6,301
 modules. The check restricted to this fork audited 65,470 proof
 declarations in 6,093 research modules.
+
+## 2026-12-31, shared coordinates and adaptive tests
+
+[Two rows](Dec31Shared.md) and [their finite comparisons](Dec31Digits.md)
+give paper criteria for a signed representation. Lean checks
+[the obstruction at a pole](Dec31SHPole.lean) and
+[the bound of three primes](Dec31SHMain.lean) under the stated
+finite hypotheses. Constructing rows satisfying the comparisons
+and both height requirements at every admissible level remains open.
+
+The paper arguments on [prescribed moduli](Dec30SCritLogTests.md)
+and [a fixed gain](Dec30SCritLogGain.md) allow
+[separate rows](Dec30SCritLinked.md) with
+[a single residue exclusion](Dec30SCritDigit.md).
+See [the adaptive test](Dec31FRGame.md) for a different criterion,
+using [the index argument](Dec31FRIndex.md) and
+[the prime window](Dec31FRWindow.md). The
+[common factor](Dec31FRTag.md) and [query bound](Dec31FRQuota.md)
+handle omissions. The dynamical inputs and full reductions
+have no combined Lean verification.
+
+For a separate calculation on [the companion point](Dec31FRCompanion.md)
+Lean checks the integral factorization and the smoothness argument
+for the plane quartic.
+
+The independent replay audited 68,075 proof declarations in 6,315
+modules. The check restricted to this fork audited 65,555 proof
+declarations in 6,107 research modules.
