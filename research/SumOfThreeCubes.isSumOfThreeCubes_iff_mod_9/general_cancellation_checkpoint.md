@@ -2401,3 +2401,30 @@ conditions for both rows at all admissible levels is still missing.
 The independent replay audited 67,510 proof declarations in 6,245
 modules. The check restricted to this fork audited 64,990 proof
 declarations in 6,037 research modules.
+
+## 2026-12-31, two directions and small residues
+
+[LG.transport](Dec30LGTransport.md) is verified in Lean for all
+nonzero signed levels. At a deep initial modulus and under the
+stated fixed saving at its multiples, one shortest vector reads
+all moduli through \(Y\). The argument treats both the isolated
+direction and the plane case with maximum norms and the original
+gradient. It does not supply the required row.
+
+The [power estimates](Dec30SCritPowerBits.md) yield a
+[one-prime criterion](Dec30SCritOne.md) for a finite list of
+rows, with a [sparse version](Dec30SCritThin.md). The
+[six-row construction](Dec30SCritPairwise.md) gets strong
+agreement for each pair separately. These are paper results
+using the earlier dynamical arguments.
+
+[The quartic shape calculation](Dec30VTShape.md) classifies a
+two-label identity. The [moving-level example](Dec30VTFork.md)
+has one exact cube and lifts of all three entries modulo every
+power of \(3n\). Its prescribed rational cube class obstructs
+a global lift of that particular row.
+
+The independent replay audited 67,836 proof declarations in 6,286
+modules. The check restricted to this fork audited 65,316 proof
+declarations in 6,078 research modules. The original unrestricted
+claim remains open.
