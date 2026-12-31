@@ -2428,3 +2428,29 @@ The independent replay audited 67,836 proof declarations in 6,286
 modules. The check restricted to this fork audited 65,316 proof
 declarations in 6,078 research modules. The original unrestricted
 claim remains open.
+
+## 2026-12-31, a finite family of three-hit tests
+
+[One base and one child for each small prime](Dec31FRStar.md)
+gives a Lean equivalence to representation. Each modulus asks for
+three noncollinear hits with two bounded displacements. The children
+must agree with the base modulo that base. The [last Lean theorem](Dec31FRCriterion.lean)
+checks the reduction against the signed statement. Constructing
+the finite family at every admissible level remains open.
+
+The separate [finite tests](Dec31FRFinite.md) and
+[sparse sets of moduli](Dec31FRSparse.md) are paper arguments.
+See [the two classes of rational points](Dec31FRCost.md) for the
+cost comparison and [the pencil](Dec31FRPencil.md) for the
+construction. Its polynomial determinant was verified separately.
+[The local obstruction](Dec30SCritLocal.md) gives a lower bound
+on growth for a single prime tower with fixed multipliers.
+
+The [quartic progression](Dec30VTNorm.md) is verified in Lean.
+It has arbitrarily long windows of mixed rows passing prescribed
+local tests, with a global lift of exactly the starting row.
+This concerns only those specified rows at their respective levels.
+
+The independent replay audited 67,990 proof declarations in 6,301
+modules. The check restricted to this fork audited 65,470 proof
+declarations in 6,093 research modules.
