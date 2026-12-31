@@ -2482,3 +2482,22 @@ for the plane quartic.
 The independent replay audited 68,075 proof declarations in 6,315
 modules. The check restricted to this fork audited 65,555 proof
 declarations in 6,107 research modules.
+
+## 2026-12-31, prime divisors in five polynomial constructions
+
+The [density argument](Dec30VTBan.md) gives a Lean obstruction to
+recovering three cubes by the specified paths from five families.
+It extends to [arbitrary divisions supported on fixed primes](Dec30VTRay.md)
+with integral intermediate triples, even after allowing cube multiples
+of the levels. The [extension to a bounded number of variable primes](Dec30VTCount.md)
+is a paper argument. These restrictions on the paths leave other
+representations of the levels open.
+
+For two particular starting points there are also
+[pointwise exclusions](Dec30VTCurve.md) for one or two substitutions.
+The [exponent restrictions](Dec30VTExponents.md) separate the checked
+cases of the Pell tests from the additional paper estimates.
+
+The independent replay audited 68,330 proof declarations in 6,339
+modules. The check restricted to this fork audited 65,810 proof
+declarations in 6,131 research modules.
