@@ -2371,3 +2371,33 @@ passing rows remains open.
 The independent replay audited 67,168 proof declarations in 6,204
 modules. The check restricted to this fork audited 64,648 proof
 declarations in 5,996 research modules.
+
+## 2026-12-31, grouping primes and recovering dot products
+
+[Uniform bounds for partitions](Dec30LFGroup.md) work for any
+division of the primes into disjoint groups of bounded size.
+A finite labeling permits infinite groups as well. The bounds
+use one row for all groups, and constants independent of the
+partition. The cost of additional factors from other groups
+is still present.
+
+[The doubling argument](Dec30LGRead.md) recovers a dot product
+at every small modulus from one isolated short direction and a
+fixed gain in the product of two lengths. Both it and the grouping
+result are verified in Lean. The [two-direction argument](Dec30SCritCross.md)
+and [fixed-gain criterion](Dec30SCritCusp.md) are paper proofs,
+using the [pole estimate](Dec30SCritCuspPole.md) and
+[affine invariant measures](Dec30SCritHaar.md) for the global
+criterion. See also [the product argument](Dec30SCritJoint.md),
+[tail bounds](Dec30SCritWeakTail.md) and
+[the logarithmic criterion](Dec30SCritSaving.md).
+
+The Lean [finite-family theorem](Dec30HABand.md) gives a power
+gap at a common denominator prime. Its
+[exceptional set version](Dec30HABandDensity.md) allows each fixed
+exponent strictly below one third. A pair satisfying the required
+conditions for both rows at all admissible levels is still missing.
+
+The independent replay audited 67,510 proof declarations in 6,245
+modules. The check restricted to this fork audited 64,990 proof
+declarations in 6,037 research modules.
